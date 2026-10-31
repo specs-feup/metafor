@@ -1,30 +1,50 @@
 {
   "nodes": {
-    "flake-parts": {
+    "llvm-nix": {
       "inputs": {
-        "nixpkgs-lib": "nixpkgs-lib"
+        "llvm-project": "llvm-project",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1790898470,
-        "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
+        "lastModified": 1793266952,
+        "narHash": "sha256-UubpmUZMDuM93zgyyRmK6S7znvhf5MCoEH1alO7U7lM=",
+        "owner": "Process-ing",
+        "repo": "llvm-nix",
+        "rev": "de986e7331dc51e54542e02dc2997742db085857",
         "type": "github"
       },
       "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
+        "owner": "Process-ing",
+        "repo": "llvm-nix",
+        "type": "github"
+      }
+    },
+    "llvm-project": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1781562833,
+        "narHash": "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=",
+        "owner": "llvm",
+        "repo": "llvm-project",
+        "rev": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "llvm",
+        "ref": "release/22.x",
+        "repo": "llvm-project",
         "type": "github"
       }
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1792502884,
-        "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=",
+        "lastModified": 1792773339,
+        "narHash": "sha256-rZLrzrC6i+jnTAlvPZHogKDulY7WWDEv9hJeHieO7Zw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
+        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
         "type": "github"
       },
       "original": {
@@ -34,24 +54,9 @@
         "type": "github"
       }
     },
-    "nixpkgs-lib": {
-      "locked": {
-        "lastModified": 1790477367,
-        "narHash": "sha256-oujbxmVKDhci2E4EM3KyAbRUgp5/IsCoiA/LfEF7OOk=",
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "rev": "f7cd230690d9fc982d06129f9189b101fddcfa3b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nixpkgs.lib",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
-        "flake-parts": "flake-parts",
+        "llvm-nix": "llvm-nix",
         "nixpkgs": "nixpkgs"
       }
     }
