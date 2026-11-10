@@ -40,6 +40,8 @@ import pt.up.fe.specs.fortran.ast.nodes.program.subprogram.*;
 import pt.up.fe.specs.fortran.ast.nodes.program.unit.*;
 import pt.up.fe.specs.fortran.ast.nodes.program.unit.Module;
 import pt.up.fe.specs.fortran.ast.nodes.specification.*;
+import pt.up.fe.specs.fortran.ast.nodes.specification.coshape.DeferredCoshapeSpec;
+import pt.up.fe.specs.fortran.ast.nodes.specification.coshape.ExplicitCoshapeSpec;
 import pt.up.fe.specs.fortran.ast.nodes.specification.funcspec.DeclTypeFunctionSpec;
 import pt.up.fe.specs.fortran.ast.nodes.specification.funcspec.EmptyFunctionSpec;
 import pt.up.fe.specs.fortran.ast.nodes.specification.genericspec.NameGenericSpec;
@@ -318,6 +320,8 @@ public class Nodes {
         processors.put(AssumedSizeSpec.class, shapes::assumedSizeSpec);
         processors.put(ImpliedShapeSpec.class, shapes::impliedShapeSpec);
         processors.put(AssumedRankSpec.class, shapes::assumedRankSpec);
+        processors.put(DeferredCoshapeSpec.class, shapes::deferredCoshapeSpec);
+        processors.put(ExplicitCoshapeSpec.class, shapes::expicitCoshapeSpec);
 
         var u = new UtilsProcessors(data);
         processors.put(NameValue.class, u::nameValue);

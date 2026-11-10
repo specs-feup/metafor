@@ -1,5 +1,7 @@
 package pt.up.fe.specs.fortran.parser.processors;
 
+import pt.up.fe.specs.fortran.ast.nodes.specification.coshape.DeferredCoshapeSpec;
+import pt.up.fe.specs.fortran.ast.nodes.specification.coshape.ExplicitCoshapeSpec;
 import pt.up.fe.specs.fortran.ast.nodes.specification.shape.*;
 import pt.up.fe.specs.fortran.parser.FlangName;
 import pt.up.fe.specs.fortran.parser.FortranJsonResult;
@@ -59,4 +61,17 @@ public class ShapesProcessor extends ANodeProcessor {
     }
 
     public void assumedRankSpec(AssumedRankSpec ignoredSpec) {}
+
+    public void deferredCoshapeSpec(DeferredCoshapeSpec deferredCoshapeSpec) {
+        var numberOfColons = attributes(deferredCoshapeSpec).getString("int");
+        deferredCoshapeSpec.set(DeferredCoshapeSpec.RANK, Integer.parseInt(numberOfColons));
+    }
+
+    public void expicitCoshapeSpec(ExplicitCoshapeSpec explicitCoshapeSpec) {
+        var explicitShapes = getChildren(explicitCoshapeSpec, FlangName.EXPLICIT_SHAPE_SPEC);
+        explicitCoshapeSpec.addChildren(explicitShapes);
+
+        var lastLowerBound = getChildOptional(explicitCoshapeSpec, FlangName.EXPR);
+        lastLowerBound.ifPresent(explicitCoshapeSpec::addChild);
+    }
 }
