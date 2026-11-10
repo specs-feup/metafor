@@ -41,6 +41,7 @@ public enum FortranKeyword {
     WAIT,
     CLOSE,
     ENTRY,
+    ALLOCATABLE,
 
     // Conditional statements
     IF,
