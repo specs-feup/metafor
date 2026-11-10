@@ -83,6 +83,7 @@ public enum FlangName implements StringProvider {
     PROC_INTERFACE,
     PROC_DECL,
     PROC_ATTR_SPEC,
+    OBJECT_DECL,
 
     /// STMTs
     STATEMENT,
@@ -138,6 +139,7 @@ public enum FlangName implements StringProvider {
     IMPLICIT_NONE_NAME_SPEC,
     EXTERNAL,
     ENTRY_STMT,
+    ALLOCATABLE_STMT,
 
     /// Conditional Statements
     IF_CONSTRUCT,

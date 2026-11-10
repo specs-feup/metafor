@@ -925,4 +925,11 @@ public class StmtProcessors extends ANodeProcessor {
         var suffixAttrs = suffixId.map(id -> attributes().get(id));
         suffixAttrs.ifPresent(attrs -> suffix(attrs, entryStmt, EntryStmt.RESULT_NAME));
     }
+
+    public void allocatableStmt(AllocatableStmt allocatableStmt) {
+        stmt(allocatableStmt);
+
+        var decls = getChildren(allocatableStmt, FlangName.OBJECT_DECL);
+        allocatableStmt.addChildren(decls);
+    }
 }

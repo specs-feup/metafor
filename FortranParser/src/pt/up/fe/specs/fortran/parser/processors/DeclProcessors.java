@@ -1,9 +1,6 @@
 package pt.up.fe.specs.fortran.parser.processors;
 
-import pt.up.fe.specs.fortran.ast.nodes.decl.DataStmtValue;
-import pt.up.fe.specs.fortran.ast.nodes.decl.EntityDecl;
-import pt.up.fe.specs.fortran.ast.nodes.decl.NamedParameter;
-import pt.up.fe.specs.fortran.ast.nodes.decl.StarParameter;
+import pt.up.fe.specs.fortran.ast.nodes.decl.*;
 import pt.up.fe.specs.fortran.ast.nodes.decl.component.ComponentDecl;
 import pt.up.fe.specs.fortran.ast.nodes.decl.component.attr.AccessComponentAttr;
 import pt.up.fe.specs.fortran.ast.nodes.decl.component.attr.CodimComponentAttr;
@@ -340,5 +337,16 @@ public class DeclProcessors extends ANodeProcessor {
 
         var init = getChildOptional(procDecl, FlangName.PROC_POINTER_INIT);
         init.ifPresent(procDecl::addChild);
+    }
+
+    public void objectDecl(ObjectDecl objectDecl) {
+        var name = attributes().getString(objectDecl, "source", FlangName.NAME);
+        objectDecl.set(ObjectDecl.NAME, name);
+
+        var arraySpec = getChildOptional(objectDecl, FlangName.ARRAY_SPEC);
+        arraySpec.ifPresent(objectDecl::addChild);
+
+        var coarraySpec = getChildOptional(objectDecl, FlangName.COARRAY_SPEC);
+        coarraySpec.ifPresent(objectDecl::addChild);
     }
 }
