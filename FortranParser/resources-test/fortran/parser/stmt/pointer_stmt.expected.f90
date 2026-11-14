@@ -10,7 +10,7 @@ PROGRAM POINTER_STMT
     REAL, TARGET :: arr(3) = [1.0, 2.0, 3.0]
 
     p_scalar => val
-    p_array  => arr(1:2)
+    p_array => arr(1:2)
 
     PRINT *, "Scalar pointer:", p_scalar
     PRINT *, "Array pointer: ", p_array
