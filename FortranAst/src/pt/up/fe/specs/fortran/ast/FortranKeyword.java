@@ -43,6 +43,7 @@ public enum FortranKeyword {
     ENTRY,
     ALLOCATABLE,
     POINTER,
+    NULLIFY,
 
     // Conditional statements
     IF,
