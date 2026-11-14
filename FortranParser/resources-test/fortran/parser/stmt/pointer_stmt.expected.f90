@@ -1,20 +1,20 @@
-program pointer_stmt
-    implicit none
+PROGRAM POINTER_STMT
+    IMPLICIT NONE
 
-    integer :: p_scalar
-    real    :: p_array
+    INTEGER :: p_scalar
+    REAL :: p_array
 
-    pointer :: p_scalar, p_array(:)
+    POINTER :: p_scalar, p_array(:)
 
-    integer, target :: val = 42
-    real, target :: arr(3) = [1.0, 2.0, 3.0]
+    INTEGER, TARGET :: val = 42
+    REAL, TARGET :: arr(3) = [1.0, 2.0, 3.0]
 
     p_scalar => val
     p_array  => arr(1:2)
 
-    print *, "Scalar pointer:", p_scalar
-    print *, "Array pointer: ", p_array
+    PRINT *, "Scalar pointer:", p_scalar
+    PRINT *, "Array pointer: ", p_array
 
-    nullify(p_scalar, p_array)
-    print *, "Still associated?", associated(p_scalar), associated(p_array)
-end program pointer_stmt
+    NULLIFY(p_scalar, p_array)
+    PRINT *, "Still associated?", associated(p_scalar), associated(p_array)
+END PROGRAM POINTER_STMT
