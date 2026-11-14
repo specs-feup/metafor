@@ -30,7 +30,7 @@ public class AllocCoarraySpec extends FortranNode {
                 .collect(Collectors.joining());
 
         var lastLowerBoundCode = getLastLowerBound()
-                .map(bound -> bound + ":")
+                .map(bound -> bound.getCode() + ":")
                 .orElse("");
 
         return "[" + shapesCode + lastLowerBoundCode + "*]";

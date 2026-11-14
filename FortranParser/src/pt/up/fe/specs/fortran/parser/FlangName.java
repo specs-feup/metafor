@@ -27,6 +27,7 @@ public enum FlangName implements StringProvider {
     EXECUTION_PART_CONSTRUCT,
     EXECUTABLE_CONSTRUCT,
     ALLOCATION,
+    ALLOCATE_COARRAY_SPEC,
 
     /// DECLs
     ENTITY_DECL,
@@ -334,7 +335,6 @@ public enum FlangName implements StringProvider {
     ARRAY_SPEC,
     EXPLICIT_SHAPE_SPEC,
     ALLOCATE_SHAPE_SPEC,
-    ALLOCATE_COSHAPE_SPEC,
     ASSUMED_SHAPE_SPEC,
     ASSUMED_SIZE_SPEC,
     IMPLIED_SHAPE_SPEC,

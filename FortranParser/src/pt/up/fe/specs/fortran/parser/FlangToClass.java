@@ -34,6 +34,7 @@ import pt.up.fe.specs.fortran.ast.nodes.program.subprogram.*;
 import pt.up.fe.specs.fortran.ast.nodes.program.unit.*;
 import pt.up.fe.specs.fortran.ast.nodes.program.unit.Module;
 import pt.up.fe.specs.fortran.ast.nodes.specification.*;
+import pt.up.fe.specs.fortran.ast.nodes.specification.coshape.AllocCoarraySpec;
 import pt.up.fe.specs.fortran.ast.nodes.specification.coshape.DeferredCoshapeSpec;
 import pt.up.fe.specs.fortran.ast.nodes.specification.coshape.ExplicitCoshapeSpec;
 import pt.up.fe.specs.fortran.ast.nodes.specification.funcspec.DeclTypeFunctionSpec;
@@ -115,6 +116,7 @@ public class FlangToClass {
         NAME_TO_MAPPER.put(FlangName.MODULE_STMT, ClassMapper.always(ModuleStmt.class));
         NAME_TO_MAPPER.put(FlangName.END_MODULE_STMT, ClassMapper.always(EndModuleStmt.class));
         NAME_TO_MAPPER.put(FlangName.ALLOCATION, ClassMapper.always(Allocation.class));
+        NAME_TO_MAPPER.put(FlangName.ALLOCATE_COARRAY_SPEC, ClassMapper.always(AllocCoarraySpec.class));
 
         /// DECLs
         NAME_TO_MAPPER.put(FlangName.ENTITY_DECL, ClassMapper.always(EntityDecl.class));
@@ -383,7 +385,6 @@ public class FlangToClass {
         ///  SHAPES
         NAME_TO_MAPPER.put(FlangName.EXPLICIT_SHAPE_SPEC, ClassMapper.always(ExplicitShape.class));
         NAME_TO_MAPPER.put(FlangName.ALLOCATE_SHAPE_SPEC, ClassMapper.always(ExplicitShape.class));
-        NAME_TO_MAPPER.put(FlangName.ALLOCATE_COSHAPE_SPEC, ClassMapper.always(ExplicitShape.class));
         NAME_TO_MAPPER.put(FlangName.ASSUMED_SHAPE_SPEC, ClassMapper.always(AssumedShape.class));
         NAME_TO_MAPPER.put(FlangName.ASSUMED_IMPLIED_SPEC, ClassMapper.always(AssumedImpliedShape.class));
         NAME_TO_MAPPER.put(FlangName.ARRAY_SPEC, ClassMapper.caseFor(ArraySpec.class)

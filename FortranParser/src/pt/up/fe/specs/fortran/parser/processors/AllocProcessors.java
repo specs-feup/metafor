@@ -15,8 +15,14 @@ public class AllocProcessors extends ANodeProcessor {
     }
 
     public void allocation(Allocation allocation) {
-        allocation.addChild(getChild(allocation, FlangName.ALLOCATE_OBJECT));
-        allocation.addChildren(getChildren(allocation, FlangName.ALLOCATE_SHAPE_SPEC));
+        var object = getChild(allocation, FlangName.ALLOCATE_OBJECT);
+        allocation.addChild(object);
+
+        var shapes = getChildren(allocation, FlangName.ALLOCATE_SHAPE_SPEC);
+        allocation.addChildren(shapes);
+
+        var coarraySpec = getChildOptional(allocation, FlangName.ALLOCATE_COARRAY_SPEC);
+        coarraySpec.ifPresent(allocation::addChild);
     }
 
     public void exprAllocOption(ExprAllocOption option) {
