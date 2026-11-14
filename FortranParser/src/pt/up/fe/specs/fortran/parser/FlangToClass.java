@@ -172,6 +172,7 @@ public class FlangToClass {
                 .map(FlangName.SAVE, OtherProcAttr.class));
         NAME_TO_MAPPER.put(FlangName.PROC_DECL, ClassMapper.always(ProcDecl.class));
         NAME_TO_MAPPER.put(FlangName.OBJECT_DECL, ClassMapper.always(ObjectDecl.class));
+        NAME_TO_MAPPER.put(FlangName.POINTER_DECL, ClassMapper.always(PointerDecl.class));
 
         /// STMTs
         NAME_TO_MAPPER.put(FlangName.PRINT_STMT, ClassMapper.always(PrintStmt.class));
@@ -258,6 +259,7 @@ public class FlangToClass {
         NAME_TO_MAPPER.put(FlangName.BOUNDS_REMAPPING, ClassMapper.always(DoubleBound.class));
         NAME_TO_MAPPER.put(FlangName.ENTRY_STMT, ClassMapper.always(EntryStmt.class));
         NAME_TO_MAPPER.put(FlangName.ALLOCATABLE_STMT, ClassMapper.always(AllocatableStmt.class));
+        NAME_TO_MAPPER.put(FlangName.POINTER_STMT, ClassMapper.always(PointerStmt.class));
 
         /// Variables
         NAME_TO_MAPPER.put(FlangName.DATA_REF, ClassMapper.caseFor(DataRef.class)

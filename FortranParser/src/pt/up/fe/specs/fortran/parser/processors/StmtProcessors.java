@@ -3,6 +3,7 @@ package pt.up.fe.specs.fortran.parser.processors;
 import org.suikasoft.jOptions.Datakey.DataKey;
 import pt.up.fe.specs.fortran.ast.nodes.FortranNode;
 import pt.up.fe.specs.fortran.ast.nodes.decl.NamedParameter;
+import pt.up.fe.specs.fortran.ast.nodes.decl.PointerStmt;
 import pt.up.fe.specs.fortran.ast.nodes.expr.Expr;
 import pt.up.fe.specs.fortran.ast.nodes.loops.WhileLoopControl;
 import pt.up.fe.specs.fortran.ast.nodes.program.subprogram.EndFunctionStmt;
@@ -931,5 +932,12 @@ public class StmtProcessors extends ANodeProcessor {
 
         var decls = getChildren(allocatableStmt, FlangName.OBJECT_DECL);
         allocatableStmt.addChildren(decls);
+    }
+
+    public void pointerStmt(PointerStmt pointerStmt) {
+        stmt(pointerStmt);
+
+        var decls = getChildren(pointerStmt, FlangName.POINTER_DECL);
+        pointerStmt.addChildren(decls);
     }
 }

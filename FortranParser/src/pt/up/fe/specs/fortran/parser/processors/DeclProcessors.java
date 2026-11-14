@@ -349,4 +349,12 @@ public class DeclProcessors extends ANodeProcessor {
         var coarraySpec = getChildOptional(objectDecl, FlangName.COARRAY_SPEC);
         coarraySpec.ifPresent(objectDecl::addChild);
     }
+
+    public void pointerDecl(PointerDecl pointerDecl) {
+        var name = attributes().getString(pointerDecl, "source", FlangName.NAME);
+        pointerDecl.set(PointerDecl.NAME, name);
+
+        var coshapeSpec = getChildOptional(pointerDecl, FlangName.DEFERRED_COSHAPE_SPEC_LIST);
+        coshapeSpec.ifPresent(pointerDecl::addChild);
+    }
 }

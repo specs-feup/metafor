@@ -171,6 +171,7 @@ public class Nodes {
         processors.put(OtherProcAttr.class, d::otherProcAttr);
         processors.put(ProcDecl.class, d::procDecl);
         processors.put(ObjectDecl.class, d::objectDecl);
+        processors.put(PointerDecl.class, d::pointerDecl);
 
         var v = new VariableProcessor(data);
         processors.put(NameDataRef.class, v::nameDataRef);
@@ -252,6 +253,7 @@ public class Nodes {
         processors.put(DoubleBound.class, s::doubleBound);
         processors.put(EntryStmt.class, s::entryStmt);
         processors.put(AllocatableStmt.class, s::allocatableStmt);
+        processors.put(PointerStmt.class, s::pointerStmt);
 
         var e = new ExprProcessors(data);
         processors.put(StringLiteral.class, e::stringLiteral);

@@ -85,6 +85,7 @@ public enum FlangName implements StringProvider {
     PROC_DECL,
     PROC_ATTR_SPEC,
     OBJECT_DECL,
+    POINTER_DECL,
 
     /// STMTs
     STATEMENT,
@@ -171,6 +172,7 @@ public enum FlangName implements StringProvider {
     BOUNDS_SPEC,
     BOUNDS_REMAPPING,
     PROCEDURE_DECLARATION_STMT,
+    POINTER_STMT,
 
     // Variables
     VARIABLE,
