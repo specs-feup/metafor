@@ -354,7 +354,7 @@ public class DeclProcessors extends ANodeProcessor {
         var name = attributes().getString(pointerDecl, "source", FlangName.NAME);
         pointerDecl.set(PointerDecl.NAME, name);
 
-        var coshapeSpec = getChildOptional(pointerDecl, FlangName.DEFERRED_COSHAPE_SPEC_LIST);
+        var coshapeSpec = getChildOptional(pointerDecl, FlangName.DEFERRED_SHAPE_SPEC_LIST);
         coshapeSpec.ifPresent(pointerDecl::addChild);
     }
 }
