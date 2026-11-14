@@ -35,6 +35,9 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.EndInterfaceStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoConstruct;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.EndDoStmt;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.ComponentPointer;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.NamedPointer;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.NullifyStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.pointerassign.DoubleBound;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.pointerassign.DoubleBoundPointerAssignStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.pointerassign.SingleBoundPointerAssignStmt;
@@ -939,5 +942,22 @@ public class StmtProcessors extends ANodeProcessor {
 
         var decls = getChildren(pointerStmt, FlangName.POINTER_DECL);
         pointerStmt.addChildren(decls);
+    }
+
+    public void nullifyStmt(NullifyStmt nullifyStmt) {
+        actionStmt(nullifyStmt);
+
+        var pointers = getChildren(nullifyStmt, FlangName.POINTER_OBJECT);
+        nullifyStmt.addChildren(pointers);
+    }
+
+    public void namedPointer(NamedPointer namedPointer) {
+        var name = attributes().getString(namedPointer, "source", FlangName.NAME);
+        namedPointer.set(NamedPointer.NAME, name);
+    }
+
+    public void componentPointer(ComponentPointer componentPointer) {
+        var structComponent = getChild(componentPointer, FlangName.STRUCTURE_COMPONENT);
+        componentPointer.addChild(structComponent);
     }
 }

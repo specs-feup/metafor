@@ -65,6 +65,10 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.InterfaceStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoConstruct;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.EndDoStmt;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.ComponentPointer;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.NamedPointer;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.NullifyStmt;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.Pointer;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.pointerassign.DoubleBound;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.pointerassign.DoubleBoundPointerAssignStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.pointerassign.PointerAssignStmt;
@@ -260,6 +264,10 @@ public class FlangToClass {
         NAME_TO_MAPPER.put(FlangName.ENTRY_STMT, ClassMapper.always(EntryStmt.class));
         NAME_TO_MAPPER.put(FlangName.ALLOCATABLE_STMT, ClassMapper.always(AllocatableStmt.class));
         NAME_TO_MAPPER.put(FlangName.POINTER_STMT, ClassMapper.always(PointerStmt.class));
+        NAME_TO_MAPPER.put(FlangName.NULLIFY_STMT, ClassMapper.always(NullifyStmt.class));
+        NAME_TO_MAPPER.put(FlangName.POINTER_OBJECT, ClassMapper.caseFor(Pointer.class)
+                .map(FlangName.NAME, NamedPointer.class)
+                .map(FlangName.STRUCTURE_COMPONENT, ComponentPointer.class));
 
         /// Variables
         NAME_TO_MAPPER.put(FlangName.DATA_REF, ClassMapper.caseFor(DataRef.class)

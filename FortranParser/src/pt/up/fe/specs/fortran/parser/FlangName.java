@@ -173,6 +173,8 @@ public enum FlangName implements StringProvider {
     BOUNDS_REMAPPING,
     PROCEDURE_DECLARATION_STMT,
     POINTER_STMT,
+    NULLIFY_STMT,
+    POINTER_OBJECT,
 
     // Variables
     VARIABLE,

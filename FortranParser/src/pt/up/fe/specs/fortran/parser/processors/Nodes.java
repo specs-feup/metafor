@@ -70,6 +70,9 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.EndInterfaceStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoConstruct;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.EndDoStmt;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.ComponentPointer;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.NamedPointer;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.nullifystmt.NullifyStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.pointerassign.DoubleBound;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.pointerassign.DoubleBoundPointerAssignStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.pointerassign.SingleBoundPointerAssignStmt;
@@ -254,6 +257,9 @@ public class Nodes {
         processors.put(EntryStmt.class, s::entryStmt);
         processors.put(AllocatableStmt.class, s::allocatableStmt);
         processors.put(PointerStmt.class, s::pointerStmt);
+        processors.put(NullifyStmt.class, s::nullifyStmt);
+        processors.put(NamedPointer.class, s::namedPointer);
+        processors.put(ComponentPointer.class, s::componentPointer);
 
         var e = new ExprProcessors(data);
         processors.put(StringLiteral.class, e::stringLiteral);
