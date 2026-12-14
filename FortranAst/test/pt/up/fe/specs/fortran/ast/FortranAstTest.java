@@ -59,7 +59,9 @@ public class FortranAstTest {
     void testHelloWorld() {
         // Build AST
         var print = factory.printStmt(factory.starFormat(), factory.stringLiteral("Hello, World!"));
-        var program = factory.fortranFile(List.of(factory.mainProgram("hello", List.of(print))));
+        var actionStmt = factory.actionStmtAdapter(print);
+
+        var program = factory.fortranFile(List.of(factory.mainProgram("hello", List.of(actionStmt))));
         test("hello.f90", program);
     }
 
