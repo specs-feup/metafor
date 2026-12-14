@@ -176,6 +176,16 @@ public enum FlangName implements StringProvider {
     NULLIFY_STMT,
     POINTER_OBJECT,
 
+    WHERE_STMT,
+    WHERE_CONSTRUCT_STMT,
+    WHERE_BODY_CONSTRUCT,
+    MASKED_ELSEWHERE_STMT,
+    ELSEWHERE_STMT,
+    END_WHERE_STMT,
+    WHERE_CONSTRUCT,
+    MASKED_ELSEWHERE,
+    ELSEWHERE,
+
     // Variables
     VARIABLE,
     DESIGNATOR,

@@ -81,6 +81,7 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.typedef.DataComponentDefStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.typedef.DerivedTypeStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.typedef.EndTypeStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.usestmt.*;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.where.*;
 import pt.up.fe.specs.fortran.ast.nodes.type.*;
 import pt.up.fe.specs.fortran.ast.nodes.type.attributes.*;
 import pt.up.fe.specs.fortran.ast.nodes.type.decltype.DeclType;
@@ -268,6 +269,19 @@ public class FlangToClass {
         NAME_TO_MAPPER.put(FlangName.POINTER_OBJECT, ClassMapper.caseFor(Pointer.class)
                 .map(FlangName.NAME, NamedPointer.class)
                 .map(FlangName.STRUCTURE_COMPONENT, ComponentPointer.class));
+
+        NAME_TO_MAPPER.put(FlangName.WHERE_STMT, ClassMapper.always(WhereStmt.class));
+        NAME_TO_MAPPER.put(FlangName.WHERE_CONSTRUCT_STMT, ClassMapper.always(WhereConstructStmt.class));
+        NAME_TO_MAPPER.put(FlangName.WHERE_BODY_CONSTRUCT, ClassMapper.caseFor(WhereBodyConstruct.class)
+                .map(FlangName.ASSIGNMENT_STMT, WhereBodyAssignment.class)
+                .map(FlangName.WHERE_STMT, BodyWhereStmt.class)
+                .map(FlangName.WHERE_CONSTRUCT_STMT, BodyWhereConstruct.class));
+        NAME_TO_MAPPER.put(FlangName.MASKED_ELSEWHERE_STMT, ClassMapper.always(MaskedElsewhereStmt.class));
+        NAME_TO_MAPPER.put(FlangName.ELSEWHERE_STMT, ClassMapper.always(ElsewhereStmt.class));
+        NAME_TO_MAPPER.put(FlangName.END_WHERE_STMT, ClassMapper.always(EndWhereStmt.class));
+        NAME_TO_MAPPER.put(FlangName.WHERE_CONSTRUCT, ClassMapper.always(WhereConstruct.class));
+        NAME_TO_MAPPER.put(FlangName.MASKED_ELSEWHERE, ClassMapper.always(MaskedElsewhereBlock.class));
+        NAME_TO_MAPPER.put(FlangName.ELSEWHERE, ClassMapper.always(ElsewhereBlock.class));
 
         /// Variables
         NAME_TO_MAPPER.put(FlangName.DATA_REF, ClassMapper.caseFor(DataRef.class)
