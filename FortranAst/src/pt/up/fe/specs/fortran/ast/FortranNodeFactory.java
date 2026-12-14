@@ -160,13 +160,13 @@ public class FortranNodeFactory {
     }
 
     public Execution execution(List<ExecPartConstruct> constructs) {
-        SpecsCheck.checkArgument(!constructs.isEmpty(),
-                () -> "Execution must have at least on construct  of type ExecConstruct"
-        );
 
-        SpecsCheck.checkArgument(constructs.getLast() instanceof ExecConstruct,
-                () -> "The last construct of Execution must be of type ExecConstruct"
-        );
+        if (!constructs.isEmpty()) {
+            SpecsCheck.checkArgument(constructs.getLast() instanceof ExecConstruct,
+                    () -> "The last construct of Execution must be of type ExecConstruct"
+            );
+        }
+
 
         return newNode(Execution.class, constructs);
     }
