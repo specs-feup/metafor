@@ -3810,6 +3810,32 @@
 					},
 					{
 						"type": "action",
+						"children": [
+									{
+										"type": "void",
+										"name": "insertBegin"
+									},
+									{
+										"type": "execPartConstruct",
+										"name": "stmt",
+										"defaultValue": ""
+									}]
+					},
+					{
+						"type": "action",
+						"children": [
+									{
+										"type": "void",
+										"name": "insertEnd"
+									},
+									{
+										"type": "execPartConstruct",
+										"name": "stmt",
+										"defaultValue": ""
+									}]
+					},
+					{
+						"type": "action",
 						"tooltip": "Performs a copy of the node and its children, but not of the nodes in its fields",
 						"children": [
 									{

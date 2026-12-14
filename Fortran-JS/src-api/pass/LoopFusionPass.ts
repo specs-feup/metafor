@@ -1,6 +1,6 @@
 import Pass from "@specs-feup/lara/api/lara/pass/Pass.js";
 import PassResult from "@specs-feup/lara/api/lara/pass/results/PassResult.js";
-import { DoStatement, Joinpoint, RangeLoopControl } from "../Joinpoints.js";
+import { DoConstruct, Joinpoint, RangeLoopControl } from "../Joinpoints.js";
 import loopFusion from "../code/LoopFusion.js";
 
 /**
@@ -31,7 +31,7 @@ export default class LoopFusionPass extends Pass {
    * Yields all groups of fusable loops in the subtree (post-order), so that
    * inner loops are fused before their containing scope is inspected.
    */
-  protected *_findAllFusableSets($jp: Joinpoint): Generator<DoStatement[]> {
+  protected *_findAllFusableSets($jp: Joinpoint): Generator<DoConstruct[]> {
     for (const child of [...$jp.children]) {
       yield* this._findAllFusableSets(child);
     }
@@ -49,12 +49,12 @@ export default class LoopFusionPass extends Pass {
    *
    * @param $jp - The joinpoint whose direct children are inspected.
    */
-  protected _findFusableSets($jp: Joinpoint): DoStatement[][] {
-    const result: DoStatement[][] = [];
-    let group: DoStatement[] = [];
+  protected _findFusableSets($jp: Joinpoint): DoConstruct[][] {
+    const result: DoConstruct[][] = [];
+    let group: DoConstruct[] = [];
 
     for (const child of $jp.children) {
-      if (child instanceof DoStatement && child.kind === 'range') {
+      if (child instanceof DoConstruct && child.kind === 'range') {
         if (group.length === 0 || group[0].sameScope(child)) {
           group.push(child);
         } else {

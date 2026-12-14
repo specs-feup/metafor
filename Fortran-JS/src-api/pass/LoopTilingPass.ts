@@ -1,7 +1,7 @@
 import Pass from "@specs-feup/lara/api/lara/pass/Pass.js";
 import PassResult from "@specs-feup/lara/api/lara/pass/results/PassResult.js";
 import Query from "@specs-feup/lara/api/weaver/Query.js";
-import { DoStatement, Joinpoint } from "../Joinpoints.js";
+import { DoConstruct, Joinpoint } from "../Joinpoints.js";
 import loopTile, { canTile } from "../code/LoopTiling.js";
 
 /**
@@ -33,13 +33,13 @@ export default class LoopTilingPass extends Pass {
     return new PassResult(this, $jp, { appliedPass, insertedLiteralCode: false });
   }
 
-  protected _findTileablePairs($jp: Joinpoint): { outer: DoStatement; inner: DoStatement }[] {
-    const pairs: { outer: DoStatement; inner: DoStatement }[] = [];
-    for (const loop of Query.searchFrom($jp, DoStatement)) {
-      const stmts = loop.body.executableStmts;
-      if (stmts.length === 1 && stmts[0] instanceof DoStatement
-          && canTile(loop, stmts[0] as DoStatement)) {
-        pairs.push({ outer: loop, inner: stmts[0] as DoStatement });
+  protected _findTileablePairs($jp: Joinpoint): { outer: DoConstruct; inner: DoConstruct }[] {
+    const pairs: { outer: DoConstruct; inner: DoConstruct }[] = [];
+    for (const loop of Query.searchFrom($jp, DoConstruct)) {
+      const stmts = loop.body.constructs;
+      if (stmts.length === 1 && stmts[0] instanceof DoConstruct
+          && canTile(loop, stmts[0] as DoConstruct)) {
+        pairs.push({ outer: loop, inner: stmts[0] as DoConstruct });
       }
     }
     const innerSet = new Set(pairs.map(p => p.inner));

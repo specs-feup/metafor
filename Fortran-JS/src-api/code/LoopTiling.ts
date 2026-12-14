@@ -1,5 +1,5 @@
 import FortranJoinPoints from "../FortranJoinPoints.js";
-import { DataRef, DoStatement, ExecutableStatement, RangeLoopControl } from "../Joinpoints.js";
+import { DataRef, DoConstruct, ExecPartConstruct, RangeLoopControl } from "../Joinpoints.js";
 
 /**
  * Tiles a perfect 2-deep loop nest by `tileSize`.
@@ -27,25 +27,25 @@ import { DataRef, DoStatement, ExecutableStatement, RangeLoopControl } from "../
  *
  * Returns unchanged `[outer]` if either loop is not a unit-step range loop.
  */
-export default function loopTile(outer: DoStatement, inner: DoStatement, tileSize: number): DoStatement[] {
+export default function loopTile(outer: DoConstruct, inner: DoConstruct, tileSize: number): DoConstruct[] {
   if (!canTile(outer, inner)) return [outer];
   const oc = outer.control as RangeLoopControl;
   const ic = inner.control as RangeLoopControl;
 
-  const ovt = oc.var.name.repeat(2);
-  const ivt = ic.var.name.repeat(2);
+  const ovt = oc.var.repeat(2);
+  const ivt = ic.var.repeat(2);
 
   // Outer tile loop: ii = lo_i, hi_i, TILE
   const outerTileCtrl = FortranJoinPoints.rangeLoopControl(
     FortranJoinPoints.dataRef(ovt), oc.lower.deepCopy(), oc.upper.deepCopy());
   outerTileCtrl.setStep(FortranJoinPoints.intLiteral(tileSize));
-  const outerTileDo = FortranJoinPoints.doStatement(outerTileCtrl);
+  const outerTileDo = FortranJoinPoints.doConstruct(outerTileCtrl);
 
   // Inner tile loop: jj = lo_j, hi_j, TILE
   const innerTileCtrl = FortranJoinPoints.rangeLoopControl(
     FortranJoinPoints.dataRef(ivt), ic.lower.deepCopy(), ic.upper.deepCopy());
   innerTileCtrl.setStep(FortranJoinPoints.intLiteral(tileSize));
-  const innerTileDo = FortranJoinPoints.doStatement(innerTileCtrl);
+  const innerTileDo = FortranJoinPoints.doConstruct(innerTileCtrl);
 
   // Original outer as inner: i = ii, MIN(ii + TILE - 1, hi_i)
   const outerInnerUpper = FortranJoinPoints.intrinsicCall("MIN", [
@@ -56,10 +56,10 @@ export default function loopTile(outer: DoStatement, inner: DoStatement, tileSiz
       FortranJoinPoints.intLiteral(1)),
     oc.upper.deepCopy()]);
   const outerInnerCtrl = FortranJoinPoints.rangeLoopControl(
-    oc.var.deepCopy() as DataRef,
+    FortranJoinPoints.dataRef(oc.var),
     FortranJoinPoints.dataRef(ovt),
     outerInnerUpper);
-  const outerInnerDo = FortranJoinPoints.doStatement(outerInnerCtrl);
+  const outerInnerDo = FortranJoinPoints.doConstruct(outerInnerCtrl);
 
   // Original inner as innermost: j = jj, MIN(jj + TILE - 1, hi_j)
   const innerInnerUpper = FortranJoinPoints.intrinsicCall("MIN", [
@@ -70,13 +70,13 @@ export default function loopTile(outer: DoStatement, inner: DoStatement, tileSiz
       FortranJoinPoints.intLiteral(1)),
     ic.upper.deepCopy()]);
   const innerInnerCtrl = FortranJoinPoints.rangeLoopControl(
-    ic.var.deepCopy() as DataRef,
+    FortranJoinPoints.dataRef(ic.var),
     FortranJoinPoints.dataRef(ivt),
     innerInnerUpper);
-  const innerInnerDo = FortranJoinPoints.doStatement(innerInnerCtrl);
+  const innerInnerDo = FortranJoinPoints.doConstruct(innerInnerCtrl);
 
-  for (const stmt of inner.body.executableStmts) {
-    innerInnerDo.body.insertEnd(stmt.deepCopy() as ExecutableStatement);
+  for (const stmt of inner.body.constructs) {
+    innerInnerDo.body.insertEnd(stmt.deepCopy() as ExecPartConstruct);
   }
   outerInnerDo.body.insertEnd(innerInnerDo);
   innerTileDo.body.insertEnd(outerInnerDo);
@@ -84,8 +84,7 @@ export default function loopTile(outer: DoStatement, inner: DoStatement, tileSiz
   outer.replaceWith(outerTileDo);
   return [outerTileDo];
 }
-
-export function canTile(outer: DoStatement, inner: DoStatement): boolean {
+export function canTile(outer: DoConstruct, inner: DoConstruct): boolean {
   const oc = outer.control, ic = inner.control;
   return oc instanceof RangeLoopControl && ic instanceof RangeLoopControl
     && oc.step === undefined && ic.step === undefined;

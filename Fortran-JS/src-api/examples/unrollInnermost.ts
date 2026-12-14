@@ -4,10 +4,10 @@ import { Subroutine } from "../Joinpoints.js";
 
 const FACTOR = 4;
 
-const targetSubroutine = Query.search(Subroutine, { moduleName: 'kernel_3mm'}).getFirst();
+const targetSubroutine = Query.search(Subroutine, { name: 'kernel_3mm'}).getFirst();
 
 if (targetSubroutine) {
-  console.log(`Found ${targetSubroutine.moduleName}, unrolling innermost loops by factor ${FACTOR}`);
+  console.log(`Found ${targetSubroutine.name}, unrolling innermost loops by factor ${FACTOR}`);
 
   const loopUnrollPass = new LoopUnrollPass(FACTOR);
   loopUnrollPass.apply(targetSubroutine);

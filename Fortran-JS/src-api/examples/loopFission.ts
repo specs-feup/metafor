@@ -4,11 +4,11 @@ import LoopFissionPass from "../pass/LoopFissionPass.js";
 
 
 // Collect loops with more than one body statement before any modifications
-const targetSubroutine = Query.search(Subroutine, ($jp) => $jp.moduleName === 'kernel_3mm').getFirst()
+const targetSubroutine = Query.search(Subroutine, ($jp) => $jp.name === 'kernel_3mm').getFirst()
 
 
 if (targetSubroutine) {
-  console.log(`Found ${targetSubroutine.moduleName} loop(s) to fission`);
+  console.log(`Found ${targetSubroutine.name} loop(s) to fission`);
 
   const loopFisionPass = new LoopFissionPass()
   

@@ -234,6 +234,8 @@ export class ExecBlock extends Joinpoint {
     name: null,
   };
   get constructs(): ExecPartConstruct[] { return wrapJoinPoint(this._javaObject.getConstructs()) }
+  insertBegin(stmt: ExecPartConstruct): void { return wrapJoinPoint(this._javaObject.insertBegin(unwrapJoinPoint(stmt))); }
+  insertEnd(stmt: ExecPartConstruct): void { return wrapJoinPoint(this._javaObject.insertEnd(unwrapJoinPoint(stmt))); }
 }
 
 export class ExecPartConstruct extends Joinpoint {
@@ -252,8 +254,6 @@ export class Execution extends ExecBlock {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  insertBegin(stmt: ExecPartConstruct): void { return wrapJoinPoint(this._javaObject.insertBegin(unwrapJoinPoint(stmt))); }
-  insertEnd(stmt: ExecPartConstruct): void { return wrapJoinPoint(this._javaObject.insertEnd(unwrapJoinPoint(stmt))); }
 }
 
   /**

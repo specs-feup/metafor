@@ -1,4 +1,4 @@
-import { DoStatement } from "../Joinpoints.js";
+import { DoConstruct } from "../Joinpoints.js";
 
 /**
  * Fuses an array of do-loops with identical range controls into a single loop.
@@ -27,13 +27,13 @@ import { DoStatement } from "../Joinpoints.js";
  * @param $loops - Two or more do-loops to fuse; all must share the same range control.
  * @returns The surviving first loop with all statements merged in.
  */
-export default function loopFusion($loops: DoStatement[]): DoStatement {
+export default function loopFusion($loops: DoConstruct[]): DoConstruct {
   if (!canFuse($loops)) throw new Error("Loops cannot be fused: need ≥2 range loops with identical boundaries");
 
   const firstLoop = $loops[0];
 
   for (const loop of $loops.slice(1)) {
-    for (const stmt of loop.body.executableStmts) {
+    for (const stmt of loop.body.constructs) {
       firstLoop.body.insertEnd(stmt);
     }
     loop.detach();
@@ -42,7 +42,7 @@ export default function loopFusion($loops: DoStatement[]): DoStatement {
   return firstLoop;
 }
 
-export function canFuse($loops: DoStatement[]): boolean {
+export function canFuse($loops: DoConstruct[]): boolean {
   if ($loops.length < 2) return false;
   if ($loops.some(l => l.kind !== 'range')) return false;
   return $loops.slice(1).every(l => $loops[0].sameScope(l));

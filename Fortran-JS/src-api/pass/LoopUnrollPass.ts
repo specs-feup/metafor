@@ -1,6 +1,6 @@
 import Pass from "@specs-feup/lara/api/lara/pass/Pass.js";
 import PassResult from "@specs-feup/lara/api/lara/pass/results/PassResult.js";
-import { DoStatement, Joinpoint } from "../Joinpoints.js";
+import { DoConstruct, Joinpoint } from "../Joinpoints.js";
 import loopUnroll, { canUnroll } from "../code/LoopUnroll.js";
 
 /**
@@ -38,9 +38,9 @@ export default class LoopUnrollPass extends Pass {
    * A loop is innermost when none of its descendants is a do-loop.
    * Recursion does not descend into innermost loops.
    */
-  protected *_findInnermostLoops($jp: Joinpoint): Generator<DoStatement> {
-    if ($jp instanceof DoStatement) {
-      const hasNestedLoop = $jp.descendants.some(d => d instanceof DoStatement);
+  protected *_findInnermostLoops($jp: Joinpoint): Generator<DoConstruct> {
+    if ($jp instanceof DoConstruct) {
+      const hasNestedLoop = $jp.descendants.some(d => d instanceof DoConstruct);
       if (!hasNestedLoop && canUnroll($jp, this.factor)) {
         yield $jp;
         return;
