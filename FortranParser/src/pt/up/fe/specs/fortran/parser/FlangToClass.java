@@ -273,9 +273,9 @@ public class FlangToClass {
         NAME_TO_MAPPER.put(FlangName.WHERE_STMT, ClassMapper.always(WhereStmt.class));
         NAME_TO_MAPPER.put(FlangName.WHERE_CONSTRUCT_STMT, ClassMapper.always(WhereConstructStmt.class));
         NAME_TO_MAPPER.put(FlangName.WHERE_BODY_CONSTRUCT, ClassMapper.caseFor(WhereBodyConstruct.class)
-                .map(FlangName.ASSIGNMENT_STMT, WhereBodyAssignment.class)
-                .map(FlangName.WHERE_STMT, BodyWhereStmt.class)
-                .map(FlangName.WHERE_CONSTRUCT_STMT, BodyWhereConstruct.class));
+                .map(FlangName.ASSIGNMENT_STMT.getStmtAttr(), WhereBodyAssignment.class)
+                .map(FlangName.WHERE_STMT.getStmtAttr(), BodyWhereStmt.class)
+                .map(FlangName.WHERE_CONSTRUCT, BodyWhereConstruct.class));
         NAME_TO_MAPPER.put(FlangName.MASKED_ELSEWHERE_STMT, ClassMapper.always(MaskedElsewhereStmt.class));
         NAME_TO_MAPPER.put(FlangName.ELSEWHERE_STMT, ClassMapper.always(ElsewhereStmt.class));
         NAME_TO_MAPPER.put(FlangName.END_WHERE_STMT, ClassMapper.always(EndWhereStmt.class));
