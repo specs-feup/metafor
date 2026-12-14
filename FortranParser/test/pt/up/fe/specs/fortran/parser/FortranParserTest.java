@@ -808,6 +808,18 @@ public class FortranParserTest {
     }
 
     @Test
+    void testForallConstruct() {
+        testJson("stmt/forall_construct.json");
+    }
+
+    @Test
+    void testForallConstructNative() {
+        if (SpecsPlatforms.isLinux()) {
+            testNative("stmt/forall_construct.f90");
+        }
+    }
+
+    @Test
     void testFujitsu0000_0000() {
         testJson("fujitsu/0000/0000_0000.json");
     }
