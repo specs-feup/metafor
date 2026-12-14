@@ -604,7 +604,7 @@ describe("Query", () => {
     }
 
     const lines = (Query.root() as Joinpoint).code.split("\n");
-    console.log(lines);
+
     expect(lines.length).toBe(9);
     expect(lines[0].trim()).toEqual("! File 'test.json'");
     expect(lines[1].trim()).toEqual("");
