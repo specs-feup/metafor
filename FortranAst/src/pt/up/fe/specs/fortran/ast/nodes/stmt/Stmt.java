@@ -37,6 +37,10 @@ public abstract class Stmt extends FortranNode {
         return get(TRAILING_COMMENT);
     }
 
+    public void insertLeadingComment(String contents) {
+        getLeadingComments().add(contents);
+    }
+
     public String getStmtCode() {
         PrintOnce.info("getStmtCode() not implemented for nodes of type " + getClass());
         return "\n/*<.getStmtCode() not implemented for node " + this.getClass() + ">*/";

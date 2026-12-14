@@ -8,6 +8,8 @@ import pt.up.fe.specs.fortran.ast.nodes.program.Specification;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class MainProgram extends ProgramUnit {
     public MainProgram(DataStore data, Collection<? extends FortranNode> children) {
@@ -41,17 +43,17 @@ public class MainProgram extends ProgramUnit {
     @Override
     public String getCode() {
         var programStmtCode = getProgramStmt()
-                .map(stmt -> stmt.getCode() + ln())
+                .map(ProgramStmt::getCode)
                 .orElse("");
-        var specificationCode = getSpecification().getCode() + ln();
-        var executionCode = getExecution().getCode();
+        var specificationCode = indent(getSpecification().getCode());
+        var executionCode = indent(getExecution().getCode());
         var internalPartCode = getInternalPart()
-                .map(part -> ln() + part.getCode())
+                .map(part -> indent(part.getCode()))
                 .orElse("");
         var endProgramStmtCode = getEndProgramStmt().getCode();
 
-        return programStmtCode
-                + indent(specificationCode + executionCode + internalPartCode) + ln()
-                + endProgramStmtCode;
+        return Stream.of(programStmtCode, specificationCode, executionCode, internalPartCode, endProgramStmtCode)
+                .filter(code -> !code.isBlank())
+                .collect(Collectors.joining(ln()));
     }
 }

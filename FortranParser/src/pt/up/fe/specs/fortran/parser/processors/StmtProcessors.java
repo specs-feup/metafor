@@ -68,9 +68,9 @@ public class StmtProcessors extends ANodeProcessor {
     public void stmtWithAttrs(Stmt stmt, FlangAttributes attrs) {
         if (attrs.has("leadingComments")) {
             var leadingComments = attrs.getStringList("leadingComments");
-            stmt.set(Stmt.LEADING_COMMENTS, leadingComments);
+            stmt.set(Stmt.LEADING_COMMENTS, new ArrayList<>(leadingComments));
         } else {
-            stmt.set(Stmt.LEADING_COMMENTS, List.of());
+            stmt.set(Stmt.LEADING_COMMENTS, new ArrayList<>());
         }
 
         var trailingComment = attrs.getOptionalString("trailingComment");

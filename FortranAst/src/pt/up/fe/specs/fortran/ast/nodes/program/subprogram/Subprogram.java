@@ -11,6 +11,8 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.Stmt;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public abstract class Subprogram extends FortranNode {
     public Subprogram(DataStore data, Collection<? extends FortranNode> children) {
@@ -39,15 +41,15 @@ public abstract class Subprogram extends FortranNode {
 
     public String getCode() {
         var startStmtCode = getStartStmt().getCode();
-        var specificationCode = getSpecification().getCode() + ln();
-        var executionCode = getExecution().getCode();
+        var specificationCode = indent(getSpecification().getCode());
+        var executionCode = indent(getExecution().getCode());
         var internalPartCode = getInternalPart()
-                .map(part -> ln() + part.getCode())
+                .map(InternalSubprogramPart::getCode)
                 .orElse("");
         var endStmtCode = getEndStmt().getCode();
 
-        return startStmtCode + ln()
-                + indent(specificationCode + executionCode) + internalPartCode + ln()
-                + endStmtCode;
+        return Stream.of(startStmtCode, specificationCode, executionCode, internalPartCode, endStmtCode)
+                .filter(code -> !code.isBlank())
+                .collect(Collectors.joining(ln()));
     }
 }

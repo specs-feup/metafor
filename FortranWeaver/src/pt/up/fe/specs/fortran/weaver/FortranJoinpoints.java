@@ -32,6 +32,8 @@ import pt.up.fe.specs.fortran.ast.nodes.omp.clause.OmpDataSharingClause;
 import pt.up.fe.specs.fortran.ast.nodes.omp.clause.OmpOrderedClause;
 import pt.up.fe.specs.fortran.ast.nodes.omp.clause.OmpReductionClause;
 import pt.up.fe.specs.fortran.ast.nodes.program.*;
+import pt.up.fe.specs.fortran.ast.nodes.program.construct.ExecConstruct;
+import pt.up.fe.specs.fortran.ast.nodes.program.construct.ExecPartConstruct;
 import pt.up.fe.specs.fortran.ast.nodes.program.subprogram.Subroutine;
 import pt.up.fe.specs.fortran.ast.nodes.program.unit.ProgramUnit;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.*;
@@ -106,6 +108,8 @@ public class FortranJoinpoints {
         JOINPOINT_FACTORY.put(ExprInitialization.class, FExprInitialization::new);
         JOINPOINT_FACTORY.put(NameDataRef.class, FNameDataRef::new);
         JOINPOINT_FACTORY.put(FortranNode.class, FortranJoinpoints::defaultFactory);
+        JOINPOINT_FACTORY.put(ExecConstruct.class, FExecConstruct::new);
+        JOINPOINT_FACTORY.put(ExecPartConstruct.class, FExecPartConstruct::new);
     }
 
 

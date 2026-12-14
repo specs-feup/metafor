@@ -92,6 +92,10 @@
         <parameter name="stmt" type="execPartConstruct"/>
     </action>
 
+    <action name="insertLeadingComment" class="statement">
+        <parameter name="comment" type="String"/>
+    </action>
+
     <!-- RangeLoopControl -->
     <action name="setUpper" class="rangeLoopControl">
         <parameter name="upper" type="expr"/>

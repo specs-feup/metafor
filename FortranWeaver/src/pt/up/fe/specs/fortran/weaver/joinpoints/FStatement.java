@@ -28,5 +28,8 @@ public class FStatement extends AStatement {
         throw new NotImplementedException(this);
     }
 
-
+    @Override
+    public void insertLeadingCommentImpl(String comment) {
+        stmt.insertLeadingComment(comment);
+    }
 }
