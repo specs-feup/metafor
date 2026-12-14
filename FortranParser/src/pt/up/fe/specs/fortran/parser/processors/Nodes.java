@@ -84,6 +84,7 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.typedef.DataComponentDefStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.typedef.DerivedTypeStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.typedef.EndTypeStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.usestmt.*;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.where.*;
 import pt.up.fe.specs.fortran.ast.nodes.type.*;
 import pt.up.fe.specs.fortran.ast.nodes.type.attributes.*;
 import pt.up.fe.specs.fortran.ast.nodes.type.decltype.DerivedDeclType;
@@ -260,6 +261,18 @@ public class Nodes {
         processors.put(NullifyStmt.class, s::nullifyStmt);
         processors.put(NamedPointer.class, s::namedPointer);
         processors.put(ComponentPointer.class, s::componentPointer);
+
+        processors.put(WhereStmt.class, s::whereStmt);
+        processors.put(WhereConstructStmt.class, s::whereConstructStmt);
+        processors.put(WhereBodyAssignment.class, s::whereBodyAssignment);
+        processors.put(BodyWhereStmt.class, s::bodyWhereStmt);
+        processors.put(BodyWhereConstruct.class, s::bodyWhereConstruct);
+        processors.put(MaskedElsewhereStmt.class, s::maskedElsewhereStmt);
+        processors.put(ElsewhereStmt.class, s::elsewhereStmt);
+        processors.put(EndWhereStmt.class, s::endWhereStmt);
+        processors.put(WhereConstruct.class, s::whereConstruct);
+        processors.put(MaskedElsewhereBlock.class, s::maskedElsewhereBlock);
+        processors.put(ElsewhereBlock.class, s::elsewhereBlock);
 
         var e = new ExprProcessors(data);
         processors.put(StringLiteral.class, e::stringLiteral);

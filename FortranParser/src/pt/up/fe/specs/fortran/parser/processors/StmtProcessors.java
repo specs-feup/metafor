@@ -46,6 +46,7 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.typedef.DataComponentDefStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.typedef.DerivedTypeStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.typedef.EndTypeStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.usestmt.*;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.where.*;
 import pt.up.fe.specs.fortran.ast.nodes.type.attributes.DimAttrSpec;
 import pt.up.fe.specs.fortran.parser.FlangAttributes;
 import pt.up.fe.specs.fortran.parser.FlangName;
@@ -960,5 +961,85 @@ public class StmtProcessors extends ANodeProcessor {
     public void componentPointer(ComponentPointer componentPointer) {
         var structComponent = getChild(componentPointer, FlangName.STRUCTURE_COMPONENT);
         componentPointer.addChild(structComponent);
+    }
+
+    public void whereStmt(WhereStmt whereStmt) {
+        actionStmt(whereStmt);
+
+        var maskExpr = getChild(whereStmt, FlangName.EXPR);
+        whereStmt.addChild(maskExpr);
+
+        var assignmentStmt = getStmtChild(whereStmt, FlangName.ASSIGNMENT_STMT);
+        whereStmt.addChild(assignmentStmt);
+    }
+
+    public void whereConstructStmt(WhereConstructStmt whereConstructStmt) {
+        stmt(whereConstructStmt);
+
+        var maskExpr = getChild(whereConstructStmt, FlangName.EXPR);
+        whereConstructStmt.addChild(maskExpr);
+    }
+
+    public void whereBodyAssignment(WhereBodyAssignment whereBodyAssignment) {
+        var assignStmt = getStmtChild(whereBodyAssignment, FlangName.ASSIGNMENT_STMT);
+        whereBodyAssignment.addChild(assignStmt);
+    }
+
+    public void bodyWhereStmt(BodyWhereStmt bodyWhereStmt) {
+        var whereStmt = getStmtChild(bodyWhereStmt, FlangName.WHERE_STMT);
+        bodyWhereStmt.addChild(whereStmt);
+    }
+
+    public void bodyWhereConstruct(BodyWhereConstruct bodyWhereConstruct) {
+        var whereConstruct = getChild(bodyWhereConstruct, FlangName.WHERE_CONSTRUCT);
+        bodyWhereConstruct.addChild(whereConstruct);
+    }
+
+    public void maskedElsewhereStmt(MaskedElsewhereStmt maskedElsewhereStmt) {
+        stmt(maskedElsewhereStmt);
+
+        var maskExpr = getChild(maskedElsewhereStmt, FlangName.EXPR);
+        maskedElsewhereStmt.addChild(maskExpr);
+    }
+
+    public void elsewhereStmt(ElsewhereStmt elsewhereStmt) {
+        stmt(elsewhereStmt);
+    }
+
+    public void endWhereStmt(EndWhereStmt endWhereStmt) {
+        stmt(endWhereStmt);
+    }
+
+    public void whereConstruct(WhereConstruct whereConstruct) {
+        var whereConstructStmt = getStmtChild(whereConstruct, FlangName.WHERE_CONSTRUCT_STMT);
+        whereConstruct.addChild(whereConstructStmt);
+
+        var whereBodyConstructs = getChildren(whereConstruct, FlangName.WHERE_BODY_CONSTRUCT);
+        whereConstruct.addChildren(whereBodyConstructs);
+
+        var maskedElsewhereBlocks = getChildren(whereConstruct, FlangName.MASKED_ELSEWHERE);
+        whereConstruct.addChildren(maskedElsewhereBlocks);
+
+        var elsewhereBlock = getChildOptional(whereConstruct, FlangName.ELSEWHERE);
+        elsewhereBlock.ifPresent(whereConstruct::addChild);
+
+        var endWhereStmt = getStmtChild(whereConstruct, FlangName.END_WHERE_STMT);
+        whereConstruct.addChild(endWhereStmt);
+    }
+
+    public void maskedElsewhereBlock(MaskedElsewhereBlock maskedElsewhereBlock) {
+        var maskedElsewhereStmt = getStmtChild(maskedElsewhereBlock, FlangName.MASKED_ELSEWHERE_STMT);
+        maskedElsewhereBlock.addChild(maskedElsewhereStmt);
+
+        var whereBodyConstructs = getChildren(maskedElsewhereBlock, FlangName.WHERE_BODY_CONSTRUCT);
+        maskedElsewhereBlock.addChildren(whereBodyConstructs);
+    }
+
+    public void elsewhereBlock(ElsewhereBlock elsewhereBlock) {
+        var elsewhereStmt = getStmtChild(elsewhereBlock, FlangName.ELSEWHERE_STMT);
+        elsewhereBlock.addChild(elsewhereStmt);
+
+        var whereBodyConstructs = getChildren(elsewhereBlock, FlangName.WHERE_BODY_CONSTRUCT);
+        elsewhereBlock.addChildren(whereBodyConstructs);
     }
 }
