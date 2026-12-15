@@ -287,8 +287,8 @@ public class FlangToClass {
 
         NAME_TO_MAPPER.put(FlangName.FORALL_CONSTRUCT_STMT, ClassMapper.always(ForallConstructStmt.class));
         NAME_TO_MAPPER.put(FlangName.FORALL_ASSIGNMENT_STMT, ClassMapper.caseFor(ForallAssignment.class)
-                .map(FlangName.ASSIGNMENT_STMT.getStmtAttr(), ForallVarAssignment.class)
-                .map(FlangName.POINTER_ASSIGNMENT_STMT.getStmtAttr(), ForallPointerAssignment.class));
+                .map(FlangName.ASSIGNMENT_STMT, ForallVarAssignment.class)
+                .map(FlangName.POINTER_ASSIGNMENT_STMT, ForallPointerAssignment.class));
         NAME_TO_MAPPER.put(FlangName.FORALL_STMT, ClassMapper.always(ForallStmt.class));
         NAME_TO_MAPPER.put(FlangName.FORALL_BODY_CONSTRUCT, ClassMapper.caseFor(ForallBodyConstruct.class)
                 .map(FlangName.FORALL_ASSIGNMENT_STMT.getStmtAttr(), ForallBodyAssignment.class)
