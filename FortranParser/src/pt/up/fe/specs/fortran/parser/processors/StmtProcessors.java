@@ -171,7 +171,7 @@ public class StmtProcessors extends ANodeProcessor {
         ifConstruct.addChild(endIfStmt);
 
         // Assign name if present
-        var nameId = attributes(ifThenStmt).getOptionalString(FlangName.NAME.getString());
+        var nameId = attributes(ifThenStmt).getOptionalString(FlangName.NAME);
         if (nameId.isPresent()) {
             var name = attributes().get(nameId.get()).getString("source");
             ifConstruct.setOptional(IfConstruct.NAME, name);
@@ -1013,6 +1013,9 @@ public class StmtProcessors extends ANodeProcessor {
     public void whereConstruct(WhereConstruct whereConstruct) {
         var whereConstructStmt = getStmtChild(whereConstruct, FlangName.WHERE_CONSTRUCT_STMT);
         whereConstruct.addChild(whereConstructStmt);
+
+        var name = attributes().getOptionalString(whereConstructStmt, "source", FlangName.NAME);
+        whereConstruct.set(WhereConstruct.NAME, name);
 
         var whereBodyConstructs = getChildren(whereConstruct, FlangName.WHERE_BODY_CONSTRUCT);
         whereConstruct.addChildren(whereBodyConstructs);
