@@ -81,11 +81,11 @@ public class ProgramProcessors extends ANodeProcessor {
 
     public void subprogramUnit(SubprogramUnit subprogramUnit) {
         var variant = attributes(subprogramUnit).getVariantName();
-        if (variant != FlangName.SUBROUTINE_SUBPROGRAM) {
+        if (variant != FlangName.SUBROUTINE_SUBPROGRAM && variant != FlangName.FUNCTION_SUBPROGRAM) {
             throw new RuntimeException("Unknown variant: " + variant);
         }
 
-        var child = getChild(subprogramUnit, variant);
+        var child = getVariantChild(subprogramUnit);
         subprogramUnit.addChild(child);
     }
 
