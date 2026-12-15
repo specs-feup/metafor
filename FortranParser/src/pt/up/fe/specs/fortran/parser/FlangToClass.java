@@ -54,6 +54,7 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.datastmt.DataStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.datastmt.DataStmtSet;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.dimstmt.DimensionDecl;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.dimstmt.DimensionStmt;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.forall.*;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.ifstmt.*;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.implicit.DefaultImplicitStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.implicit.ImplicitNoneStmt;
@@ -282,6 +283,20 @@ public class FlangToClass {
         NAME_TO_MAPPER.put(FlangName.WHERE_CONSTRUCT, ClassMapper.always(WhereConstruct.class));
         NAME_TO_MAPPER.put(FlangName.MASKED_ELSEWHERE, ClassMapper.always(MaskedElsewhereBlock.class));
         NAME_TO_MAPPER.put(FlangName.ELSEWHERE, ClassMapper.always(ElsewhereBlock.class));
+
+        NAME_TO_MAPPER.put(FlangName.FORALL_CONSTRUCT_STMT, ClassMapper.always(ForallConstructStmt.class));
+        NAME_TO_MAPPER.put(FlangName.FORALL_ASSIGNMENT_STMT, ClassMapper.caseFor(ForallAssignment.class)
+                .map(FlangName.ASSIGNMENT_STMT.getStmtAttr(), ForallVarAssignment.class)
+                .map(FlangName.POINTER_ASSIGNMENT_STMT.getStmtAttr(), ForallPointerAssignment.class));
+        NAME_TO_MAPPER.put(FlangName.FORALL_STMT, ClassMapper.always(ForallStmt.class));
+        NAME_TO_MAPPER.put(FlangName.FORALL_BODY_CONSTRUCT, ClassMapper.caseFor(ForallBodyConstruct.class)
+                .map(FlangName.FORALL_ASSIGNMENT_STMT.getStmtAttr(), ForallBodyAssignment.class)
+                .map(FlangName.WHERE_STMT.getStmtAttr(), ForallBodyWhereStmt.class)
+                .map(FlangName.WHERE_CONSTRUCT, ForallBodyWhereConstruct.class)
+                .map(FlangName.FORALL_CONSTRUCT, ForallBodyForallConstruct.class)
+                .map(FlangName.FORALL_STMT.getStmtAttr(), ForallBodyForallStmt.class));
+        NAME_TO_MAPPER.put(FlangName.END_FORALL_STMT, ClassMapper.always(EndForallStmt.class));
+        NAME_TO_MAPPER.put(FlangName.FORALL_CONSTRUCT, ClassMapper.always(ForallConstruct.class));
 
         /// Variables
         NAME_TO_MAPPER.put(FlangName.DATA_REF, ClassMapper.caseFor(DataRef.class)

@@ -186,6 +186,13 @@ public enum FlangName implements StringProvider {
     MASKED_ELSEWHERE,
     ELSEWHERE,
 
+    FORALL_CONSTRUCT_STMT,
+    FORALL_ASSIGNMENT_STMT,
+    FORALL_STMT,
+    FORALL_BODY_CONSTRUCT,
+    END_FORALL_STMT,
+    FORALL_CONSTRUCT,
+
     // Variables
     VARIABLE,
     DESIGNATOR,
