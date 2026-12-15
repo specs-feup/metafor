@@ -26,6 +26,7 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.datastmt.DataStmtVariable;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.dimstmt.DimensionDecl;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.dimstmt.DimensionStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.enums.ImportKind;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.forall.*;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.ifstmt.*;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.implicit.DefaultImplicitStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.implicit.ImplicitNoneStmt;
@@ -1044,5 +1045,75 @@ public class StmtProcessors extends ANodeProcessor {
 
         var whereBodyConstructs = getChildren(elsewhereBlock, FlangName.WHERE_BODY_CONSTRUCT);
         elsewhereBlock.addChildren(whereBodyConstructs);
+    }
+
+    public void forallConstructStmt(ForallConstructStmt forallConstructStmt) {
+        stmt(forallConstructStmt);
+
+        var header = getChild(forallConstructStmt, FlangName.CONCURRENT_HEADER);
+        forallConstructStmt.addChild(header);
+    }
+
+    public void forallVarAssignment(ForallVarAssignment forallVarAssignment) {
+        var assignStmt = getChild(forallVarAssignment, FlangName.ASSIGNMENT_STMT);
+        forallVarAssignment.addChild(assignStmt);
+    }
+
+    public void forallPointerAssignment(ForallPointerAssignment forallPointerAssignment) {
+        var pointerAssignStmt = getChild(forallPointerAssignment, FlangName.POINTER_ASSIGNMENT_STMT);
+        forallPointerAssignment.addChild(pointerAssignStmt);
+    }
+
+    public void forallStmt(ForallStmt forallStmt) {
+        actionStmt(forallStmt);
+
+        var header = getChild(forallStmt, FlangName.CONCURRENT_HEADER);
+        forallStmt.addChild(header);
+
+        var assignStmt = getStmtChild(forallStmt, FlangName.ASSIGNMENT_STMT);
+        forallStmt.addChild(assignStmt);
+    }
+
+    public void forallBodyAssignment(ForallBodyAssignment forallBodyAssignment) {
+        var forallAssign = getStmtChild(forallBodyAssignment, FlangName.FORALL_ASSIGNMENT_STMT);
+        forallBodyAssignment.addChild(forallAssign);
+    }
+
+    public void forallBodyWhereStmt(ForallBodyWhereStmt forallBodyWhereStmt) {
+        var whereStmt = getStmtChild(forallBodyWhereStmt, FlangName.WHERE_STMT);
+        forallBodyWhereStmt.addChild(whereStmt);
+    }
+
+    public void forallBodyWhereConstruct(ForallBodyWhereConstruct forallBodyWhereConstruct) {
+        var whereConstruct = getChild(forallBodyWhereConstruct, FlangName.WHERE_CONSTRUCT);
+        forallBodyWhereConstruct.addChild(whereConstruct);
+    }
+
+    public void forallBodyForallConstruct(ForallBodyForallConstruct forallBodyForallConstruct) {
+        var forallConstruct = getChild(forallBodyForallConstruct, FlangName.FORALL_CONSTRUCT);
+        forallBodyForallConstruct.addChild(forallConstruct);
+    }
+
+    public void forallBodyForallStmt(ForallBodyForallStmt forallBodyForallStmt) {
+        var forallStmt = getStmtChild(forallBodyForallStmt, FlangName.FORALL_STMT);
+        forallBodyForallStmt.addChild(forallStmt);
+    }
+
+    public void endForallStmt(EndForallStmt endForallStmt) {
+        stmt(endForallStmt);
+    }
+
+    public void forallConstruct(ForallConstruct forallConstruct) {
+        var forallConstructStmt = getStmtChild(forallConstruct, FlangName.FORALL_CONSTRUCT_STMT);
+        forallConstruct.addChild(forallConstructStmt);
+
+        var name = attributes().getOptionalString(forallConstructStmt, "source", FlangName.NAME);
+        forallConstruct.set(ForallConstruct.NAME, name);
+
+        var constructs = getChildren(forallConstruct, FlangName.FORALL_BODY_CONSTRUCT);
+        forallConstruct.addChildren(constructs);
+
+        var endForallStmt = getStmtChild(forallConstruct, FlangName.END_FORALL_STMT);
+        forallConstruct.addChild(endForallStmt);
     }
 }

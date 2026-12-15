@@ -63,6 +63,7 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.AbstractInterfaceStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.DefaultInterfaceStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.EndInterfaceStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.InterfaceStmt;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.ConcurrentHeader;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoConstruct;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.EndDoStmt;
@@ -399,6 +400,7 @@ public class FlangToClass {
         NAME_TO_MAPPER.put(FlangName.LOOP_BOUNDS, ClassMapper.always(RangeLoopControl.class));
         NAME_TO_MAPPER.put(FlangName.CONCURRENT, ClassMapper.always(ConcurrentLoopControl.class));
         NAME_TO_MAPPER.put(FlangName.CONCURRENT_CONTROL, ClassMapper.always(ConcurrentRange.class));
+        NAME_TO_MAPPER.put(FlangName.CONCURRENT_HEADER, ClassMapper.always(ConcurrentHeader.class));
 
         ///  ATTRIBUTES
         NAME_TO_MAPPER.put(FlangName.ATTR_SPEC, ClassMapper.caseFor(AttrSpec.class)

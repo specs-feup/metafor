@@ -3,6 +3,7 @@ package pt.up.fe.specs.fortran.ast.nodes.stmt.loop;
 import org.suikasoft.jOptions.Interfaces.DataStore;
 import pt.up.fe.specs.fortran.ast.nodes.FortranNode;
 import pt.up.fe.specs.fortran.ast.nodes.expr.Expr;
+import pt.up.fe.specs.fortran.ast.nodes.loops.ConcurrentRange;
 import pt.up.fe.specs.fortran.ast.nodes.type.IntegerType;
 
 import java.util.Collection;
@@ -20,8 +21,8 @@ public class ConcurrentHeader extends FortranNode {
         return getChildTry(IntegerType.class, 0);
     }
 
-    public List<ConcurrentControl> getControls() {
-        return getChildrenOf(ConcurrentControl.class);
+    public List<ConcurrentRange> getRanges() {
+        return getChildrenOf(ConcurrentRange.class);
     }
 
     public Optional<Expr> getMaskExpr() {
@@ -34,14 +35,14 @@ public class ConcurrentHeader extends FortranNode {
                 .map(integerType -> integerType.getCode() + " :: ")
                 .orElse("");
 
-        var controlsCode = getControls().stream()
-                .map(ConcurrentControl::getCode)
+        var rangesCode = getRanges().stream()
+                .map(ConcurrentRange::getCode)
                 .collect(Collectors.joining(", "));
 
         var maskExprCode = getMaskExpr()
                 .map(maskExpr -> ", " + maskExpr.getCode())
                 .orElse("");
 
-        return "(" + integerTypeCode + controlsCode + maskExprCode + ")";
+        return "(" + integerTypeCode + rangesCode + maskExprCode + ")";
     }
 }

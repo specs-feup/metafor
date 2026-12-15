@@ -61,12 +61,14 @@ import pt.up.fe.specs.fortran.ast.nodes.stmt.datastmt.DataStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.datastmt.DataStmtSet;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.dimstmt.DimensionDecl;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.dimstmt.DimensionStmt;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.forall.*;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.ifstmt.*;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.implicit.DefaultImplicitStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.implicit.ImplicitNoneStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.AbstractInterfaceStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.DefaultInterfaceStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.interfaces.EndInterfaceStmt;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.ConcurrentHeader;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoConstruct;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.DoStmt;
 import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.EndDoStmt;
@@ -274,6 +276,18 @@ public class Nodes {
         processors.put(MaskedElsewhereBlock.class, s::maskedElsewhereBlock);
         processors.put(ElsewhereBlock.class, s::elsewhereBlock);
 
+        processors.put(ForallConstructStmt.class, s::forallConstructStmt);
+        processors.put(ForallVarAssignment.class, s::forallVarAssignment);
+        processors.put(ForallPointerAssignment.class, s::forallPointerAssignment);
+        processors.put(ForallStmt.class, s::forallStmt);
+        processors.put(ForallBodyAssignment.class, s::forallBodyAssignment);
+        processors.put(ForallBodyWhereStmt.class, s::forallBodyWhereStmt);
+        processors.put(ForallBodyWhereConstruct.class, s::forallBodyWhereConstruct);
+        processors.put(ForallBodyForallConstruct.class, s::forallBodyForallConstruct);
+        processors.put(ForallBodyForallStmt.class, s::forallBodyForallStmt);
+        processors.put(EndForallStmt.class, s::endForallStmt);
+        processors.put(ForallConstruct.class, s::forallConstruct);
+
         var e = new ExprProcessors(data);
         processors.put(StringLiteral.class, e::stringLiteral);
         processors.put(IntLiteral.class, e::intLiteral);
@@ -355,6 +369,7 @@ public class Nodes {
         processors.put(RangeLoopControl.class, l::loopRange);
         processors.put(ConcurrentLoopControl.class, l::concurrentLoopControl);
         processors.put(ConcurrentRange.class, l::concurrentRange);
+        processors.put(ConcurrentHeader.class, l::concurrentHeader);
 
         var i = new IoProcessors(data, s);
         processors.put(OpenStmt.class, i::openStmt);
