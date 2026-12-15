@@ -970,7 +970,7 @@ public class StmtProcessors extends ANodeProcessor {
         var maskExpr = getChild(whereStmt, FlangName.EXPR);
         whereStmt.addChild(maskExpr);
 
-        var assignmentStmt = getStmtChild(whereStmt, FlangName.ASSIGNMENT_STMT);
+        var assignmentStmt = getChild(whereStmt, FlangName.ASSIGNMENT_STMT);
         whereStmt.addChild(assignmentStmt);
     }
 
@@ -1070,7 +1070,7 @@ public class StmtProcessors extends ANodeProcessor {
         var header = getChild(forallStmt, FlangName.CONCURRENT_HEADER);
         forallStmt.addChild(header);
 
-        var assignStmt = getStmtChild(forallStmt, FlangName.ASSIGNMENT_STMT);
+        var assignStmt = getUnlabeledStmtChild(forallStmt, FlangName.FORALL_ASSIGNMENT_STMT);
         forallStmt.addChild(assignStmt);
     }
 
