@@ -9,8 +9,8 @@ import { DataRef, DoConstruct, ExecPartConstruct, RangeLoopControl } from "../Jo
  */
 function substituteVar(stmt: ExecPartConstruct, varName: string, offset: number): ExecPartConstruct {
   const copy = stmt.deepCopy() as ExecPartConstruct;
-  if (offset === 0) return copy;
   // TODO(Process-ing): Fix this (with current API, pretty sure this is impossible)
+  // if (offset === 0) return copy;
   // for (const ref of Query.searchFrom(copy, DataRef, { name: varName })) {
   //   const binOp = FortranJoinPoints.binaryOperatorAdd(ref.deepCopy(), FortranJoinPoints.intLiteral(offset));
   //   ref.replaceWith(binOp)
