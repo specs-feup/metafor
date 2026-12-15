@@ -1,12 +1,16 @@
 package pt.up.fe.specs.fortran.ast.nodes.alloc;
 
+import org.suikasoft.jOptions.Datakey.DataKey;
+import org.suikasoft.jOptions.Datakey.KeyFactory;
 import org.suikasoft.jOptions.Interfaces.DataStore;
 import pt.up.fe.specs.fortran.ast.nodes.FortranNode;
-import pt.up.fe.specs.fortran.ast.nodes.expr.DataRef;
-import pt.up.fe.specs.fortran.ast.nodes.type.shapes.AllocateShapeSpecification;
+import pt.up.fe.specs.fortran.ast.nodes.expr.dataref.AllocObject;
+import pt.up.fe.specs.fortran.ast.nodes.specification.coshape.AllocCoarraySpec;
+import pt.up.fe.specs.fortran.ast.nodes.specification.shape.ExplicitShape;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class Allocation extends FortranNode {
@@ -14,32 +18,32 @@ public class Allocation extends FortranNode {
         super(data, children);
     }
 
-    public DataRef getRef() {
-        return getChild(DataRef.class);
+    public AllocObject getObject() {
+        return getChild(AllocObject.class);
     }
 
-    public List<AllocateShapeSpecification> getShapes() {
-        return getChildrenOf(AllocateShapeSpecification.class);
+    public List<ExplicitShape> getShapes() {
+        return getChildrenOf(ExplicitShape.class);
     }
 
-    public List<AllocOption> getOptions() {
-        return getChildrenOf(AllocOption.class);
+    public Optional<AllocCoarraySpec> getCoarraySpec() {
+        return getChildTry(AllocCoarraySpec.class, getNumChildren() - 1);
     }
 
     @Override
     public String getCode() {
-        StringBuilder code = new StringBuilder();
+        var objectCode = getObject().getCode();
 
-        code.append(getRef().getCode()).append("(");
+        var shapes = getShapes();
+        var shapesCode = shapes.isEmpty() ? ""
+                : shapes.stream()
+                        .map(ExplicitShape::getCode)
+                        .collect(Collectors.joining(", ", "(", ")"));
 
-        code.append(getShapes()
-                .stream()
-                .map(AllocateShapeSpecification::getCode)
-                .collect(Collectors.joining(", "))
-        );
+        var coarraySpecCode = getCoarraySpec()
+                .map(AllocCoarraySpec::getCode)
+                .orElse("");
 
-        code.append(")");
-
-        return code.toString();
+        return objectCode + shapesCode + coarraySpecCode;
     }
 }

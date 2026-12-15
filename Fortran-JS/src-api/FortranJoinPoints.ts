@@ -4,7 +4,7 @@ import FortranJavaTypes from "./FortranJavaTypes.js";
 import {flattenArgsArray} from "@specs-feup/lara/api/lara/core/LaraCore.js";
 
 export default class FortranJoinPoints {
-    static ompLoopConstruct(loop: Joinpoints.DoStatement, clauses: Joinpoints.OmpClause[]): Joinpoints.OmpLoopConstruct {
+    static ompLoopConstruct(loop: Joinpoints.DoConstruct, clauses: Joinpoints.OmpClause[]): Joinpoints.OmpLoopConstruct {
         return wrapJoinPoint(FortranJavaTypes.AstFactory.ompLoopConstruct(
             unwrapJoinPoint(loop),
             flattenArgsArray(clauses).map(unwrapJoinPoint)
@@ -40,7 +40,7 @@ export default class FortranJoinPoints {
         return wrapJoinPoint(FortranJavaTypes.AstFactory.emptyOmpBlockConstruct());
     }
 
-    static execution(stmts: Joinpoints.ExecutableStatement[]): Joinpoints.Execution {
+    static execution(stmts: Joinpoints.ExecPartConstruct[]): Joinpoints.Execution {
         return wrapJoinPoint(FortranJavaTypes.AstFactory.execution(
             flattenArgsArray(stmts).map(unwrapJoinPoint)
         ));
@@ -88,8 +88,8 @@ export default class FortranJoinPoints {
         ));
     }
 
-    static doStatement(control: Joinpoints.RangeLoopControl): Joinpoints.DoStatement {
-        return wrapJoinPoint(FortranJavaTypes.AstFactory.doStatement(unwrapJoinPoint(control)));
+    static doConstruct(control: Joinpoints.RangeLoopControl): Joinpoints.DoConstruct {
+        return wrapJoinPoint(FortranJavaTypes.AstFactory.doConstruct(unwrapJoinPoint(control)));
     }
 
     static intrinsicCall(name: string, args: Joinpoints.Expr[]): Joinpoints.Expr {

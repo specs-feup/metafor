@@ -33,7 +33,8 @@
             <parameter name="jp" type="joinpoint"/>
         </attribute>
 
-        <attribute name="indexOfSelf" type="int" tooltip="Returns the index of this join point in relation to its parent"/>
+        <attribute name="indexOfSelf" type="int"
+                   tooltip="Returns the index of this join point in relation to its parent"/>
     </global>
 
     <!-- PROGRAM -->
@@ -66,48 +67,46 @@
         <attribute name="expr" type="expr"/>
     </artifact>
 
-    <!-- DATAREF -->
-    <artifact class="dataRef">
+    <!-- NAMEDATAREF -->
+    <artifact class="nameDataRef">
         <attribute name="name" type="String"/>
     </artifact>
 
-    <!-- LITEARL -->
+    <!-- LITERAL -->
     <artifact class="literal">
-        <attribute name="literal" type="String"/>
     </artifact>
 
     <!-- LOOP CONTROL -->
     <artifact class="rangeLoopControl">
-        <attribute name="var" type="dataRef"/>
+        <attribute name="var" type="String"/>
         <attribute name="lower" type="expr"/>
         <attribute name="upper" type="expr"/>
         <attribute name="step" type="expr"/>
     </artifact>
 
     <!-- DO LOOP -->
-    <artifact class="doStatement">
+    <artifact class="doConstruct">
         <attribute name="control" type="loopControl"/>
-        <attribute name="body" type="execution"/>
+        <attribute name="body" type="execBlock"/>
         <attribute name="kind" type="{while, range, concurrent}"/>
     </artifact>
 
     <!-- STATEMENT BLOCKS -->
-    <artifact class="statementBlock">
-        <attribute name="stmts" type="statement[]"/>
+    <artifact class="execBlock">
+        <attribute name="constructs" type="execPartConstruct[]"/>
     </artifact>
 
     <artifact class="execution">
-        <attribute name="executableStmts" type="executableStatement[]"/>
     </artifact>
 
     <artifact class="specification">
-        <attribute name="specificationStmts" type="specificationStatement[]"/>
+        <!--        <attribute name="declConstructs" type="declConstructs[]"/>-->
     </artifact>
 
     <!-- ARRAY SUBSCRIPT -->
-    <artifact class="arraySubscriptExpr">
-        <attribute name="var" type="dataRef"/>
-        <attribute name="subscripts" type="sectionSubscript[]"/>
+    <artifact class="arrayElement">
+        <attribute name="array" type="dataRef"/>
+        <attribute name="subscripts" type="expr[]"/>
     </artifact>
 
     <!-- COMPILER DIRECTIVE -->
@@ -122,14 +121,18 @@
         <!-- TODO how to represent optionals? -->
     </artifact>
 
-    <!-- PROGRAM UNIT -->
-    <artifact class="programUnit">
-        <attribute name="specification" type="specification" tooltip="Returns the unit's specification part"/>
+    <!-- MAIN PROGRAM -->
+    <artifact class="mainProgram">
+        <attribute name="specification" type="specification" tooltip="Returns the main program's specification part"/>
     </artifact>
 
-    <!-- SUBROUTINE -->
+    <!-- SUBPROGRAM -->
+    <artifact class="subprogram">
+        <attribute name="specification" type="specification" tooltip="Returns the subprogram's specification part"/>
+    </artifact>
+
     <artifact class="subroutine">
-        <attribute name="moduleName" type="String"/>
+        <attribute name="name" type="String"/>
     </artifact>
 
     <!-- USE STATEMENT -->
@@ -156,7 +159,7 @@
 
     <artifact class="ifThenBlock">
         <attribute name="header" type="ifThenStatement"/>
-        <attribute name="body" type="statementBlock"/>
+        <attribute name="body" type="execBlock"/>
     </artifact>
 
     <artifact class="ifThenStatement">
@@ -165,7 +168,7 @@
 
     <artifact class="elseIfBlock">
         <attribute name="header" type="elseIfStatement"/>
-        <attribute name="body" type="statementBlock"/>
+        <attribute name="body" type="execBlock"/>
     </artifact>
 
     <artifact class="elseIfStatement">
@@ -173,13 +176,13 @@
     </artifact>
 
     <artifact class="elseBlock">
-        <attribute name="body" type="statementBlock"/>
+        <attribute name="body" type="execBlock"/>
     </artifact>
 
     <!-- DECLARATIONS -->
     <artifact class="typeDeclarationStatement">
         <attribute name="decls" type="entityDecl[]"/>
-        <attribute name="attrs" type="attributeSpecifier[]"/>
+        <attribute name="attrs" type="attrSpec[]"/>
     </artifact>
 
     <artifact class="exprInitialization">

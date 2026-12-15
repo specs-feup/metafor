@@ -1,4 +1,4 @@
-import { DoStatement, RangeLoopControl } from "../Joinpoints.js";
+import { DoConstruct, RangeLoopControl } from "../Joinpoints.js";
 
 /**
  * Splits a do-loop with multiple body statements into one loop per statement.
@@ -24,10 +24,10 @@ import { DoStatement, RangeLoopControl } from "../Joinpoints.js";
  * @param $loop - The do-loop to split.
  * @returns The replacement loops inserted into the AST, in source order.
  */
-export default function loopFission($loop: DoStatement): DoStatement[] {
+export default function loopFission($loop: DoConstruct): DoConstruct[] {
   const copiedLoopScopeTemplate = $loop.copyScope()
-  const statements = $loop.body.executableStmts
-  const result: DoStatement[] = []
+  const statements = $loop.body.constructs
+  const result: DoConstruct[] = []
 
   if (!canFission($loop)) {
     return [$loop]
@@ -44,7 +44,7 @@ export default function loopFission($loop: DoStatement): DoStatement[] {
   return result
 }
 
-export function canFission($loop: DoStatement): boolean {
+export function canFission($loop: DoConstruct): boolean {
   return $loop.control instanceof RangeLoopControl
-    && $loop.body.executableStmts.length > 1;
+    && $loop.body.constructs.length > 1;
 }

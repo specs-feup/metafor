@@ -14,9 +14,7 @@
 
     <joinpoint class="binaryOperator" extends="expr" tooltip="Represents a binary operation"/>
 
-    <joinpoint class="executableStatement" extends="statement" tooltip="Represents an executable statement"/>
-
-    <joinpoint class="actionStatement" extends="executableStatement" tooltip="Represents an action statement"/>
+    <joinpoint class="actionStatement" extends="statement" tooltip="Represents an executable statement"/>
 
     <joinpoint class="assignmentStatement" extends="actionStatement" tooltip="Represents an assignment statement"/>
 
@@ -24,41 +22,54 @@
 
     <joinpoint class="dataRef" extends="designator" tooltip="Represents a data reference"/>
 
+    <joinpoint class="nameDataRef" extends="dataRef" tooltip="Represents a data reference that is a name"/>
+
     <joinpoint class="literal" extends="expr" tooltip="Represents a literal"/>
 
-    <joinpoint class="intLiteral" extends="literal"/>
+    <joinpoint class="kindedLiteral" extends="literal" tooltip="Represents a literal with a kind specifier"/>
 
-    <joinpoint class="stringLiteral" extends="literal"/>
+    <joinpoint class="intLiteral" extends="kindedLiteral"/>
 
-    <joinpoint class="realLiteral" extends="literal"/>
+    <joinpoint class="stringLiteral" extends="kindedLiteral"/>
 
-    <joinpoint class="doStatement" extends="executableStatement" tooltip="Represents a do loop"/>
+    <joinpoint class="realLiteral" extends="kindedLiteral"/>
 
-    <joinpoint class="loopControl" tooltip="Represents the loop control structure, with specialized subclasses for different loop kinds"/>
+    <joinpoint class="execPartConstruct"/>
+
+    <joinpoint class="execConstruct" extends="execPartConstruct"/>
+
+    <joinpoint class="doConstruct" extends="execConstruct" tooltip="Represents a do loop"/>
+
+    <joinpoint class="loopControl"
+               tooltip="Represents the loop control structure, with specialized subclasses for different loop kinds"/>
 
     <joinpoint class="rangeLoopControl" extends="loopControl"/>
 
-    <joinpoint class="statementBlock"/>
+    <joinpoint class="execBlock"/>
 
-    <joinpoint class="execution" extends="statementBlock"/>
+    <joinpoint class="execution" extends="execBlock"/>
 
-    <joinpoint class="specification" extends="statementBlock"/>
+    <joinpoint class="specification"/>
 
-    <joinpoint class="arraySubscriptExpr" extends="dataRef" tooltip="Represents an access to one (or several) elements of an array"/>
+    <joinpoint class="arrayElement" extends="dataRef"
+               tooltip="Represents an access to one (or several) elements of an array"/>
 
-    <joinpoint class="compilerDirective" extends="executableStatement"/>
+    <joinpoint class="compilerDirective" extends="statement"/>
 
     <joinpoint class="nameValue" tooltip="Represents a name/value pair in a compiler directive"/>
 
-    <joinpoint class="ompConstruct" tooltip="Represents a generic OpenMP construct" extends="executableStatement"/>
+    <joinpoint class="ompConstruct" extends="execConstruct" tooltip="Represents a generic OpenMP construct"/>
 
-    <joinpoint class="ompBlockConstruct" tooltip="Represents an OpenMP block construct (such as parallel or task)" extends="ompConstruct"/>
+    <joinpoint class="ompBlockConstruct" tooltip="Represents an OpenMP block construct (such as parallel or task)"
+               extends="ompConstruct"/>
 
-    <joinpoint class="ompLoopConstruct" tooltip="Represents an OpenMP loop construct (such as do or do parallel)" extends="ompConstruct"/>
+    <joinpoint class="ompLoopConstruct" tooltip="Represents an OpenMP loop construct (such as do or do parallel)"
+               extends="ompConstruct"/>
 
     <joinpoint class="ompClause" tooltip="Represents an OpenMP clause"/>
 
-    <joinpoint class="ompDataSharingClause" tooltip="Represents an OpenMP datasharing clause (public, private, ...)" extends="ompClause"/>
+    <joinpoint class="ompDataSharingClause" tooltip="Represents an OpenMP datasharing clause (public, private, ...)"
+               extends="ompClause"/>
 
     <joinpoint class="ompReductionClause" extends="ompClause"/>
 
@@ -66,21 +77,27 @@
 
     <joinpoint class="useStatement" extends="statement"/>
 
+    <joinpoint class="useRenameStatement" extends="useStatement"/>
+
+    <joinpoint class="useOnlyStatement" extends="useStatement"/>
+
     <joinpoint class="programUnit"/>
 
     <joinpoint class="mainProgram" extends="programUnit"/>
 
-    <joinpoint class="subroutine" extends="programUnit"/>
+    <joinpoint class="subprogram"/>
+
+    <joinpoint class="internalSubprogram" extends="subprogram"/>
+
+    <joinpoint class="subroutine" extends="internalSubprogram"/>
 
     <joinpoint class="specificationStatement" extends="statement"/>
 
     <joinpoint class="typeDeclarationStatement" extends="specificationStatement"/>
 
-    <joinpoint class="attributeSpecifier"/>
+    <joinpoint class="attrSpec"/>
 
-    <joinpoint class="keywordAttributeSpecifier" extends="attributeSpecifier"/>
-
-    <joinpoint class="parameterKeyword" extends="keywordAttributeSpecifier"/>
+    <joinpoint class="otherAttrSpec" extends="attrSpec"/>
 
     <joinpoint class="fortranDecl"/>
 
@@ -92,7 +109,7 @@
 
     <joinpoint class="ifStatement" extends="actionStatement"/>
 
-    <joinpoint class="ifConstruct" extends="executableStatement" tooltip="Represents the root of an if construct"/>
+    <joinpoint class="ifConstruct" extends="execConstruct" tooltip="Represents the root of an if construct"/>
 
     <joinpoint class="ifThenBlock" tooltip="Represents the first block of an if construct"/>
 

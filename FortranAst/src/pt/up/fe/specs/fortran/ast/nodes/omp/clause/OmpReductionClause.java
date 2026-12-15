@@ -4,7 +4,7 @@ import org.suikasoft.jOptions.Datakey.DataKey;
 import org.suikasoft.jOptions.Datakey.KeyFactory;
 import org.suikasoft.jOptions.Interfaces.DataStore;
 import pt.up.fe.specs.fortran.ast.nodes.FortranNode;
-import pt.up.fe.specs.fortran.ast.nodes.expr.DataRef;
+import pt.up.fe.specs.fortran.ast.nodes.expr.dataref.DataRef;
 import pt.up.fe.specs.fortran.ast.nodes.expr.enums.BinaryOperatorKind;
 
 import java.util.Collection;
@@ -29,6 +29,6 @@ public class OmpReductionClause extends OmpClause {
                 .map(DataRef::getCode)
                 .collect(Collectors.joining(", "));
 
-        return get(KIND).getCode() + "(" + get(OPERATOR).getOpString() + ":" + names + ")";
+        return get(KIND).getCode() + "(" + encase(get(OPERATOR).getString()) + ":" + names + ")";
     }
 }

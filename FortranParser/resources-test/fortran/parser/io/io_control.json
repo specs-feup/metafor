@@ -1,0 +1,3365 @@
+{
+  "fileExtension": "f90",
+  "nodes": [
+    {
+      "id": "0x636dc3ae2f00-Program",
+      "ProgramUnit": [
+        "0x636dc3b219f0-ProgramUnit"
+      ]
+    },
+    {
+      "id": "0x636dc3b219f0-ProgramUnit",
+      "variantKey": "MainProgram",
+      "MainProgram": "0x636dc3b205d0-MainProgram"
+    },
+    {
+      "id": "0x636dc3b205d0-MainProgram",
+      "Statement<ProgramStmt>": "0x636dc3b20718-Statement<ProgramStmt>",
+      "SpecificationPart": "0x636dc3b20670-SpecificationPart",
+      "ExecutionPart": "0x636dc3b20658-ExecutionPart",
+      "Statement<EndProgramStmt>": "0x636dc3b205d0-Statement<EndProgramStmt>"
+    },
+    {
+      "id": "0x636dc3b20718-Statement<ProgramStmt>",
+      "statement": "0x636dc3b20728-ProgramStmt",
+      "source": "program IO_CONTROL_SPECS"
+    },
+    {
+      "id": "0x636dc3b20728-ProgramStmt",
+      "Name": "0x636dc3b20728-Name"
+    },
+    {
+      "id": "0x636dc3b20728-Name",
+      "source": "IO_CONTROL_SPECS",
+      "scope": "Global"
+    },
+    {
+      "id": "0x636dc3b20670-SpecificationPart",
+      "ImplicitPart": "0x636dc3b20688-ImplicitPart",
+      "DeclarationConstruct": [
+        "0x636dc3af0170-DeclarationConstruct",
+        "0x636dc3af0110-DeclarationConstruct",
+        "0x636dc3b1fbe0-DeclarationConstruct",
+        "0x636dc3b1fcc0-DeclarationConstruct",
+        "0x636dc3b0d950-DeclarationConstruct",
+        "0x636dc3b0dc00-DeclarationConstruct",
+        "0x636dc3aefda0-DeclarationConstruct"
+      ]
+    },
+    {
+      "id": "0x636dc3b20688-ImplicitPart"
+    },
+    {
+      "id": "0x636dc3af0170-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x636dc3af0170-SpecificationConstruct"
+    },
+    {
+      "id": "0x636dc3af0170-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x636dc3af0170-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x636dc3af0170-Statement<TypeDeclarationStmt>",
+      "statement": "0x636dc3b1f170-TypeDeclarationStmt",
+      "source": "integer :: u_seq, u_dir, u_stream"
+    },
+    {
+      "id": "0x636dc3b1f170-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x636dc3b1f1a0-DeclarationTypeSpec",
+      "EntityDecl": [
+        "0x636dc3b1f460-EntityDecl",
+        "0x636dc3b1f280-EntityDecl",
+        "0x636dc3b1f370-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x636dc3b1f1a0-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x636dc3b1f1a0-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1f1a0-IntrinsicTypeSpec",
+      "variantKey": "IntegerTypeSpec",
+      "IntegerTypeSpec": "0x636dc3b1f1a0-IntegerTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1f1a0-IntegerTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1f460-EntityDecl",
+      "Name": "0x636dc3b1f518-Name"
+    },
+    {
+      "id": "0x636dc3b1f518-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b1f280-EntityDecl",
+      "Name": "0x636dc3b1f338-Name"
+    },
+    {
+      "id": "0x636dc3b1f338-Name",
+      "source": "u_dir",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b1f370-EntityDecl",
+      "Name": "0x636dc3b1f428-Name"
+    },
+    {
+      "id": "0x636dc3b1f428-Name",
+      "source": "u_stream",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3af0110-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x636dc3af0110-SpecificationConstruct"
+    },
+    {
+      "id": "0x636dc3af0110-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x636dc3af0110-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x636dc3af0110-Statement<TypeDeclarationStmt>",
+      "statement": "0x636dc3b1f1f0-TypeDeclarationStmt",
+      "source": "integer :: ios, async_id, chars_read"
+    },
+    {
+      "id": "0x636dc3b1f1f0-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x636dc3b1f220-DeclarationTypeSpec",
+      "EntityDecl": [
+        "0x636dc3b1f7b0-EntityDecl",
+        "0x636dc3b1f5d0-EntityDecl",
+        "0x636dc3b1f6c0-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x636dc3b1f220-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x636dc3b1f220-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1f220-IntrinsicTypeSpec",
+      "variantKey": "IntegerTypeSpec",
+      "IntegerTypeSpec": "0x636dc3b1f220-IntegerTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1f220-IntegerTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1f7b0-EntityDecl",
+      "Name": "0x636dc3b1f868-Name"
+    },
+    {
+      "id": "0x636dc3b1f868-Name",
+      "source": "ios",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b1f5d0-EntityDecl",
+      "Name": "0x636dc3b1f688-Name"
+    },
+    {
+      "id": "0x636dc3b1f688-Name",
+      "source": "async_id",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b1f6c0-EntityDecl",
+      "Name": "0x636dc3b1f778-Name"
+    },
+    {
+      "id": "0x636dc3b1f778-Name",
+      "source": "chars_read",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b1fbe0-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x636dc3b1fbe0-SpecificationConstruct"
+    },
+    {
+      "id": "0x636dc3b1fbe0-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x636dc3b1fbe0-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x636dc3b1fbe0-Statement<TypeDeclarationStmt>",
+      "statement": "0x636dc3b1f540-TypeDeclarationStmt",
+      "source": "character(len=200) :: io_message"
+    },
+    {
+      "id": "0x636dc3b1f540-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x636dc3b1f570-DeclarationTypeSpec",
+      "EntityDecl": [
+        "0x636dc3b1fa10-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x636dc3b1f570-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x636dc3b1f570-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1f570-IntrinsicTypeSpec",
+      "variantKey": "Character",
+      "Character": "0x636dc3b1f570-Character"
+    },
+    {
+      "id": "0x636dc3b1f570-Character",
+      "CharSelector": "0x636dc3b1f570-CharSelector"
+    },
+    {
+      "id": "0x636dc3b1f570-CharSelector",
+      "variantKey": "LengthSelector",
+      "LengthSelector": "0x636dc3b1f570-LengthSelector"
+    },
+    {
+      "id": "0x636dc3b1f570-LengthSelector",
+      "variantKey": "TypeParamValue",
+      "TypeParamValue": "0x636dc3b1f570-TypeParamValue"
+    },
+    {
+      "id": "0x636dc3b1f570-TypeParamValue",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3a82790-Expr"
+    },
+    {
+      "id": "0x636dc3a82790-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3a827b0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3a827b0-LiteralConstant",
+      "variantKey": "IntLiteralConstant",
+      "IntLiteralConstant": "0x636dc3a827b0-IntLiteralConstant"
+    },
+    {
+      "id": "0x636dc3a827b0-IntLiteralConstant",
+      "CharBlock": "200"
+    },
+    {
+      "id": "0x636dc3b1fa10-EntityDecl",
+      "Name": "0x636dc3b1fac8-Name"
+    },
+    {
+      "id": "0x636dc3b1fac8-Name",
+      "source": "io_message",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b1fcc0-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x636dc3b1fcc0-SpecificationConstruct"
+    },
+    {
+      "id": "0x636dc3b1fcc0-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x636dc3b1fcc0-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x636dc3b1fcc0-Statement<TypeDeclarationStmt>",
+      "statement": "0x636dc3b1f890-TypeDeclarationStmt",
+      "source": "character(len=20) :: text_buffer"
+    },
+    {
+      "id": "0x636dc3b1f890-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x636dc3b1f8c0-DeclarationTypeSpec",
+      "EntityDecl": [
+        "0x636dc3a98270-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x636dc3b1f8c0-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x636dc3b1f8c0-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1f8c0-IntrinsicTypeSpec",
+      "variantKey": "Character",
+      "Character": "0x636dc3b1f8c0-Character"
+    },
+    {
+      "id": "0x636dc3b1f8c0-Character",
+      "CharSelector": "0x636dc3b1f8c0-CharSelector"
+    },
+    {
+      "id": "0x636dc3b1f8c0-CharSelector",
+      "variantKey": "LengthSelector",
+      "LengthSelector": "0x636dc3b1f8c0-LengthSelector"
+    },
+    {
+      "id": "0x636dc3b1f8c0-LengthSelector",
+      "variantKey": "TypeParamValue",
+      "TypeParamValue": "0x636dc3b1f8c0-TypeParamValue"
+    },
+    {
+      "id": "0x636dc3b1f8c0-TypeParamValue",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b26e90-Expr"
+    },
+    {
+      "id": "0x636dc3b26e90-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b26eb0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b26eb0-LiteralConstant",
+      "variantKey": "IntLiteralConstant",
+      "IntLiteralConstant": "0x636dc3b26eb0-IntLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b26eb0-IntLiteralConstant",
+      "CharBlock": "20"
+    },
+    {
+      "id": "0x636dc3a98270-EntityDecl",
+      "Name": "0x636dc3a98328-Name"
+    },
+    {
+      "id": "0x636dc3a98328-Name",
+      "source": "text_buffer",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b0d950-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x636dc3b0d950-SpecificationConstruct"
+    },
+    {
+      "id": "0x636dc3b0d950-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x636dc3b0d950-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x636dc3b0d950-Statement<TypeDeclarationStmt>",
+      "statement": "0x636dc3b1f910-TypeDeclarationStmt",
+      "source": "real :: x = 123.456"
+    },
+    {
+      "id": "0x636dc3b1f910-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x636dc3b1f940-DeclarationTypeSpec",
+      "EntityDecl": [
+        "0x636dc3b0d860-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x636dc3b1f940-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x636dc3b1f940-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1f940-IntrinsicTypeSpec",
+      "variantKey": "Real",
+      "Real": "0x636dc3b1f940-Real"
+    },
+    {
+      "id": "0x636dc3b1f940-Real"
+    },
+    {
+      "id": "0x636dc3b0d860-EntityDecl",
+      "Name": "0x636dc3b0d918-Name",
+      "Initialization": "0x636dc3b0d860-Initialization"
+    },
+    {
+      "id": "0x636dc3b0d918-Name",
+      "source": "x",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b0d860-Initialization",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b0d770-Expr"
+    },
+    {
+      "id": "0x636dc3b0d770-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b0d790-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0d790-LiteralConstant",
+      "variantKey": "RealLiteralConstant",
+      "RealLiteralConstant": "0x636dc3b0d790-RealLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0d790-RealLiteralConstant",
+      "real": "0x636dc3b0d790-Real"
+    },
+    {
+      "id": "0x636dc3b0d790-Real",
+      "source": "123.456"
+    },
+    {
+      "id": "0x636dc3b0dc00-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x636dc3b0dc00-SpecificationConstruct"
+    },
+    {
+      "id": "0x636dc3b0dc00-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x636dc3b0dc00-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x636dc3b0dc00-Statement<TypeDeclarationStmt>",
+      "statement": "0x636dc3b1fc30-TypeDeclarationStmt",
+      "source": "integer :: val = 42"
+    },
+    {
+      "id": "0x636dc3b1fc30-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x636dc3b1fc60-DeclarationTypeSpec",
+      "EntityDecl": [
+        "0x636dc3b0db10-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x636dc3b1fc60-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x636dc3b1fc60-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1fc60-IntrinsicTypeSpec",
+      "variantKey": "IntegerTypeSpec",
+      "IntegerTypeSpec": "0x636dc3b1fc60-IntegerTypeSpec"
+    },
+    {
+      "id": "0x636dc3b1fc60-IntegerTypeSpec"
+    },
+    {
+      "id": "0x636dc3b0db10-EntityDecl",
+      "Name": "0x636dc3b0dbc8-Name",
+      "Initialization": "0x636dc3b0db10-Initialization"
+    },
+    {
+      "id": "0x636dc3b0dbc8-Name",
+      "source": "val",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b0db10-Initialization",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b0da20-Expr"
+    },
+    {
+      "id": "0x636dc3b0da20-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b0da40-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0da40-LiteralConstant",
+      "variantKey": "IntLiteralConstant",
+      "IntLiteralConstant": "0x636dc3b0da40-IntLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0da40-IntLiteralConstant",
+      "CharBlock": "42"
+    },
+    {
+      "id": "0x636dc3aefda0-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x636dc3aefda0-SpecificationConstruct"
+    },
+    {
+      "id": "0x636dc3aefda0-SpecificationConstruct",
+      "variantKey": "Statement<OtherSpecificationStmt>",
+      "Statement<OtherSpecificationStmt>": "0x636dc3aefda0-Statement<OtherSpecificationStmt>"
+    },
+    {
+      "id": "0x636dc3aefda0-Statement<OtherSpecificationStmt>",
+      "statement": "0x636dc3aefdb0-OtherSpecificationStmt",
+      "source": "namelist /my_namelist/ val, x"
+    },
+    {
+      "id": "0x636dc3aefdb0-OtherSpecificationStmt",
+      "variantKey": "NamelistStmt",
+      "NamelistStmt": "0x636dc3b21bc0-NamelistStmt"
+    },
+    {
+      "id": "0x636dc3b21bc0-NamelistStmt",
+      "Group": [
+        "0x636dc3b20860-Group"
+      ]
+    },
+    {
+      "id": "0x636dc3b20860-Group",
+      "groupName": "0x636dc3b20878-Name",
+      "objectNames": [
+        "0x636dc3b21970-Name",
+        "0x636dc3b21940-Name"
+      ]
+    },
+    {
+      "id": "0x636dc3b20878-Name",
+      "source": "my_namelist",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b21970-Name",
+      "source": "val",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b21940-Name",
+      "source": "x",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b20658-ExecutionPart",
+      "ExecutionPartConstruct": [
+        "0x636dc3b0e9b0-ExecutionPartConstruct",
+        "0x636dc3b11a90-ExecutionPartConstruct",
+        "0x636dc3b109c0-ExecutionPartConstruct",
+        "0x636dc3b13490-ExecutionPartConstruct",
+        "0x636dc3b1efe0-ExecutionPartConstruct",
+        "0x636dc3b11510-ExecutionPartConstruct",
+        "0x636dc3b15160-ExecutionPartConstruct",
+        "0x636dc3b14210-ExecutionPartConstruct",
+        "0x636dc3b15850-ExecutionPartConstruct",
+        "0x636dc3b14270-ExecutionPartConstruct",
+        "0x636dc3b169f0-ExecutionPartConstruct",
+        "0x636dc3b14f50-ExecutionPartConstruct",
+        "0x636dc3b278d0-ExecutionPartConstruct",
+        "0x636dc3b114b0-ExecutionPartConstruct",
+        "0x636dc3b14490-ExecutionPartConstruct",
+        "0x636dc3b13e80-ExecutionPartConstruct",
+        "0x636dc3b102f0-ExecutionPartConstruct",
+        "0x636dc3b14430-ExecutionPartConstruct",
+        "0x636dc3b166f0-ExecutionPartConstruct",
+        "0x636dc3b281e0-ExecutionPartConstruct"
+      ]
+    },
+    {
+      "id": "0x636dc3b20658-ExecutionPartConstruct"
+    },
+    {
+      "id": "0x636dc3b0e9b0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b0e9b0-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b0e9b0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b0e9b0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b0e9b0-Statement<ActionStmt>",
+      "statement": "0x636dc3b0e9c0-ActionStmt",
+      "source": "open(newunit=u_seq, file='seq.txt', status='replace', action='readwrite')"
+    },
+    {
+      "id": "0x636dc3b0e9c0-ActionStmt",
+      "variantKey": "OpenStmt",
+      "OpenStmt": "0x636dc3b219c0-OpenStmt"
+    },
+    {
+      "id": "0x636dc3b219c0-OpenStmt",
+      "ConnectSpec": [
+        "0x636dc3b19160-ConnectSpec",
+        "0x636dc3b19060-ConnectSpec",
+        "0x636dc3b18c60-ConnectSpec",
+        "0x636dc3b18ba0-ConnectSpec"
+      ]
+    },
+    {
+      "id": "0x636dc3b19160-ConnectSpec",
+      "variantKey": "Newunit",
+      "Newunit": "0x636dc3b19160-Newunit"
+    },
+    {
+      "id": "0x636dc3b19160-Newunit",
+      "Variable": "0x636dc3b19160-Variable"
+    },
+    {
+      "id": "0x636dc3b19160-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b10e60-Designator"
+    },
+    {
+      "id": "0x636dc3b10e60-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b10e70-DataRef"
+    },
+    {
+      "id": "0x636dc3b10e70-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b10e70-Name"
+    },
+    {
+      "id": "0x636dc3b10e70-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b19060-ConnectSpec",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b0e5c0-Expr"
+    },
+    {
+      "id": "0x636dc3b0e5c0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b0e5e0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0e5e0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b0e5e0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0e5e0-CharLiteralConstant",
+      "string": "seq.txt"
+    },
+    {
+      "id": "0x636dc3b18c60-ConnectSpec",
+      "variantKey": "StatusExpr",
+      "StatusExpr": "0x636dc3b18c60-StatusExpr"
+    },
+    {
+      "id": "0x636dc3b18c60-StatusExpr",
+      "Expr": "0x636dc3b0f420-Expr"
+    },
+    {
+      "id": "0x636dc3b0f420-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b0f440-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0f440-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b0f440-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0f440-CharLiteralConstant",
+      "string": "replace"
+    },
+    {
+      "id": "0x636dc3b18ba0-ConnectSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b18ba0-CharExpr"
+    },
+    {
+      "id": "0x636dc3b18ba0-CharExpr",
+      "Kind": "0x636dc3b18ba8-Kind",
+      "Expr": "0x636dc3b0efa0-Expr"
+    },
+    {
+      "id": "0x636dc3b18ba8-Kind",
+      "disambiguation": "Fortran::parser::ConnectSpec::CharExpr::Kind",
+      "value": "Action"
+    },
+    {
+      "id": "0x636dc3b0efa0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b0efc0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0efc0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b0efc0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0efc0-CharLiteralConstant",
+      "string": "readwrite"
+    },
+    {
+      "id": "0x636dc3b11a90-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b11a90-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b11a90-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b11a90-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b11a90-Statement<ActionStmt>",
+      "statement": "0x636dc3b11aa0-ActionStmt",
+      "source": "open(newunit=u_dir, file='dir.bin', status='replace', access='direct', recl=16)"
+    },
+    {
+      "id": "0x636dc3b11aa0-ActionStmt",
+      "variantKey": "OpenStmt",
+      "OpenStmt": "0x636dc3b21890-OpenStmt"
+    },
+    {
+      "id": "0x636dc3b21890-OpenStmt",
+      "ConnectSpec": [
+        "0x636dc3b18210-ConnectSpec",
+        "0x636dc3b21a20-ConnectSpec",
+        "0x636dc3b21a80-ConnectSpec",
+        "0x636dc3b21ac0-ConnectSpec",
+        "0x636dc3b18440-ConnectSpec"
+      ]
+    },
+    {
+      "id": "0x636dc3b18210-ConnectSpec",
+      "variantKey": "Newunit",
+      "Newunit": "0x636dc3b18210-Newunit"
+    },
+    {
+      "id": "0x636dc3b18210-Newunit",
+      "Variable": "0x636dc3b18210-Variable"
+    },
+    {
+      "id": "0x636dc3b18210-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b0e0e0-Designator"
+    },
+    {
+      "id": "0x636dc3b0e0e0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b0e0f0-DataRef"
+    },
+    {
+      "id": "0x636dc3b0e0f0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b0e0f0-Name"
+    },
+    {
+      "id": "0x636dc3b0e0f0-Name",
+      "source": "u_dir",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b21a20-ConnectSpec",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b112b0-Expr"
+    },
+    {
+      "id": "0x636dc3b112b0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b112d0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b112d0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b112d0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b112d0-CharLiteralConstant",
+      "string": "dir.bin"
+    },
+    {
+      "id": "0x636dc3b21a80-ConnectSpec",
+      "variantKey": "StatusExpr",
+      "StatusExpr": "0x636dc3b21a80-StatusExpr"
+    },
+    {
+      "id": "0x636dc3b21a80-StatusExpr",
+      "Expr": "0x636dc3b111d0-Expr"
+    },
+    {
+      "id": "0x636dc3b111d0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b111f0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b111f0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b111f0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b111f0-CharLiteralConstant",
+      "string": "replace"
+    },
+    {
+      "id": "0x636dc3b21ac0-ConnectSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b21ac0-CharExpr"
+    },
+    {
+      "id": "0x636dc3b21ac0-CharExpr",
+      "Kind": "0x636dc3b21ac8-Kind",
+      "Expr": "0x636dc3b110f0-Expr"
+    },
+    {
+      "id": "0x636dc3b21ac8-Kind",
+      "disambiguation": "Fortran::parser::ConnectSpec::CharExpr::Kind",
+      "value": "Access"
+    },
+    {
+      "id": "0x636dc3b110f0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b11110-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11110-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b11110-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11110-CharLiteralConstant",
+      "string": "direct"
+    },
+    {
+      "id": "0x636dc3b18440-ConnectSpec",
+      "variantKey": "Recl",
+      "Recl": "0x636dc3b18440-Recl"
+    },
+    {
+      "id": "0x636dc3b18440-Recl",
+      "Expr": "0x636dc3b11010-Expr"
+    },
+    {
+      "id": "0x636dc3b11010-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b11030-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11030-LiteralConstant",
+      "variantKey": "IntLiteralConstant",
+      "IntLiteralConstant": "0x636dc3b11030-IntLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11030-IntLiteralConstant",
+      "CharBlock": "16"
+    },
+    {
+      "id": "0x636dc3b109c0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b109c0-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b109c0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b109c0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b109c0-Statement<ActionStmt>",
+      "statement": "0x636dc3b109d0-ActionStmt",
+      "source": "open(newunit=u_stream, file='stream.bin', status='replace', access='stream')"
+    },
+    {
+      "id": "0x636dc3b109d0-ActionStmt",
+      "variantKey": "OpenStmt",
+      "OpenStmt": "0x636dc3b179c0-OpenStmt"
+    },
+    {
+      "id": "0x636dc3b179c0-OpenStmt",
+      "ConnectSpec": [
+        "0x636dc3b18360-ConnectSpec",
+        "0x636dc3b182c0-ConnectSpec",
+        "0x636dc3b18280-ConnectSpec",
+        "0x636dc3b18300-ConnectSpec"
+      ]
+    },
+    {
+      "id": "0x636dc3b18360-ConnectSpec",
+      "variantKey": "Newunit",
+      "Newunit": "0x636dc3b18360-Newunit"
+    },
+    {
+      "id": "0x636dc3b18360-Newunit",
+      "Variable": "0x636dc3b18360-Variable"
+    },
+    {
+      "id": "0x636dc3b18360-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b0f190-Designator"
+    },
+    {
+      "id": "0x636dc3b0f190-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b0f1a0-DataRef"
+    },
+    {
+      "id": "0x636dc3b0f1a0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b0f1a0-Name"
+    },
+    {
+      "id": "0x636dc3b0f1a0-Name",
+      "source": "u_stream",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b182c0-ConnectSpec",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b11df0-Expr"
+    },
+    {
+      "id": "0x636dc3b11df0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b11e10-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11e10-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b11e10-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11e10-CharLiteralConstant",
+      "string": "stream.bin"
+    },
+    {
+      "id": "0x636dc3b18280-ConnectSpec",
+      "variantKey": "StatusExpr",
+      "StatusExpr": "0x636dc3b18280-StatusExpr"
+    },
+    {
+      "id": "0x636dc3b18280-StatusExpr",
+      "Expr": "0x636dc3b11d10-Expr"
+    },
+    {
+      "id": "0x636dc3b11d10-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b11d30-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11d30-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b11d30-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11d30-CharLiteralConstant",
+      "string": "replace"
+    },
+    {
+      "id": "0x636dc3b18300-ConnectSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b18300-CharExpr"
+    },
+    {
+      "id": "0x636dc3b18300-CharExpr",
+      "Kind": "0x636dc3b18308-Kind",
+      "Expr": "0x636dc3b11c30-Expr"
+    },
+    {
+      "id": "0x636dc3b18308-Kind",
+      "disambiguation": "Fortran::parser::ConnectSpec::CharExpr::Kind",
+      "value": "Access"
+    },
+    {
+      "id": "0x636dc3b11c30-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b11c50-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11c50-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b11c50-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b11c50-CharLiteralConstant",
+      "string": "stream"
+    },
+    {
+      "id": "0x636dc3b13490-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b13490-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b13490-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b13490-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b13490-Statement<ActionStmt>",
+      "statement": "0x636dc3b134a0-ActionStmt",
+      "source": "write(unit = u_seq, fmt = *, decimal = 'comma', sign = 'plus', round = 'up', delim = 'quote', iostat = ios, iomsg = io_message)"
+    },
+    {
+      "id": "0x636dc3b134a0-ActionStmt",
+      "variantKey": "WriteStmt",
+      "WriteStmt": "0x636dc3b132c0-WriteStmt"
+    },
+    {
+      "id": "0x636dc3b132c0-WriteStmt",
+      "controls": [
+        "0x636dc3b12ca0-IoControlSpec",
+        "0x636dc3b11ee0-IoControlSpec",
+        "0x636dc3b11fe0-IoControlSpec",
+        "0x636dc3b121c0-IoControlSpec",
+        "0x636dc3b123a0-IoControlSpec",
+        "0x636dc3b12580-IoControlSpec",
+        "0x636dc3b12750-IoControlSpec",
+        "0x636dc3b12ba0-IoControlSpec"
+      ],
+      "items": []
+    },
+    {
+      "id": "0x636dc3b12ca0-IoControlSpec",
+      "variantKey": "IoUnit",
+      "IoUnit": "0x636dc3b12ca0-IoUnit"
+    },
+    {
+      "id": "0x636dc3b12ca0-IoUnit",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b4bc40-Expr"
+    },
+    {
+      "id": "0x636dc3b4bc40-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3ae14d0-Designator"
+    },
+    {
+      "id": "0x636dc3ae14d0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3ae14e0-DataRef"
+    },
+    {
+      "id": "0x636dc3ae14e0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3ae14e0-Name"
+    },
+    {
+      "id": "0x636dc3ae14e0-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b11ee0-IoControlSpec",
+      "variantKey": "Format",
+      "Format": "0x636dc3b11ee0-Format"
+    },
+    {
+      "id": "0x636dc3b11ee0-Format",
+      "variantKey": "Star",
+      "Star": "0x636dc3b11ee0-Star"
+    },
+    {
+      "id": "0x636dc3b11ee0-Star"
+    },
+    {
+      "id": "0x636dc3b11fe0-IoControlSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b11fe0-CharExpr"
+    },
+    {
+      "id": "0x636dc3b11fe0-CharExpr",
+      "Kind": "0x636dc3b11fe8-Kind",
+      "Expr": "0x636dc3b0ec30-Expr"
+    },
+    {
+      "id": "0x636dc3b11fe8-Kind",
+      "disambiguation": "Fortran::parser::IoControlSpec::CharExpr::Kind",
+      "value": "Decimal"
+    },
+    {
+      "id": "0x636dc3b0ec30-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b0ec50-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0ec50-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b0ec50-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b0ec50-CharLiteralConstant",
+      "string": "comma"
+    },
+    {
+      "id": "0x636dc3b121c0-IoControlSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b121c0-CharExpr"
+    },
+    {
+      "id": "0x636dc3b121c0-CharExpr",
+      "Kind": "0x636dc3b121c8-Kind",
+      "Expr": "0x636dc3b120d0-Expr"
+    },
+    {
+      "id": "0x636dc3b121c8-Kind",
+      "disambiguation": "Fortran::parser::IoControlSpec::CharExpr::Kind",
+      "value": "Sign"
+    },
+    {
+      "id": "0x636dc3b120d0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b120f0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b120f0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b120f0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b120f0-CharLiteralConstant",
+      "string": "plus"
+    },
+    {
+      "id": "0x636dc3b123a0-IoControlSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b123a0-CharExpr"
+    },
+    {
+      "id": "0x636dc3b123a0-CharExpr",
+      "Kind": "0x636dc3b123a8-Kind",
+      "Expr": "0x636dc3b122b0-Expr"
+    },
+    {
+      "id": "0x636dc3b123a8-Kind",
+      "disambiguation": "Fortran::parser::IoControlSpec::CharExpr::Kind",
+      "value": "Round"
+    },
+    {
+      "id": "0x636dc3b122b0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b122d0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b122d0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b122d0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b122d0-CharLiteralConstant",
+      "string": "up"
+    },
+    {
+      "id": "0x636dc3b12580-IoControlSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b12580-CharExpr"
+    },
+    {
+      "id": "0x636dc3b12580-CharExpr",
+      "Kind": "0x636dc3b12588-Kind",
+      "Expr": "0x636dc3b12490-Expr"
+    },
+    {
+      "id": "0x636dc3b12588-Kind",
+      "disambiguation": "Fortran::parser::IoControlSpec::CharExpr::Kind",
+      "value": "Delim"
+    },
+    {
+      "id": "0x636dc3b12490-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b124b0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b124b0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b124b0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b124b0-CharLiteralConstant",
+      "string": "quote"
+    },
+    {
+      "id": "0x636dc3b12750-IoControlSpec",
+      "variantKey": "StatVariable",
+      "StatVariable": "0x636dc3b12750-StatVariable"
+    },
+    {
+      "id": "0x636dc3b12750-StatVariable",
+      "Variable": "0x636dc3b12750-Variable"
+    },
+    {
+      "id": "0x636dc3b12750-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b12670-Designator"
+    },
+    {
+      "id": "0x636dc3b12670-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b12680-DataRef"
+    },
+    {
+      "id": "0x636dc3b12680-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b12680-Name"
+    },
+    {
+      "id": "0x636dc3b12680-Name",
+      "source": "ios",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b12ba0-IoControlSpec",
+      "variantKey": "MsgVariable",
+      "MsgVariable": "0x636dc3b12ba0-MsgVariable"
+    },
+    {
+      "id": "0x636dc3b12ba0-MsgVariable",
+      "Variable": "0x636dc3b12ba0-Variable"
+    },
+    {
+      "id": "0x636dc3b12ba0-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b12ac0-Designator"
+    },
+    {
+      "id": "0x636dc3b12ac0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b12ad0-DataRef"
+    },
+    {
+      "id": "0x636dc3b12ad0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b12ad0-Name"
+    },
+    {
+      "id": "0x636dc3b12ad0-Name",
+      "source": "io_message",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b1efe0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b1efe0-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b1efe0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b1efe0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b1efe0-Statement<ActionStmt>",
+      "statement": "0x636dc3b1eff0-ActionStmt",
+      "source": "write(unit = u_seq, nml = my_namelist, iostat = ios)"
+    },
+    {
+      "id": "0x636dc3b1eff0-ActionStmt",
+      "variantKey": "WriteStmt",
+      "WriteStmt": "0x636dc3b13a80-WriteStmt"
+    },
+    {
+      "id": "0x636dc3b13a80-WriteStmt",
+      "controls": [
+        "0x636dc3b13990-IoControlSpec",
+        "0x636dc3b13790-IoControlSpec",
+        "0x636dc3b13890-IoControlSpec"
+      ],
+      "items": []
+    },
+    {
+      "id": "0x636dc3b13990-IoControlSpec",
+      "variantKey": "IoUnit",
+      "IoUnit": "0x636dc3b13990-IoUnit"
+    },
+    {
+      "id": "0x636dc3b13990-IoUnit",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3bc8ad0-Expr"
+    },
+    {
+      "id": "0x636dc3bc8ad0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b0ed10-Designator"
+    },
+    {
+      "id": "0x636dc3b0ed10-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b0ed20-DataRef"
+    },
+    {
+      "id": "0x636dc3b0ed20-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b0ed20-Name"
+    },
+    {
+      "id": "0x636dc3b0ed20-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b13790-IoControlSpec",
+      "variantKey": "Name",
+      "Name": "0x636dc3b13790-Name"
+    },
+    {
+      "id": "0x636dc3b13790-Name",
+      "source": "my_namelist",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b13890-IoControlSpec",
+      "variantKey": "StatVariable",
+      "StatVariable": "0x636dc3b13890-StatVariable"
+    },
+    {
+      "id": "0x636dc3b13890-StatVariable",
+      "Variable": "0x636dc3b13890-Variable"
+    },
+    {
+      "id": "0x636dc3b13890-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b1ef70-Designator"
+    },
+    {
+      "id": "0x636dc3b1ef70-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b1ef80-DataRef"
+    },
+    {
+      "id": "0x636dc3b1ef80-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b1ef80-Name"
+    },
+    {
+      "id": "0x636dc3b1ef80-Name",
+      "source": "ios",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b11510-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b11510-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b11510-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b11510-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b11510-Statement<ActionStmt>",
+      "statement": "0x636dc3b11520-ActionStmt",
+      "source": "rewind(u_seq)"
+    },
+    {
+      "id": "0x636dc3b11520-ActionStmt",
+      "variantKey": "RewindStmt",
+      "RewindStmt": "0x636dc3b17d30-RewindStmt"
+    },
+    {
+      "id": "0x636dc3b17d30-RewindStmt",
+      "PositionOrFlushSpec": [
+        "0x636dc3b183a0-PositionOrFlushSpec"
+      ]
+    },
+    {
+      "id": "0x636dc3b183a0-PositionOrFlushSpec",
+      "variantKey": "FileUnitNumber",
+      "FileUnitNumber": "0x636dc3b183a0-FileUnitNumber"
+    },
+    {
+      "id": "0x636dc3b183a0-FileUnitNumber",
+      "Expr": "0x636dc3b136a0-Expr"
+    },
+    {
+      "id": "0x636dc3b136a0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b10500-Designator"
+    },
+    {
+      "id": "0x636dc3b10500-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b10510-DataRef"
+    },
+    {
+      "id": "0x636dc3b10510-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b10510-Name"
+    },
+    {
+      "id": "0x636dc3b10510-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b15160-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b15160-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b15160-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b15160-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b15160-Statement<ActionStmt>",
+      "statement": "0x636dc3b15170-ActionStmt",
+      "source": "read(unit = u_seq, fmt = '(A)', advance = 'no', pad = 'yes', size = chars_read, eor = 100, err = 900, iostat = ios) text_buffer"
+    },
+    {
+      "id": "0x636dc3b15170-ActionStmt",
+      "variantKey": "ReadStmt",
+      "ReadStmt": "0x636dc3b15000-ReadStmt"
+    },
+    {
+      "id": "0x636dc3b15000-ReadStmt",
+      "controls": [
+        "0x636dc3b14df0-IoControlSpec",
+        "0x636dc3b14690-IoControlSpec",
+        "0x636dc3b14790-IoControlSpec",
+        "0x636dc3b14890-IoControlSpec",
+        "0x636dc3b14990-IoControlSpec",
+        "0x636dc3b14a90-IoControlSpec",
+        "0x636dc3b14b90-IoControlSpec",
+        "0x636dc3b14cf0-IoControlSpec"
+      ],
+      "items": [
+        "0x636dc3b18400-InputItem"
+      ]
+    },
+    {
+      "id": "0x636dc3b14df0-IoControlSpec",
+      "variantKey": "IoUnit",
+      "IoUnit": "0x636dc3b14df0-IoUnit"
+    },
+    {
+      "id": "0x636dc3b14df0-IoUnit",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3bc89f0-Expr"
+    },
+    {
+      "id": "0x636dc3bc89f0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b142c0-Designator"
+    },
+    {
+      "id": "0x636dc3b142c0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b142d0-DataRef"
+    },
+    {
+      "id": "0x636dc3b142d0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b142d0-Name"
+    },
+    {
+      "id": "0x636dc3b142d0-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b14690-IoControlSpec",
+      "variantKey": "Format",
+      "Format": "0x636dc3b14690-Format"
+    },
+    {
+      "id": "0x636dc3b14690-Format",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b14690-Expr"
+    },
+    {
+      "id": "0x636dc3b14690-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b146b0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b146b0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b146b0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b146b0-CharLiteralConstant",
+      "string": "(A)"
+    },
+    {
+      "id": "0x636dc3b14790-IoControlSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b14790-CharExpr"
+    },
+    {
+      "id": "0x636dc3b14790-CharExpr",
+      "Kind": "0x636dc3b14798-Kind",
+      "Expr": "0x636dc3b14010-Expr"
+    },
+    {
+      "id": "0x636dc3b14798-Kind",
+      "disambiguation": "Fortran::parser::IoControlSpec::CharExpr::Kind",
+      "value": "Advance"
+    },
+    {
+      "id": "0x636dc3b14010-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b14030-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b14030-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b14030-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b14030-CharLiteralConstant",
+      "string": "no"
+    },
+    {
+      "id": "0x636dc3b14890-IoControlSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b14890-CharExpr"
+    },
+    {
+      "id": "0x636dc3b14890-CharExpr",
+      "Kind": "0x636dc3b14898-Kind",
+      "Expr": "0x636dc3b13ed0-Expr"
+    },
+    {
+      "id": "0x636dc3b14898-Kind",
+      "disambiguation": "Fortran::parser::IoControlSpec::CharExpr::Kind",
+      "value": "Pad"
+    },
+    {
+      "id": "0x636dc3b13ed0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b13ef0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b13ef0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b13ef0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b13ef0-CharLiteralConstant",
+      "string": "yes"
+    },
+    {
+      "id": "0x636dc3b14990-IoControlSpec",
+      "variantKey": "Size",
+      "Size": "0x636dc3b14990-Size"
+    },
+    {
+      "id": "0x636dc3b14990-Size",
+      "Variable": "0x636dc3b14990-Variable"
+    },
+    {
+      "id": "0x636dc3b14990-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b14620-Designator"
+    },
+    {
+      "id": "0x636dc3b14620-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b14630-DataRef"
+    },
+    {
+      "id": "0x636dc3b14630-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b14630-Name"
+    },
+    {
+      "id": "0x636dc3b14630-Name",
+      "source": "chars_read",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b14a90-IoControlSpec",
+      "variantKey": "EorLabel",
+      "EorLabel": "0x636dc3b14a90-EorLabel"
+    },
+    {
+      "id": "0x636dc3b14a90-EorLabel",
+      "uint64_t": "100"
+    },
+    {
+      "id": "0x636dc3b14b90-IoControlSpec",
+      "variantKey": "ErrLabel",
+      "ErrLabel": "0x636dc3b14b90-ErrLabel"
+    },
+    {
+      "id": "0x636dc3b14b90-ErrLabel",
+      "uint64_t": "900"
+    },
+    {
+      "id": "0x636dc3b14cf0-IoControlSpec",
+      "variantKey": "StatVariable",
+      "StatVariable": "0x636dc3b14cf0-StatVariable"
+    },
+    {
+      "id": "0x636dc3b14cf0-StatVariable",
+      "Variable": "0x636dc3b14cf0-Variable"
+    },
+    {
+      "id": "0x636dc3b14cf0-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b14c80-Designator"
+    },
+    {
+      "id": "0x636dc3b14c80-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b14c90-DataRef"
+    },
+    {
+      "id": "0x636dc3b14c90-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b14c90-Name"
+    },
+    {
+      "id": "0x636dc3b14c90-Name",
+      "source": "ios",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b18400-InputItem",
+      "variantKey": "Variable",
+      "Variable": "0x636dc3b18400-Variable"
+    },
+    {
+      "id": "0x636dc3b18400-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b14fa0-Designator"
+    },
+    {
+      "id": "0x636dc3b14fa0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b14fb0-DataRef"
+    },
+    {
+      "id": "0x636dc3b14fb0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b14fb0-Name"
+    },
+    {
+      "id": "0x636dc3b14fb0-Name",
+      "source": "text_buffer",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b14210-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b14210-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b14210-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b14210-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b14210-Statement<ActionStmt>",
+      "statement": "0x636dc3b14220-ActionStmt",
+      "label": "100",
+      "source": "100 continue"
+    },
+    {
+      "id": "0x636dc3b14220-ActionStmt",
+      "variantKey": "ContinueStmt",
+      "ContinueStmt": "0x636dc3b14220-ContinueStmt"
+    },
+    {
+      "id": "0x636dc3b14220-ContinueStmt"
+    },
+    {
+      "id": "0x636dc3b15850-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b15850-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b15850-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b15850-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b15850-Statement<ActionStmt>",
+      "statement": "0x636dc3b15860-ActionStmt",
+      "source": "write(unit = u_dir, rec = 1, iostat = ios) val, x"
+    },
+    {
+      "id": "0x636dc3b15860-ActionStmt",
+      "variantKey": "WriteStmt",
+      "WriteStmt": "0x636dc3b156f0-WriteStmt"
+    },
+    {
+      "id": "0x636dc3b156f0-WriteStmt",
+      "controls": [
+        "0x636dc3b153c0-IoControlSpec",
+        "0x636dc3b151c0-IoControlSpec",
+        "0x636dc3b152c0-IoControlSpec"
+      ],
+      "items": [
+        "0x636dc3b15610-OutputItem",
+        "0x636dc3b15520-OutputItem"
+      ]
+    },
+    {
+      "id": "0x636dc3b153c0-IoControlSpec",
+      "variantKey": "IoUnit",
+      "IoUnit": "0x636dc3b153c0-IoUnit"
+    },
+    {
+      "id": "0x636dc3b153c0-IoUnit",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b245c0-Expr"
+    },
+    {
+      "id": "0x636dc3b245c0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b115d0-Designator"
+    },
+    {
+      "id": "0x636dc3b115d0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b115e0-DataRef"
+    },
+    {
+      "id": "0x636dc3b115e0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b115e0-Name"
+    },
+    {
+      "id": "0x636dc3b115e0-Name",
+      "source": "u_dir",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b151c0-IoControlSpec",
+      "variantKey": "Rec",
+      "Rec": "0x636dc3b151c0-Rec"
+    },
+    {
+      "id": "0x636dc3b151c0-Rec",
+      "Expr": "0x636dc3b13bd0-Expr"
+    },
+    {
+      "id": "0x636dc3b13bd0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b13bf0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b13bf0-LiteralConstant",
+      "variantKey": "IntLiteralConstant",
+      "IntLiteralConstant": "0x636dc3b13bf0-IntLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b13bf0-IntLiteralConstant",
+      "CharBlock": "1"
+    },
+    {
+      "id": "0x636dc3b152c0-IoControlSpec",
+      "variantKey": "StatVariable",
+      "StatVariable": "0x636dc3b152c0-StatVariable"
+    },
+    {
+      "id": "0x636dc3b152c0-StatVariable",
+      "Variable": "0x636dc3b152c0-Variable"
+    },
+    {
+      "id": "0x636dc3b152c0-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b11860-Designator"
+    },
+    {
+      "id": "0x636dc3b11860-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b11870-DataRef"
+    },
+    {
+      "id": "0x636dc3b11870-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b11870-Name"
+    },
+    {
+      "id": "0x636dc3b11870-Name",
+      "source": "ios",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b15610-OutputItem",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b15610-Expr"
+    },
+    {
+      "id": "0x636dc3b15610-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b0e8d0-Designator"
+    },
+    {
+      "id": "0x636dc3b0e8d0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b0e8e0-DataRef"
+    },
+    {
+      "id": "0x636dc3b0e8e0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b0e8e0-Name"
+    },
+    {
+      "id": "0x636dc3b0e8e0-Name",
+      "source": "val",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b15520-OutputItem",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b15520-Expr"
+    },
+    {
+      "id": "0x636dc3b15520-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b154b0-Designator"
+    },
+    {
+      "id": "0x636dc3b154b0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b154c0-DataRef"
+    },
+    {
+      "id": "0x636dc3b154c0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b154c0-Name"
+    },
+    {
+      "id": "0x636dc3b154c0-Name",
+      "source": "x",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b14270-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b14270-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b14270-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b14270-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b14270-Statement<ActionStmt>",
+      "statement": "0x636dc3b14280-ActionStmt",
+      "source": "write(unit = u_stream, pos = 10, iostat = ios) \"Stream Header\""
+    },
+    {
+      "id": "0x636dc3b14280-ActionStmt",
+      "variantKey": "WriteStmt",
+      "WriteStmt": "0x636dc3b15c90-WriteStmt"
+    },
+    {
+      "id": "0x636dc3b15c90-WriteStmt",
+      "controls": [
+        "0x636dc3b15ab0-IoControlSpec",
+        "0x636dc3b158b0-IoControlSpec",
+        "0x636dc3b159b0-IoControlSpec"
+      ],
+      "items": [
+        "0x636dc3b15bb0-OutputItem"
+      ]
+    },
+    {
+      "id": "0x636dc3b15ab0-IoControlSpec",
+      "variantKey": "IoUnit",
+      "IoUnit": "0x636dc3b15ab0-IoUnit"
+    },
+    {
+      "id": "0x636dc3b15ab0-IoUnit",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b244e0-Expr"
+    },
+    {
+      "id": "0x636dc3b244e0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b14ee0-Designator"
+    },
+    {
+      "id": "0x636dc3b14ee0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b14ef0-DataRef"
+    },
+    {
+      "id": "0x636dc3b14ef0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b14ef0-Name"
+    },
+    {
+      "id": "0x636dc3b14ef0-Name",
+      "source": "u_stream",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b158b0-IoControlSpec",
+      "variantKey": "Pos",
+      "Pos": "0x636dc3b158b0-Pos"
+    },
+    {
+      "id": "0x636dc3b158b0-Pos",
+      "Expr": "0x636dc3b134e0-Expr"
+    },
+    {
+      "id": "0x636dc3b134e0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b13500-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b13500-LiteralConstant",
+      "variantKey": "IntLiteralConstant",
+      "IntLiteralConstant": "0x636dc3b13500-IntLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b13500-IntLiteralConstant",
+      "CharBlock": "10"
+    },
+    {
+      "id": "0x636dc3b159b0-IoControlSpec",
+      "variantKey": "StatVariable",
+      "StatVariable": "0x636dc3b159b0-StatVariable"
+    },
+    {
+      "id": "0x636dc3b159b0-StatVariable",
+      "Variable": "0x636dc3b159b0-Variable"
+    },
+    {
+      "id": "0x636dc3b159b0-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b0dec0-Designator"
+    },
+    {
+      "id": "0x636dc3b0dec0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b0ded0-DataRef"
+    },
+    {
+      "id": "0x636dc3b0ded0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b0ded0-Name"
+    },
+    {
+      "id": "0x636dc3b0ded0-Name",
+      "source": "ios",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b15bb0-OutputItem",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b15bb0-Expr"
+    },
+    {
+      "id": "0x636dc3b15bb0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b15bd0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b15bd0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b15bd0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b15bd0-CharLiteralConstant",
+      "string": "Stream Header"
+    },
+    {
+      "id": "0x636dc3b169f0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b169f0-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b169f0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b169f0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b169f0-Statement<ActionStmt>",
+      "statement": "0x636dc3b16a00-ActionStmt",
+      "source": "write(unit = u_seq, fmt = '(I5)', asynchronous = 'yes', id = async_id, iostat = ios) val"
+    },
+    {
+      "id": "0x636dc3b16a00-ActionStmt",
+      "variantKey": "WriteStmt",
+      "WriteStmt": "0x636dc3b16890-WriteStmt"
+    },
+    {
+      "id": "0x636dc3b16890-WriteStmt",
+      "controls": [
+        "0x636dc3b16590-IoControlSpec",
+        "0x636dc3b16130-IoControlSpec",
+        "0x636dc3b16230-IoControlSpec",
+        "0x636dc3b16330-IoControlSpec",
+        "0x636dc3b16490-IoControlSpec"
+      ],
+      "items": [
+        "0x636dc3b167b0-OutputItem"
+      ]
+    },
+    {
+      "id": "0x636dc3b16590-IoControlSpec",
+      "variantKey": "IoUnit",
+      "IoUnit": "0x636dc3b16590-IoUnit"
+    },
+    {
+      "id": "0x636dc3b16590-IoUnit",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3bc8bb0-Expr"
+    },
+    {
+      "id": "0x636dc3bc8bb0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b15f80-Designator"
+    },
+    {
+      "id": "0x636dc3b15f80-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b15f90-DataRef"
+    },
+    {
+      "id": "0x636dc3b15f90-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b15f90-Name"
+    },
+    {
+      "id": "0x636dc3b15f90-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b16130-IoControlSpec",
+      "variantKey": "Format",
+      "Format": "0x636dc3b16130-Format"
+    },
+    {
+      "id": "0x636dc3b16130-Format",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b16130-Expr"
+    },
+    {
+      "id": "0x636dc3b16130-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b16150-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16150-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b16150-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16150-CharLiteralConstant",
+      "string": "(I5)"
+    },
+    {
+      "id": "0x636dc3b16230-IoControlSpec",
+      "variantKey": "Asynchronous",
+      "Asynchronous": "0x636dc3b16230-Asynchronous"
+    },
+    {
+      "id": "0x636dc3b16230-Asynchronous",
+      "Expr": "0x636dc3b15fe0-Expr"
+    },
+    {
+      "id": "0x636dc3b15fe0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b16000-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16000-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b16000-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16000-CharLiteralConstant",
+      "string": "yes"
+    },
+    {
+      "id": "0x636dc3b16330-IoControlSpec",
+      "variantKey": "IdVariable",
+      "IdVariable": "0x636dc3b16330-IdVariable"
+    },
+    {
+      "id": "0x636dc3b16330-IdVariable",
+      "Variable": "0x636dc3b16330-Variable"
+    },
+    {
+      "id": "0x636dc3b16330-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b160c0-Designator"
+    },
+    {
+      "id": "0x636dc3b160c0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b160d0-DataRef"
+    },
+    {
+      "id": "0x636dc3b160d0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b160d0-Name"
+    },
+    {
+      "id": "0x636dc3b160d0-Name",
+      "source": "async_id",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b16490-IoControlSpec",
+      "variantKey": "StatVariable",
+      "StatVariable": "0x636dc3b16490-StatVariable"
+    },
+    {
+      "id": "0x636dc3b16490-StatVariable",
+      "Variable": "0x636dc3b16490-Variable"
+    },
+    {
+      "id": "0x636dc3b16490-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b16420-Designator"
+    },
+    {
+      "id": "0x636dc3b16420-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b16430-DataRef"
+    },
+    {
+      "id": "0x636dc3b16430-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b16430-Name"
+    },
+    {
+      "id": "0x636dc3b16430-Name",
+      "source": "ios",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b167b0-OutputItem",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b167b0-Expr"
+    },
+    {
+      "id": "0x636dc3b167b0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b16740-Designator"
+    },
+    {
+      "id": "0x636dc3b16740-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b16750-DataRef"
+    },
+    {
+      "id": "0x636dc3b16750-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b16750-Name"
+    },
+    {
+      "id": "0x636dc3b16750-Name",
+      "source": "val",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b14f50-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b14f50-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b14f50-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b14f50-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b14f50-Statement<ActionStmt>",
+      "statement": "0x636dc3b14f60-ActionStmt",
+      "source": "wait(unit=u_seq, id=async_id)"
+    },
+    {
+      "id": "0x636dc3b14f60-ActionStmt",
+      "variantKey": "WaitStmt",
+      "WaitStmt": "0x636dc3b18330-WaitStmt"
+    },
+    {
+      "id": "0x636dc3b18330-WaitStmt",
+      "WaitSpec": [
+        "0x636dc3b17fa0-WaitSpec",
+        "0x636dc3b181d0-WaitSpec"
+      ]
+    },
+    {
+      "id": "0x636dc3b17fa0-WaitSpec",
+      "variantKey": "FileUnitNumber",
+      "FileUnitNumber": "0x636dc3b17fa0-FileUnitNumber"
+    },
+    {
+      "id": "0x636dc3b17fa0-FileUnitNumber",
+      "Expr": "0x636dc3b135c0-Expr"
+    },
+    {
+      "id": "0x636dc3b135c0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b100c0-Designator"
+    },
+    {
+      "id": "0x636dc3b100c0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b100d0-DataRef"
+    },
+    {
+      "id": "0x636dc3b100d0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b100d0-Name"
+    },
+    {
+      "id": "0x636dc3b100d0-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b181d0-WaitSpec",
+      "variantKey": "IdExpr",
+      "IdExpr": "0x636dc3b181d0-IdExpr"
+    },
+    {
+      "id": "0x636dc3b181d0-IdExpr",
+      "Expr": "0x636dc3b15de0-Expr"
+    },
+    {
+      "id": "0x636dc3b15de0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b10c40-Designator"
+    },
+    {
+      "id": "0x636dc3b10c40-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b10c50-DataRef"
+    },
+    {
+      "id": "0x636dc3b10c50-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b10c50-Name"
+    },
+    {
+      "id": "0x636dc3b10c50-Name",
+      "source": "async_id",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b278d0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b278d0-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b278d0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b278d0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b278d0-Statement<ActionStmt>",
+      "statement": "0x636dc3b278e0-ActionStmt",
+      "source": "read(unit = u_seq, fmt = '(I5)', blank = 'zero', end = 200, err = 900, iostat = ios) val"
+    },
+    {
+      "id": "0x636dc3b278e0-ActionStmt",
+      "variantKey": "ReadStmt",
+      "ReadStmt": "0x636dc3b27770-ReadStmt"
+    },
+    {
+      "id": "0x636dc3b27770-ReadStmt",
+      "controls": [
+        "0x636dc3b14330-IoControlSpec",
+        "0x636dc3b16ef0-IoControlSpec",
+        "0x636dc3b16ff0-IoControlSpec",
+        "0x636dc3b170f0-IoControlSpec",
+        "0x636dc3b171f0-IoControlSpec",
+        "0x636dc3b172f0-IoControlSpec"
+      ],
+      "items": [
+        "0x636dc3b17fe0-InputItem"
+      ]
+    },
+    {
+      "id": "0x636dc3b14330-IoControlSpec",
+      "variantKey": "IoUnit",
+      "IoUnit": "0x636dc3b14330-IoUnit"
+    },
+    {
+      "id": "0x636dc3b14330-IoUnit",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3bc8c90-Expr"
+    },
+    {
+      "id": "0x636dc3bc8c90-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b16ce0-Designator"
+    },
+    {
+      "id": "0x636dc3b16ce0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b16cf0-DataRef"
+    },
+    {
+      "id": "0x636dc3b16cf0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b16cf0-Name"
+    },
+    {
+      "id": "0x636dc3b16cf0-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b16ef0-IoControlSpec",
+      "variantKey": "Format",
+      "Format": "0x636dc3b16ef0-Format"
+    },
+    {
+      "id": "0x636dc3b16ef0-Format",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b16ef0-Expr"
+    },
+    {
+      "id": "0x636dc3b16ef0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b16f10-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16f10-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b16f10-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16f10-CharLiteralConstant",
+      "string": "(I5)"
+    },
+    {
+      "id": "0x636dc3b16ff0-IoControlSpec",
+      "variantKey": "CharExpr",
+      "CharExpr": "0x636dc3b16ff0-CharExpr"
+    },
+    {
+      "id": "0x636dc3b16ff0-CharExpr",
+      "Kind": "0x636dc3b16ff8-Kind",
+      "Expr": "0x636dc3b16d40-Expr"
+    },
+    {
+      "id": "0x636dc3b16ff8-Kind",
+      "disambiguation": "Fortran::parser::IoControlSpec::CharExpr::Kind",
+      "value": "Blank"
+    },
+    {
+      "id": "0x636dc3b16d40-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b16d60-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16d60-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b16d60-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16d60-CharLiteralConstant",
+      "string": "zero"
+    },
+    {
+      "id": "0x636dc3b170f0-IoControlSpec",
+      "variantKey": "EndLabel",
+      "EndLabel": "0x636dc3b170f0-EndLabel"
+    },
+    {
+      "id": "0x636dc3b170f0-EndLabel",
+      "uint64_t": "200"
+    },
+    {
+      "id": "0x636dc3b171f0-IoControlSpec",
+      "variantKey": "ErrLabel",
+      "ErrLabel": "0x636dc3b171f0-ErrLabel"
+    },
+    {
+      "id": "0x636dc3b171f0-ErrLabel",
+      "uint64_t": "900"
+    },
+    {
+      "id": "0x636dc3b172f0-IoControlSpec",
+      "variantKey": "StatVariable",
+      "StatVariable": "0x636dc3b172f0-StatVariable"
+    },
+    {
+      "id": "0x636dc3b172f0-StatVariable",
+      "Variable": "0x636dc3b172f0-Variable"
+    },
+    {
+      "id": "0x636dc3b172f0-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b16e80-Designator"
+    },
+    {
+      "id": "0x636dc3b16e80-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b16e90-DataRef"
+    },
+    {
+      "id": "0x636dc3b16e90-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b16e90-Name"
+    },
+    {
+      "id": "0x636dc3b16e90-Name",
+      "source": "ios",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b17fe0-InputItem",
+      "variantKey": "Variable",
+      "Variable": "0x636dc3b17fe0-Variable"
+    },
+    {
+      "id": "0x636dc3b17fe0-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b0e7d0-Designator"
+    },
+    {
+      "id": "0x636dc3b0e7d0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b0e7e0-DataRef"
+    },
+    {
+      "id": "0x636dc3b0e7e0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b0e7e0-Name"
+    },
+    {
+      "id": "0x636dc3b0e7e0-Name",
+      "source": "val",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b114b0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b114b0-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b114b0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b114b0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b114b0-Statement<ActionStmt>",
+      "statement": "0x636dc3b114c0-ActionStmt",
+      "label": "200",
+      "source": "200 continue"
+    },
+    {
+      "id": "0x636dc3b114c0-ActionStmt",
+      "variantKey": "ContinueStmt",
+      "ContinueStmt": "0x636dc3b114c0-ContinueStmt"
+    },
+    {
+      "id": "0x636dc3b114c0-ContinueStmt"
+    },
+    {
+      "id": "0x636dc3b14490-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b14490-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b14490-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b14490-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b14490-Statement<ActionStmt>",
+      "statement": "0x636dc3b144a0-ActionStmt",
+      "source": "print *, \"All 20 io-control-spec items demonstrated successfully!\""
+    },
+    {
+      "id": "0x636dc3b144a0-ActionStmt",
+      "variantKey": "PrintStmt",
+      "PrintStmt": "0x636dc3b27a10-PrintStmt"
+    },
+    {
+      "id": "0x636dc3b27a10-PrintStmt",
+      "Format": "0x636dc3b27a28-Format",
+      "OutputItem": [
+        "0x636dc3b27930-OutputItem"
+      ]
+    },
+    {
+      "id": "0x636dc3b27a28-Format",
+      "variantKey": "Star",
+      "Star": "0x636dc3b27a28-Star"
+    },
+    {
+      "id": "0x636dc3b27a28-Star"
+    },
+    {
+      "id": "0x636dc3b27930-OutputItem",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b27930-Expr"
+    },
+    {
+      "id": "0x636dc3b27930-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b27950-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b27950-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b27950-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b27950-CharLiteralConstant",
+      "string": "All 20 io-control-spec items demonstrated successfully!"
+    },
+    {
+      "id": "0x636dc3b13e80-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b13e80-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b13e80-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b13e80-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b13e80-Statement<ActionStmt>",
+      "statement": "0x636dc3b13e90-ActionStmt",
+      "source": "close(u_seq, status='delete')"
+    },
+    {
+      "id": "0x636dc3b13e90-ActionStmt",
+      "variantKey": "CloseStmt",
+      "CloseStmt": "0x636dc3b17a20-CloseStmt"
+    },
+    {
+      "id": "0x636dc3b17a20-CloseStmt",
+      "CloseSpec": [
+        "0x636dc3b18080-CloseSpec",
+        "0x636dc3b18040-CloseSpec"
+      ]
+    },
+    {
+      "id": "0x636dc3b18080-CloseSpec",
+      "variantKey": "FileUnitNumber",
+      "FileUnitNumber": "0x636dc3b18080-FileUnitNumber"
+    },
+    {
+      "id": "0x636dc3b18080-FileUnitNumber",
+      "Expr": "0x636dc3b16c00-Expr"
+    },
+    {
+      "id": "0x636dc3b16c00-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b13fb0-Designator"
+    },
+    {
+      "id": "0x636dc3b13fb0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b13fc0-DataRef"
+    },
+    {
+      "id": "0x636dc3b13fc0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b13fc0-Name"
+    },
+    {
+      "id": "0x636dc3b13fc0-Name",
+      "source": "u_seq",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b18040-CloseSpec",
+      "variantKey": "StatusExpr",
+      "StatusExpr": "0x636dc3b18040-StatusExpr"
+    },
+    {
+      "id": "0x636dc3b18040-StatusExpr",
+      "Expr": "0x636dc3b16b20-Expr"
+    },
+    {
+      "id": "0x636dc3b16b20-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b16b40-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16b40-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b16b40-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b16b40-CharLiteralConstant",
+      "string": "delete"
+    },
+    {
+      "id": "0x636dc3b102f0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b102f0-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b102f0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b102f0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b102f0-Statement<ActionStmt>",
+      "statement": "0x636dc3b10300-ActionStmt",
+      "source": "close(u_dir, status='delete')"
+    },
+    {
+      "id": "0x636dc3b10300-ActionStmt",
+      "variantKey": "CloseStmt",
+      "CloseStmt": "0x636dc3b18010-CloseStmt"
+    },
+    {
+      "id": "0x636dc3b18010-CloseStmt",
+      "CloseSpec": [
+        "0x636dc3b18130-CloseSpec",
+        "0x636dc3b180f0-CloseSpec"
+      ]
+    },
+    {
+      "id": "0x636dc3b18130-CloseSpec",
+      "variantKey": "FileUnitNumber",
+      "FileUnitNumber": "0x636dc3b18130-FileUnitNumber"
+    },
+    {
+      "id": "0x636dc3b18130-FileUnitNumber",
+      "Expr": "0x636dc3b16a40-Expr"
+    },
+    {
+      "id": "0x636dc3b16a40-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b12840-Designator"
+    },
+    {
+      "id": "0x636dc3b12840-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b12850-DataRef"
+    },
+    {
+      "id": "0x636dc3b12850-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b12850-Name"
+    },
+    {
+      "id": "0x636dc3b12850-Name",
+      "source": "u_dir",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b180f0-CloseSpec",
+      "variantKey": "StatusExpr",
+      "StatusExpr": "0x636dc3b180f0-StatusExpr"
+    },
+    {
+      "id": "0x636dc3b180f0-StatusExpr",
+      "Expr": "0x636dc3b13d90-Expr"
+    },
+    {
+      "id": "0x636dc3b13d90-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b13db0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b13db0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b13db0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b13db0-CharLiteralConstant",
+      "string": "delete"
+    },
+    {
+      "id": "0x636dc3b14430-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b14430-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b14430-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b14430-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b14430-Statement<ActionStmt>",
+      "statement": "0x636dc3b14440-ActionStmt",
+      "source": "close(u_stream, status='delete')"
+    },
+    {
+      "id": "0x636dc3b14440-ActionStmt",
+      "variantKey": "CloseStmt",
+      "CloseStmt": "0x636dc3b17900-CloseStmt"
+    },
+    {
+      "id": "0x636dc3b17900-CloseStmt",
+      "CloseSpec": [
+        "0x636dc3b17f20-CloseSpec",
+        "0x636dc3b18170-CloseSpec"
+      ]
+    },
+    {
+      "id": "0x636dc3b17f20-CloseSpec",
+      "variantKey": "FileUnitNumber",
+      "FileUnitNumber": "0x636dc3b17f20-FileUnitNumber"
+    },
+    {
+      "id": "0x636dc3b17f20-FileUnitNumber",
+      "Expr": "0x636dc3b13cb0-Expr"
+    },
+    {
+      "id": "0x636dc3b13cb0-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b10790-Designator"
+    },
+    {
+      "id": "0x636dc3b10790-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b107a0-DataRef"
+    },
+    {
+      "id": "0x636dc3b107a0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b107a0-Name"
+    },
+    {
+      "id": "0x636dc3b107a0-Name",
+      "source": "u_stream",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b18170-CloseSpec",
+      "variantKey": "StatusExpr",
+      "StatusExpr": "0x636dc3b18170-StatusExpr"
+    },
+    {
+      "id": "0x636dc3b18170-StatusExpr",
+      "Expr": "0x636dc3b27b10-Expr"
+    },
+    {
+      "id": "0x636dc3b27b10-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b27b30-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b27b30-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b27b30-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b27b30-CharLiteralConstant",
+      "string": "delete"
+    },
+    {
+      "id": "0x636dc3b166f0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b166f0-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b166f0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b166f0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b166f0-Statement<ActionStmt>",
+      "statement": "0x636dc3b16700-ActionStmt",
+      "source": "stop"
+    },
+    {
+      "id": "0x636dc3b16700-ActionStmt",
+      "variantKey": "StopStmt",
+      "StopStmt": "0x636dc3b27bf0-StopStmt"
+    },
+    {
+      "id": "0x636dc3b27bf0-StopStmt",
+      "kind": "0x636dc3b27cd8-Kind"
+    },
+    {
+      "id": "0x636dc3b27cd8-Kind",
+      "disambiguation": "Fortran::parser::StopStmt::Kind",
+      "value": "Stop"
+    },
+    {
+      "id": "0x636dc3b281e0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x636dc3b281e0-ExecutableConstruct"
+    },
+    {
+      "id": "0x636dc3b281e0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x636dc3b281e0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x636dc3b281e0-Statement<ActionStmt>",
+      "statement": "0x636dc3b281f0-ActionStmt",
+      "label": "900",
+      "source": "900 print *, \"I/O Error Occurred: \", trim(io_message)"
+    },
+    {
+      "id": "0x636dc3b281f0-ActionStmt",
+      "variantKey": "PrintStmt",
+      "PrintStmt": "0x636dc3b28070-PrintStmt"
+    },
+    {
+      "id": "0x636dc3b28070-PrintStmt",
+      "Format": "0x636dc3b28088-Format",
+      "OutputItem": [
+        "0x636dc3b27f90-OutputItem",
+        "0x636dc3b27ea0-OutputItem"
+      ]
+    },
+    {
+      "id": "0x636dc3b28088-Format",
+      "variantKey": "Star",
+      "Star": "0x636dc3b28088-Star"
+    },
+    {
+      "id": "0x636dc3b28088-Star"
+    },
+    {
+      "id": "0x636dc3b27f90-OutputItem",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b27f90-Expr"
+    },
+    {
+      "id": "0x636dc3b27f90-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x636dc3b27fb0-LiteralConstant"
+    },
+    {
+      "id": "0x636dc3b27fb0-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x636dc3b27fb0-CharLiteralConstant"
+    },
+    {
+      "id": "0x636dc3b27fb0-CharLiteralConstant",
+      "string": "I/O Error Occurred: "
+    },
+    {
+      "id": "0x636dc3b27ea0-OutputItem",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b27ea0-Expr"
+    },
+    {
+      "id": "0x636dc3b27ea0-Expr",
+      "variantKey": "FunctionReference",
+      "FunctionReference": "0x636dc3b10af0-FunctionReference"
+    },
+    {
+      "id": "0x636dc3b10af0-FunctionReference",
+      "Call": "0x636dc3b10af0-Call"
+    },
+    {
+      "id": "0x636dc3b10af0-Call",
+      "ProcedureDesignator": "0x636dc3b10b08-ProcedureDesignator",
+      "ActualArgSpec": [
+        "0x636dc3b0f090-ActualArgSpec"
+      ]
+    },
+    {
+      "id": "0x636dc3b10b08-ProcedureDesignator",
+      "variantKey": "Name",
+      "Name": "0x636dc3b10b08-Name"
+    },
+    {
+      "id": "0x636dc3b10b08-Name",
+      "source": "trim",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b0f090-ActualArgSpec",
+      "ActualArg": "0x636dc3b0f090-ActualArg",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b27d50-Expr"
+    },
+    {
+      "id": "0x636dc3b0f090-ActualArg",
+      "variantKey": "Expr",
+      "Expr": "0x636dc3b27d50-Expr"
+    },
+    {
+      "id": "0x636dc3b27d50-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x636dc3b27cf0-Designator"
+    },
+    {
+      "id": "0x636dc3b27cf0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x636dc3b27d00-DataRef"
+    },
+    {
+      "id": "0x636dc3b27d00-DataRef",
+      "variantKey": "Name",
+      "Name": "0x636dc3b27d00-Name"
+    },
+    {
+      "id": "0x636dc3b27d00-Name",
+      "source": "io_message",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x636dc3b205d0-Statement<EndProgramStmt>",
+      "statement": "0x636dc3b205e0-EndProgramStmt",
+      "source": "end program IO_CONTROL_SPECS"
+    },
+    {
+      "id": "0x636dc3b205e0-EndProgramStmt",
+      "Name": "0x636dc3b205e0-Name"
+    },
+    {
+      "id": "0x636dc3b205e0-Name",
+      "source": "IO_CONTROL_SPECS"
+    }
+  ],
+  "comments": [
+    {
+      "text": " Define a namelist for the NML specifier demo",
+      "stmtId": "0x636dc3aefda0-Statement<OtherSpecificationStmt>",
+      "trailing": false
+    },
+    {
+      "text": " Open temporary test files (Sequential, Direct, Stream)",
+      "stmtId": "0x636dc3b0e9b0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b13490-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " 1. Formatting, Rounding, Decimal, Sign, Delim, IOSTAT & IOMSG",
+      "stmtId": "0x636dc3b13490-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b13490-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b1efe0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " 2. Namelist Specifier (NML)",
+      "stmtId": "0x636dc3b1efe0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b1efe0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b11510-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " 3. Non-Advancing I/O (ADVANCE, SIZE, PAD, EOR, ERR)",
+      "stmtId": "0x636dc3b11510-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b11510-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b15850-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " 4. Direct Access (REC)",
+      "stmtId": "0x636dc3b15850-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b15850-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b14270-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " 5. Stream Access (POS)",
+      "stmtId": "0x636dc3b14270-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b14270-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b169f0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " 6. Asynchronous Non-Blocking I/O (ASYNCHRONOUS, ID)",
+      "stmtId": "0x636dc3b169f0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b169f0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " Wait for async operation to complete before continuing",
+      "stmtId": "0x636dc3b14f50-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b278d0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " 7. Input Blank Handling and EOF Branching (BLANK, END)",
+      "stmtId": "0x636dc3b278d0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " -----------------------------------------------------------------",
+      "stmtId": "0x636dc3b278d0-Statement<ActionStmt>",
+      "trailing": false
+    },
+    {
+      "text": " Clean up files",
+      "stmtId": "0x636dc3b13e80-Statement<ActionStmt>",
+      "trailing": false
+    }
+  ],
+  "enums": {
+    "Fortran::common::CUDADataAttr": [
+      "Constant",
+      "Device",
+      "Managed",
+      "Pinned",
+      "Shared",
+      "Texture",
+      "Unified"
+    ],
+    "Fortran::common::CUDASubprogramAttrs": [
+      "Host",
+      "Device",
+      "HostDevice",
+      "Global",
+      "Grid_Global"
+    ],
+    "Fortran::common::ImportKind": [
+      "Default",
+      "Only",
+      "None",
+      "All"
+    ],
+    "Fortran::common::OmpDependenceKind": [
+      "In",
+      "Out",
+      "Inout",
+      "Inoutset",
+      "Mutexinoutset",
+      "Depobj"
+    ],
+    "Fortran::common::OmpMemoryOrderType": [
+      "Acq_Rel",
+      "Acquire",
+      "Relaxed",
+      "Release",
+      "Seq_Cst"
+    ],
+    "Fortran::common::OpenACCDeviceType": [
+      "Star",
+      "Default",
+      "Nvidia",
+      "Radeon",
+      "Host",
+      "Multicore",
+      "None"
+    ],
+    "Fortran::parser::AccDataModifier::Modifier": [
+      "ReadOnly",
+      "Zero"
+    ],
+    "Fortran::parser::AccessSpec::Kind": [
+      "Public",
+      "Private"
+    ],
+    "Fortran::parser::BindEntity::Kind": [
+      "Object",
+      "Common"
+    ],
+    "Fortran::parser::CompilerDirective::VectorLength::Kind": [
+      "Auto",
+      "Fixed",
+      "Scalable"
+    ],
+    "Fortran::parser::ConnectSpec::CharExpr::Kind": [
+      "Access",
+      "Action",
+      "Asynchronous",
+      "Blank",
+      "Decimal",
+      "Delim",
+      "Encoding",
+      "Form",
+      "Pad",
+      "Position",
+      "Round",
+      "Sign",
+      "Carriagecontrol",
+      "Convert",
+      "Dispose"
+    ],
+    "Fortran::parser::DefinedOperator::IntrinsicOperator": [
+      "Power",
+      "Multiply",
+      "Divide",
+      "Add",
+      "Subtract",
+      "Concat",
+      "LT",
+      "LE",
+      "EQ",
+      "NE",
+      "GE",
+      "GT",
+      "NOT",
+      "AND",
+      "OR",
+      "EQV",
+      "NEQV"
+    ],
+    "Fortran::parser::ImplicitStmt::ImplicitNoneNameSpec": [
+      "External",
+      "Type"
+    ],
+    "Fortran::parser::InquireSpec::CharVar::Kind": [
+      "Access",
+      "Action",
+      "Asynchronous",
+      "Blank",
+      "Decimal",
+      "Delim",
+      "Direct",
+      "Encoding",
+      "Form",
+      "Formatted",
+      "Iomsg",
+      "Name",
+      "Pad",
+      "Position",
+      "Read",
+      "Readwrite",
+      "Round",
+      "Sequential",
+      "Sign",
+      "Stream",
+      "Status",
+      "Unformatted",
+      "Write",
+      "Carriagecontrol",
+      "Convert",
+      "Dispose"
+    ],
+    "Fortran::parser::InquireSpec::IntVar::Kind": [
+      "Iostat",
+      "Nextrec",
+      "Number",
+      "Pos",
+      "Recl",
+      "Size"
+    ],
+    "Fortran::parser::InquireSpec::LogVar::Kind": [
+      "Exist",
+      "Named",
+      "Opened",
+      "Pending"
+    ],
+    "Fortran::parser::IntentSpec::Intent": [
+      "In",
+      "Out",
+      "InOut"
+    ],
+    "Fortran::parser::IoControlSpec::CharExpr::Kind": [
+      "Advance",
+      "Blank",
+      "Decimal",
+      "Delim",
+      "Pad",
+      "Round",
+      "Sign"
+    ],
+    "Fortran::parser::ReductionOperator::Operator": [
+      "Plus",
+      "Multiply",
+      "Max",
+      "Min",
+      "Iand",
+      "Ior",
+      "Ieor",
+      "And",
+      "Or",
+      "Eqv",
+      "Neqv"
+    ],
+    "Fortran::parser::OmpAccessGroup::Value": [
+      "Cgroup"
+    ],
+    "Fortran::parser::OmpAdjustArgsClause::OmpAdjustOp::Value": [
+      "Nothing",
+      "Need_Device_Ptr"
+    ],
+    "Fortran::parser::OmpAlwaysModifier::Value": [
+      "Always"
+    ],
+    "Fortran::parser::OmpAtClause::ActionTime": [
+      "Compilation",
+      "Execution"
+    ],
+    "Fortran::parser::OmpAttachModifier::Value": [
+      "Always",
+      "Never",
+      "Auto"
+    ],
+    "Fortran::parser::OmpAutomapModifier::Value": [
+      "Automap"
+    ],
+    "Fortran::parser::OmpBindClause::Binding": [
+      "Parallel",
+      "Teams",
+      "Thread"
+    ],
+    "Fortran::parser::OmpChunkModifier::Value": [
+      "Simd"
+    ],
+    "Fortran::parser::OmpCloseModifier::Value": [
+      "Close"
+    ],
+    "Fortran::parser::OmpDefaultClause::DataSharingAttribute": [
+      "Private",
+      "Firstprivate",
+      "Shared",
+      "None"
+    ],
+    "Fortran::parser::OmpDefaultmapClause::ImplicitBehavior": [
+      "Alloc",
+      "To",
+      "From",
+      "Tofrom",
+      "Firstprivate",
+      "None",
+      "Default",
+      "Present"
+    ],
+    "Fortran::parser::OmpDeleteModifier::Value": [
+      "Delete"
+    ],
+    "Fortran::parser::OmpDependenceType::Value": [
+      "Sink",
+      "Source"
+    ],
+    "Fortran::parser::OmpDeviceModifier::Value": [
+      "Ancestor",
+      "Device_Num"
+    ],
+    "Fortran::parser::OmpDeviceTypeClause::DeviceTypeDescription": [
+      "Any",
+      "Host",
+      "Nohost"
+    ],
+    "Fortran::parser::OmpDirectiveSpecification::Flag": [
+      "DeprecatedSyntax",
+      "CrossesLabelDo"
+    ],
+    "Fortran::parser::OmpExpectation::Value": [
+      "Present"
+    ],
+    "Fortran::parser::OmpInteropType::Value": [
+      "Target",
+      "Targetsync"
+    ],
+    "Fortran::parser::OmpLastprivateModifier::Value": [
+      "Conditional"
+    ],
+    "Fortran::parser::OmpLinearModifier::Value": [
+      "Ref",
+      "Uval",
+      "Val"
+    ],
+    "Fortran::parser::OmpMapType::Value": [
+      "Alloc",
+      "Delete",
+      "From",
+      "Release",
+      "Storage",
+      "To",
+      "Tofrom"
+    ],
+    "Fortran::parser::OmpMapTypeModifier::Value": [
+      "Always",
+      "Close",
+      "Present",
+      "Ompx_Hold"
+    ],
+    "Fortran::parser::OmpObject::Invalid::Kind": [
+      "BlankCommonBlock"
+    ],
+    "Fortran::parser::OmpOrderClause::Ordering": [
+      "Concurrent"
+    ],
+    "Fortran::parser::OmpOrderingModifier::Value": [
+      "Monotonic",
+      "Nonmonotonic",
+      "Simd"
+    ],
+    "Fortran::parser::OmpOrderModifier::Value": [
+      "Reproducible",
+      "Unconstrained"
+    ],
+    "Fortran::parser::OmpPrescriptiveness::Value": [
+      "Strict"
+    ],
+    "Fortran::parser::OmpPresentModifier::Value": [
+      "Present"
+    ],
+    "Fortran::parser::OmpProcBindClause::AffinityPolicy": [
+      "Close",
+      "Master",
+      "Spread",
+      "Primary"
+    ],
+    "Fortran::parser::OmpReductionModifier::Value": [
+      "Default",
+      "Inscan",
+      "Task"
+    ],
+    "Fortran::parser::OmpRefModifier::Value": [
+      "Ref_Ptee",
+      "Ref_Ptr",
+      "Ref_Ptr_Ptee"
+    ],
+    "Fortran::parser::OmpScheduleClause::Kind": [
+      "Static",
+      "Dynamic",
+      "Guided",
+      "Auto",
+      "Runtime"
+    ],
+    "Fortran::parser::OmpSelfModifier::Value": [
+      "Self"
+    ],
+    "Fortran::parser::OmpSeverityClause::SevLevel": [
+      "Fatal",
+      "Warning"
+    ],
+    "Fortran::parser::OmpThreadsetClause::ThreadsetPolicy": [
+      "Omp_Pool",
+      "Omp_Team"
+    ],
+    "Fortran::parser::OmpTraitSelectorName::Value": [
+      "Arch",
+      "Atomic_Default_Mem_Order",
+      "Condition",
+      "Device_Num",
+      "Extension",
+      "Isa",
+      "Kind",
+      "Requires",
+      "Simd",
+      "Uid",
+      "Vendor"
+    ],
+    "Fortran::parser::OmpTraitSetSelectorName::Value": [
+      "Construct",
+      "Device",
+      "Implementation",
+      "Target_Device",
+      "User"
+    ],
+    "Fortran::parser::OmpVariableCategory::Value": [
+      "Aggregate",
+      "All",
+      "Allocatable",
+      "Pointer",
+      "Scalar"
+    ],
+    "Fortran::parser::OmpxHoldModifier::Value": [
+      "Ompx_Hold"
+    ],
+    "Fortran::parser::ProcedureStmt::Kind": [
+      "ModuleProcedure",
+      "Procedure"
+    ],
+    "Fortran::parser::SavedEntity::Kind": [
+      "Entity",
+      "Common"
+    ],
+    "Fortran::parser::StopStmt::Kind": [
+      "Stop",
+      "ErrorStop"
+    ],
+    "Fortran::parser::UseStmt::ModuleNature": [
+      "Intrinsic",
+      "Non_Intrinsic"
+    ]
+  }
+}

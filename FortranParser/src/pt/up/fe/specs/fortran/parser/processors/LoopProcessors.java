@@ -1,9 +1,9 @@
 package pt.up.fe.specs.fortran.parser.processors;
 
-import pt.up.fe.specs.fortran.ast.nodes.expr.DataRef;
 import pt.up.fe.specs.fortran.ast.nodes.loops.ConcurrentLoopControl;
 import pt.up.fe.specs.fortran.ast.nodes.loops.ConcurrentRange;
 import pt.up.fe.specs.fortran.ast.nodes.loops.RangeLoopControl;
+import pt.up.fe.specs.fortran.ast.nodes.stmt.loop.ConcurrentHeader;
 import pt.up.fe.specs.fortran.parser.FlangName;
 import pt.up.fe.specs.fortran.parser.FortranJsonResult;
 
@@ -13,17 +13,18 @@ public class LoopProcessors extends ANodeProcessor {
     }
 
     public void loopRange(RangeLoopControl rangeLoopControl) {
-        String varName = attributes().getAttrs(attributes().getString(rangeLoopControl, "var")).getString("source");
-        DataRef varRef = factory().newNode(DataRef.class);
-        varRef.set(DataRef.NAME, varName);
-        rangeLoopControl.addChild(varRef);
+        var variableId = attributes().getString(rangeLoopControl, "var");
+        var variable = attributes().getAttrs(variableId).getString("source");
+        rangeLoopControl.set(RangeLoopControl.VARIABLE, variable);
 
-        rangeLoopControl.addChild(getChild(rangeLoopControl, "lower"));
-        rangeLoopControl.addChild(getChild(rangeLoopControl, "upper"));
+        var lower = getChild(rangeLoopControl, "lower");
+        rangeLoopControl.addChild(lower);
 
-        attributes().getOptionalString(rangeLoopControl, "step").ifPresent(
-                s -> rangeLoopControl.addChild(getChild(rangeLoopControl, "step"))
-        );
+        var upper = getChild(rangeLoopControl, "upper");
+        rangeLoopControl.addChild(upper);
+
+        var step = getChildOptional(rangeLoopControl, "step");
+        step.ifPresent(rangeLoopControl::addChild);
     }
 
     public void concurrentRange(ConcurrentRange concurrentRange) {
@@ -39,5 +40,16 @@ public class LoopProcessors extends ANodeProcessor {
                 mask -> concurrentLoopControl.addChild(getChild(mask))
         );
 
+    }
+
+    public void concurrentHeader(ConcurrentHeader concurrentHeader) {
+        var integerType = getChildOptional(concurrentHeader, FlangName.INTEGER_TYPE_SPEC);
+        integerType.ifPresent(concurrentHeader::addChild);
+
+        var ranges = getChildren(concurrentHeader, FlangName.CONCURRENT_CONTROL);
+        concurrentHeader.addChildren(ranges);
+
+        var maskExpr = getChildOptional(concurrentHeader, FlangName.EXPR);
+        maskExpr.ifPresent(concurrentHeader::addChild);
     }
 }

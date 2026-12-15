@@ -1,0 +1,1326 @@
+{
+  "fileExtension": "f90",
+  "nodes": [
+    {
+      "id": "0x5ac0290e3f00-Program",
+      "ProgramUnit": [
+        "0x5ac029121840-ProgramUnit"
+      ]
+    },
+    {
+      "id": "0x5ac029121840-ProgramUnit",
+      "variantKey": "MainProgram",
+      "MainProgram": "0x5ac0291112b0-MainProgram"
+    },
+    {
+      "id": "0x5ac0291112b0-MainProgram",
+      "Statement<ProgramStmt>": "0x5ac0291113f8-Statement<ProgramStmt>",
+      "SpecificationPart": "0x5ac029111350-SpecificationPart",
+      "ExecutionPart": "0x5ac029111338-ExecutionPart",
+      "InternalSubprogramPart": "0x5ac0291112f0-InternalSubprogramPart",
+      "Statement<EndProgramStmt>": "0x5ac0291112b0-Statement<EndProgramStmt>"
+    },
+    {
+      "id": "0x5ac0291113f8-Statement<ProgramStmt>",
+      "statement": "0x5ac029111408-ProgramStmt",
+      "source": "program FUNCTION"
+    },
+    {
+      "id": "0x5ac029111408-ProgramStmt",
+      "Name": "0x5ac029111408-Name"
+    },
+    {
+      "id": "0x5ac029111408-Name",
+      "source": "FUNCTION",
+      "scope": "Global"
+    },
+    {
+      "id": "0x5ac029111350-SpecificationPart",
+      "ImplicitPart": "0x5ac029111368-ImplicitPart",
+      "DeclarationConstruct": [
+        "0x5ac0290f1170-DeclarationConstruct"
+      ]
+    },
+    {
+      "id": "0x5ac029111368-ImplicitPart"
+    },
+    {
+      "id": "0x5ac0290f1170-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x5ac0290f1170-SpecificationConstruct"
+    },
+    {
+      "id": "0x5ac0290f1170-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x5ac0290f1170-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x5ac0290f1170-Statement<TypeDeclarationStmt>",
+      "statement": "0x5ac02911e210-TypeDeclarationStmt",
+      "source": "integer :: x, y, total, useless"
+    },
+    {
+      "id": "0x5ac02911e210-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x5ac02911e240-DeclarationTypeSpec",
+      "EntityDecl": [
+        "0x5ac02911e5f0-EntityDecl",
+        "0x5ac02911e320-EntityDecl",
+        "0x5ac02911e410-EntityDecl",
+        "0x5ac02911e500-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x5ac02911e240-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x5ac02911e240-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x5ac02911e240-IntrinsicTypeSpec",
+      "variantKey": "IntegerTypeSpec",
+      "IntegerTypeSpec": "0x5ac02911e240-IntegerTypeSpec"
+    },
+    {
+      "id": "0x5ac02911e240-IntegerTypeSpec"
+    },
+    {
+      "id": "0x5ac02911e5f0-EntityDecl",
+      "Name": "0x5ac02911e6a8-Name"
+    },
+    {
+      "id": "0x5ac02911e6a8-Name",
+      "source": "x",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac02911e320-EntityDecl",
+      "Name": "0x5ac02911e3d8-Name"
+    },
+    {
+      "id": "0x5ac02911e3d8-Name",
+      "source": "y",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac02911e410-EntityDecl",
+      "Name": "0x5ac02911e4c8-Name"
+    },
+    {
+      "id": "0x5ac02911e4c8-Name",
+      "source": "total",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac02911e500-EntityDecl",
+      "Name": "0x5ac02911e5b8-Name"
+    },
+    {
+      "id": "0x5ac02911e5b8-Name",
+      "source": "useless",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac029111338-ExecutionPart",
+      "ExecutionPartConstruct": [
+        "0x5ac02911fac0-ExecutionPartConstruct",
+        "0x5ac02911fc90-ExecutionPartConstruct",
+        "0x5ac02911fe60-ExecutionPartConstruct",
+        "0x5ac02910f010-ExecutionPartConstruct",
+        "0x5ac0290f0da0-ExecutionPartConstruct"
+      ]
+    },
+    {
+      "id": "0x5ac029111338-ExecutionPartConstruct"
+    },
+    {
+      "id": "0x5ac02911fac0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x5ac02911fac0-ExecutableConstruct"
+    },
+    {
+      "id": "0x5ac02911fac0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x5ac02911fac0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x5ac02911fac0-Statement<ActionStmt>",
+      "statement": "0x5ac02911fad0-ActionStmt",
+      "source": "x = 5"
+    },
+    {
+      "id": "0x5ac02911fad0-ActionStmt",
+      "variantKey": "AssignmentStmt",
+      "AssignmentStmt": "0x5ac029120890-AssignmentStmt"
+    },
+    {
+      "id": "0x5ac029120890-AssignmentStmt",
+      "Variable": "0x5ac029120970-Variable",
+      "Expr": "0x5ac0291208a0-Expr"
+    },
+    {
+      "id": "0x5ac029120970-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x5ac0290f1100-Designator"
+    },
+    {
+      "id": "0x5ac0290f1100-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac0290f1110-DataRef"
+    },
+    {
+      "id": "0x5ac0290f1110-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac0290f1110-Name"
+    },
+    {
+      "id": "0x5ac0290f1110-Name",
+      "source": "x",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac0291208a0-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x5ac0291208c0-LiteralConstant"
+    },
+    {
+      "id": "0x5ac0291208c0-LiteralConstant",
+      "variantKey": "IntLiteralConstant",
+      "IntLiteralConstant": "0x5ac0291208c0-IntLiteralConstant"
+    },
+    {
+      "id": "0x5ac0291208c0-IntLiteralConstant",
+      "CharBlock": "5"
+    },
+    {
+      "id": "0x5ac02911fc90-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x5ac02911fc90-ExecutableConstruct"
+    },
+    {
+      "id": "0x5ac02911fc90-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x5ac02911fc90-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x5ac02911fc90-Statement<ActionStmt>",
+      "statement": "0x5ac02911fca0-ActionStmt",
+      "source": "y = 12"
+    },
+    {
+      "id": "0x5ac02911fca0-ActionStmt",
+      "variantKey": "AssignmentStmt",
+      "AssignmentStmt": "0x5ac02911fb70-AssignmentStmt"
+    },
+    {
+      "id": "0x5ac02911fb70-AssignmentStmt",
+      "Variable": "0x5ac02911fc50-Variable",
+      "Expr": "0x5ac02911fb80-Expr"
+    },
+    {
+      "id": "0x5ac02911fc50-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x5ac02911f7b0-Designator"
+    },
+    {
+      "id": "0x5ac02911f7b0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac02911f7c0-DataRef"
+    },
+    {
+      "id": "0x5ac02911f7c0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac02911f7c0-Name"
+    },
+    {
+      "id": "0x5ac02911f7c0-Name",
+      "source": "y",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac02911fb80-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x5ac02911fba0-LiteralConstant"
+    },
+    {
+      "id": "0x5ac02911fba0-LiteralConstant",
+      "variantKey": "IntLiteralConstant",
+      "IntLiteralConstant": "0x5ac02911fba0-IntLiteralConstant"
+    },
+    {
+      "id": "0x5ac02911fba0-IntLiteralConstant",
+      "CharBlock": "12"
+    },
+    {
+      "id": "0x5ac02911fe60-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x5ac02911fe60-ExecutableConstruct"
+    },
+    {
+      "id": "0x5ac02911fe60-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x5ac02911fe60-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x5ac02911fe60-Statement<ActionStmt>",
+      "statement": "0x5ac02911fe70-ActionStmt",
+      "source": "useless = 0"
+    },
+    {
+      "id": "0x5ac02911fe70-ActionStmt",
+      "variantKey": "AssignmentStmt",
+      "AssignmentStmt": "0x5ac02911fd40-AssignmentStmt"
+    },
+    {
+      "id": "0x5ac02911fd40-AssignmentStmt",
+      "Variable": "0x5ac02911fe20-Variable",
+      "Expr": "0x5ac02911fd50-Expr"
+    },
+    {
+      "id": "0x5ac02911fe20-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x5ac02911fb10-Designator"
+    },
+    {
+      "id": "0x5ac02911fb10-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac02911fb20-DataRef"
+    },
+    {
+      "id": "0x5ac02911fb20-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac02911fb20-Name"
+    },
+    {
+      "id": "0x5ac02911fb20-Name",
+      "source": "useless",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac02911fd50-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x5ac02911fd70-LiteralConstant"
+    },
+    {
+      "id": "0x5ac02911fd70-LiteralConstant",
+      "variantKey": "IntLiteralConstant",
+      "IntLiteralConstant": "0x5ac02911fd70-IntLiteralConstant"
+    },
+    {
+      "id": "0x5ac02911fd70-IntLiteralConstant",
+      "CharBlock": "0"
+    },
+    {
+      "id": "0x5ac02910f010-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x5ac02910f010-ExecutableConstruct"
+    },
+    {
+      "id": "0x5ac02910f010-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x5ac02910f010-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x5ac02910f010-Statement<ActionStmt>",
+      "statement": "0x5ac02910f020-ActionStmt",
+      "source": "total = add_numbers(x, y, useless)"
+    },
+    {
+      "id": "0x5ac02910f020-ActionStmt",
+      "variantKey": "AssignmentStmt",
+      "AssignmentStmt": "0x5ac02910ee80-AssignmentStmt"
+    },
+    {
+      "id": "0x5ac02910ee80-AssignmentStmt",
+      "Variable": "0x5ac02910ef60-Variable",
+      "Expr": "0x5ac02910ee90-Expr"
+    },
+    {
+      "id": "0x5ac02910ef60-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x5ac02911fce0-Designator"
+    },
+    {
+      "id": "0x5ac02911fce0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac02911fcf0-DataRef"
+    },
+    {
+      "id": "0x5ac02911fcf0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac02911fcf0-Name"
+    },
+    {
+      "id": "0x5ac02911fcf0-Name",
+      "source": "total",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac02910ee90-Expr",
+      "variantKey": "FunctionReference",
+      "FunctionReference": "0x5ac02910ed30-FunctionReference"
+    },
+    {
+      "id": "0x5ac02910ed30-FunctionReference",
+      "Call": "0x5ac02910ed30-Call"
+    },
+    {
+      "id": "0x5ac02910ed30-Call",
+      "ProcedureDesignator": "0x5ac02910ed48-ProcedureDesignator",
+      "ActualArgSpec": [
+        "0x5ac02910ebc0-ActualArgSpec",
+        "0x5ac02910e9a0-ActualArgSpec",
+        "0x5ac02910eab0-ActualArgSpec"
+      ]
+    },
+    {
+      "id": "0x5ac02910ed48-ProcedureDesignator",
+      "variantKey": "Name",
+      "Name": "0x5ac02910ed48-Name"
+    },
+    {
+      "id": "0x5ac02910ed48-Name",
+      "source": "add_numbers",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac02910ebc0-ActualArgSpec",
+      "ActualArg": "0x5ac02910ebc0-ActualArg",
+      "variantKey": "Expr",
+      "Expr": "0x5ac02910e770-Expr"
+    },
+    {
+      "id": "0x5ac02910ebc0-ActualArg",
+      "variantKey": "Expr",
+      "Expr": "0x5ac02910e770-Expr"
+    },
+    {
+      "id": "0x5ac02910e770-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x5ac02911f040-Designator"
+    },
+    {
+      "id": "0x5ac02911f040-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac02911f050-DataRef"
+    },
+    {
+      "id": "0x5ac02911f050-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac02911f050-Name"
+    },
+    {
+      "id": "0x5ac02911f050-Name",
+      "source": "x",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac02910e9a0-ActualArgSpec",
+      "ActualArg": "0x5ac02910e9a0-ActualArg",
+      "variantKey": "Expr",
+      "Expr": "0x5ac02911ea80-Expr"
+    },
+    {
+      "id": "0x5ac02910e9a0-ActualArg",
+      "variantKey": "Expr",
+      "Expr": "0x5ac02911ea80-Expr"
+    },
+    {
+      "id": "0x5ac02911ea80-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x5ac02911e9b0-Designator"
+    },
+    {
+      "id": "0x5ac02911e9b0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac02911e9c0-DataRef"
+    },
+    {
+      "id": "0x5ac02911e9c0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac02911e9c0-Name"
+    },
+    {
+      "id": "0x5ac02911e9c0-Name",
+      "source": "y",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac02910eab0-ActualArgSpec",
+      "ActualArg": "0x5ac02910eab0-ActualArg",
+      "variantKey": "Expr",
+      "Expr": "0x5ac029083790-Expr"
+    },
+    {
+      "id": "0x5ac02910eab0-ActualArg",
+      "variantKey": "Expr",
+      "Expr": "0x5ac029083790-Expr"
+    },
+    {
+      "id": "0x5ac029083790-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x5ac0291203a0-Designator"
+    },
+    {
+      "id": "0x5ac0291203a0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac0291203b0-DataRef"
+    },
+    {
+      "id": "0x5ac0291203b0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac0291203b0-Name"
+    },
+    {
+      "id": "0x5ac0291203b0-Name",
+      "source": "useless",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac0290f0da0-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x5ac0290f0da0-ExecutableConstruct"
+    },
+    {
+      "id": "0x5ac0290f0da0-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x5ac0290f0da0-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x5ac0290f0da0-Statement<ActionStmt>",
+      "statement": "0x5ac0290f0db0-ActionStmt",
+      "source": "print *, \"The sum is:\", total"
+    },
+    {
+      "id": "0x5ac0290f0db0-ActionStmt",
+      "variantKey": "PrintStmt",
+      "PrintStmt": "0x5ac02910f550-PrintStmt"
+    },
+    {
+      "id": "0x5ac02910f550-PrintStmt",
+      "Format": "0x5ac02910f568-Format",
+      "OutputItem": [
+        "0x5ac02910f400-OutputItem",
+        "0x5ac02910f310-OutputItem"
+      ]
+    },
+    {
+      "id": "0x5ac02910f568-Format",
+      "variantKey": "Star",
+      "Star": "0x5ac02910f568-Star"
+    },
+    {
+      "id": "0x5ac02910f568-Star"
+    },
+    {
+      "id": "0x5ac02910f400-OutputItem",
+      "variantKey": "Expr",
+      "Expr": "0x5ac02910f400-Expr"
+    },
+    {
+      "id": "0x5ac02910f400-Expr",
+      "variantKey": "LiteralConstant",
+      "LiteralConstant": "0x5ac02910f420-LiteralConstant"
+    },
+    {
+      "id": "0x5ac02910f420-LiteralConstant",
+      "variantKey": "CharLiteralConstant",
+      "CharLiteralConstant": "0x5ac02910f420-CharLiteralConstant"
+    },
+    {
+      "id": "0x5ac02910f420-CharLiteralConstant",
+      "string": "The sum is:"
+    },
+    {
+      "id": "0x5ac02910f310-OutputItem",
+      "variantKey": "Expr",
+      "Expr": "0x5ac02910f310-Expr"
+    },
+    {
+      "id": "0x5ac02910f310-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x5ac02910e850-Designator"
+    },
+    {
+      "id": "0x5ac02910e850-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac02910e860-DataRef"
+    },
+    {
+      "id": "0x5ac02910e860-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac02910e860-Name"
+    },
+    {
+      "id": "0x5ac02910e860-Name",
+      "source": "total",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac0291112f0-InternalSubprogramPart",
+      "Statement<ContainsStmt>": "0x5ac029111308-Statement<ContainsStmt>",
+      "InternalSubprogram": [
+        "0x5ac029121730-InternalSubprogram"
+      ]
+    },
+    {
+      "id": "0x5ac029111308-Statement<ContainsStmt>",
+      "statement": "0x5ac029111318-ContainsStmt",
+      "source": "contains"
+    },
+    {
+      "id": "0x5ac029111318-ContainsStmt"
+    },
+    {
+      "id": "0x5ac029121730-InternalSubprogram",
+      "variantKey": "FunctionSubprogram",
+      "FunctionSubprogram": "0x5ac029112c00-FunctionSubprogram"
+    },
+    {
+      "id": "0x5ac029112c00-FunctionSubprogram",
+      "Statement<FunctionStmt>": "0x5ac029112d48-Statement<FunctionStmt>",
+      "SpecificationPart": "0x5ac029112ca0-SpecificationPart",
+      "ExecutionPart": "0x5ac029112c88-ExecutionPart",
+      "Statement<EndFunctionStmt>": "0x5ac029112c00-Statement<EndFunctionStmt>"
+    },
+    {
+      "id": "0x5ac029112d48-Statement<FunctionStmt>",
+      "statement": "0x5ac029112d58-FunctionStmt",
+      "source": "function add_numbers(a, b, useless) result(res)"
+    },
+    {
+      "id": "0x5ac029112d58-FunctionStmt",
+      "prefix": [],
+      "functionName": "0x5ac029112db8-Name",
+      "paramNames": [
+        "0x5ac0291216e0-Name",
+        "0x5ac029121680-Name",
+        "0x5ac0291216b0-Name"
+      ],
+      "suffix": "0x5ac029112d58-Suffix"
+    },
+    {
+      "id": "0x5ac029112db8-Name",
+      "source": "add_numbers",
+      "scope": "MainProgram"
+    },
+    {
+      "id": "0x5ac0291216e0-Name",
+      "source": "a",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac029121680-Name",
+      "source": "b",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac0291216b0-Name",
+      "source": "useless",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac029112d58-Suffix",
+      "resultName": "0x5ac029112d78-Name"
+    },
+    {
+      "id": "0x5ac029112d78-Name",
+      "source": "res",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac029112ca0-SpecificationPart",
+      "ImplicitPart": "0x5ac029112cb8-ImplicitPart",
+      "DeclarationConstruct": [
+        "0x5ac029120480-DeclarationConstruct",
+        "0x5ac02911f320-DeclarationConstruct",
+        "0x5ac02911eb70-DeclarationConstruct"
+      ]
+    },
+    {
+      "id": "0x5ac029112cb8-ImplicitPart"
+    },
+    {
+      "id": "0x5ac029120480-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x5ac029120480-SpecificationConstruct"
+    },
+    {
+      "id": "0x5ac029120480-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x5ac029120480-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x5ac029120480-Statement<TypeDeclarationStmt>",
+      "statement": "0x5ac029110ff0-TypeDeclarationStmt",
+      "source": "integer, intent(in) :: a, b"
+    },
+    {
+      "id": "0x5ac029110ff0-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x5ac029111020-DeclarationTypeSpec",
+      "AttrSpec": [
+        "0x5ac029120680-AttrSpec"
+      ],
+      "EntityDecl": [
+        "0x5ac02911f460-EntityDecl",
+        "0x5ac0291115f0-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x5ac029111020-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x5ac029111020-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x5ac029111020-IntrinsicTypeSpec",
+      "variantKey": "IntegerTypeSpec",
+      "IntegerTypeSpec": "0x5ac029111020-IntegerTypeSpec"
+    },
+    {
+      "id": "0x5ac029111020-IntegerTypeSpec"
+    },
+    {
+      "id": "0x5ac029120680-AttrSpec",
+      "variantKey": "IntentSpec",
+      "IntentSpec": "0x5ac029120680-IntentSpec"
+    },
+    {
+      "id": "0x5ac029120680-IntentSpec",
+      "Intent": "0x5ac029120680-Intent",
+      "intent": "In"
+    },
+    {
+      "id": "0x5ac029120680-Intent",
+      "disambiguation": "Fortran::parser::IntentSpec::Intent",
+      "value": "In"
+    },
+    {
+      "id": "0x5ac02911f460-EntityDecl",
+      "Name": "0x5ac02911f518-Name"
+    },
+    {
+      "id": "0x5ac02911f518-Name",
+      "source": "a",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac0291115f0-EntityDecl",
+      "Name": "0x5ac0291116a8-Name"
+    },
+    {
+      "id": "0x5ac0291116a8-Name",
+      "source": "b",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac02911f320-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x5ac02911f320-SpecificationConstruct"
+    },
+    {
+      "id": "0x5ac02911f320-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x5ac02911f320-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x5ac02911f320-Statement<TypeDeclarationStmt>",
+      "statement": "0x5ac02910f900-TypeDeclarationStmt",
+      "source": "integer, intent(inout) :: useless"
+    },
+    {
+      "id": "0x5ac02910f900-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x5ac02910f930-DeclarationTypeSpec",
+      "AttrSpec": [
+        "0x5ac0291277e0-AttrSpec"
+      ],
+      "EntityDecl": [
+        "0x5ac02911f550-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x5ac02910f930-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x5ac02910f930-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x5ac02910f930-IntrinsicTypeSpec",
+      "variantKey": "IntegerTypeSpec",
+      "IntegerTypeSpec": "0x5ac02910f930-IntegerTypeSpec"
+    },
+    {
+      "id": "0x5ac02910f930-IntegerTypeSpec"
+    },
+    {
+      "id": "0x5ac0291277e0-AttrSpec",
+      "variantKey": "IntentSpec",
+      "IntentSpec": "0x5ac0291277e0-IntentSpec"
+    },
+    {
+      "id": "0x5ac0291277e0-IntentSpec",
+      "Intent": "0x5ac0291277e0-Intent",
+      "intent": "InOut"
+    },
+    {
+      "id": "0x5ac0291277e0-Intent",
+      "disambiguation": "Fortran::parser::IntentSpec::Intent",
+      "value": "InOut"
+    },
+    {
+      "id": "0x5ac02911f550-EntityDecl",
+      "Name": "0x5ac02911f608-Name"
+    },
+    {
+      "id": "0x5ac02911f608-Name",
+      "source": "useless",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac02911eb70-DeclarationConstruct",
+      "variantKey": "SpecificationConstruct",
+      "SpecificationConstruct": "0x5ac02911eb70-SpecificationConstruct"
+    },
+    {
+      "id": "0x5ac02911eb70-SpecificationConstruct",
+      "variantKey": "Statement<TypeDeclarationStmt>",
+      "Statement<TypeDeclarationStmt>": "0x5ac02911eb70-Statement<TypeDeclarationStmt>"
+    },
+    {
+      "id": "0x5ac02911eb70-Statement<TypeDeclarationStmt>",
+      "statement": "0x5ac029120700-TypeDeclarationStmt",
+      "source": "integer :: res"
+    },
+    {
+      "id": "0x5ac029120700-TypeDeclarationStmt",
+      "DeclarationTypeSpec": "0x5ac029120730-DeclarationTypeSpec",
+      "EntityDecl": [
+        "0x5ac02910f6d0-EntityDecl"
+      ]
+    },
+    {
+      "id": "0x5ac029120730-DeclarationTypeSpec",
+      "variantKey": "IntrinsicTypeSpec",
+      "IntrinsicTypeSpec": "0x5ac029120730-IntrinsicTypeSpec"
+    },
+    {
+      "id": "0x5ac029120730-IntrinsicTypeSpec",
+      "variantKey": "IntegerTypeSpec",
+      "IntegerTypeSpec": "0x5ac029120730-IntegerTypeSpec"
+    },
+    {
+      "id": "0x5ac029120730-IntegerTypeSpec"
+    },
+    {
+      "id": "0x5ac02910f6d0-EntityDecl",
+      "Name": "0x5ac02910f788-Name"
+    },
+    {
+      "id": "0x5ac02910f788-Name",
+      "source": "res",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac029112c88-ExecutionPart",
+      "ExecutionPartConstruct": [
+        "0x5ac029111f80-ExecutionPartConstruct"
+      ]
+    },
+    {
+      "id": "0x5ac029112c88-ExecutionPartConstruct"
+    },
+    {
+      "id": "0x5ac029111f80-ExecutionPartConstruct",
+      "variantKey": "ExecutableConstruct",
+      "ExecutableConstruct": "0x5ac029111f80-ExecutableConstruct"
+    },
+    {
+      "id": "0x5ac029111f80-ExecutableConstruct",
+      "variantKey": "Statement<ActionStmt>",
+      "Statement<ActionStmt>": "0x5ac029111f80-Statement<ActionStmt>"
+    },
+    {
+      "id": "0x5ac029111f80-Statement<ActionStmt>",
+      "statement": "0x5ac029111f90-ActionStmt",
+      "source": "res = a + b"
+    },
+    {
+      "id": "0x5ac029111f90-ActionStmt",
+      "variantKey": "AssignmentStmt",
+      "AssignmentStmt": "0x5ac029111e60-AssignmentStmt"
+    },
+    {
+      "id": "0x5ac029111e60-AssignmentStmt",
+      "Variable": "0x5ac029111f40-Variable",
+      "Expr": "0x5ac029111e70-Expr"
+    },
+    {
+      "id": "0x5ac029111f40-Variable",
+      "variantKey": "Designator",
+      "Designator": "0x5ac02911ff10-Designator"
+    },
+    {
+      "id": "0x5ac02911ff10-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac02911ff20-DataRef"
+    },
+    {
+      "id": "0x5ac02911ff20-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac02911ff20-Name"
+    },
+    {
+      "id": "0x5ac02911ff20-Name",
+      "source": "res",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac029111e70-Expr",
+      "variantKey": "Add",
+      "Add": "0x5ac029111e90-Add"
+    },
+    {
+      "id": "0x5ac029111e90-Add",
+      "left": "0x5ac02910fb70-Expr",
+      "right": "0x5ac02910fa90-Expr",
+      "op": "ADD"
+    },
+    {
+      "id": "0x5ac02910fb70-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x5ac02910f7b0-Designator"
+    },
+    {
+      "id": "0x5ac02910f7b0-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac02910f7c0-DataRef"
+    },
+    {
+      "id": "0x5ac02910f7c0-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac02910f7c0-Name"
+    },
+    {
+      "id": "0x5ac02910f7c0-Name",
+      "source": "a",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac02910fa90-Expr",
+      "variantKey": "Designator",
+      "Designator": "0x5ac02911df80-Designator"
+    },
+    {
+      "id": "0x5ac02911df80-Designator",
+      "variantKey": "DataRef",
+      "DataRef": "0x5ac02911df90-DataRef"
+    },
+    {
+      "id": "0x5ac02911df90-DataRef",
+      "variantKey": "Name",
+      "Name": "0x5ac02911df90-Name"
+    },
+    {
+      "id": "0x5ac02911df90-Name",
+      "source": "b",
+      "scope": "Subprogram"
+    },
+    {
+      "id": "0x5ac029112c00-Statement<EndFunctionStmt>",
+      "statement": "0x5ac029112c10-EndFunctionStmt",
+      "source": "end function add_numbers"
+    },
+    {
+      "id": "0x5ac029112c10-EndFunctionStmt",
+      "Name": "0x5ac029112c10-Name"
+    },
+    {
+      "id": "0x5ac029112c10-Name",
+      "source": "add_numbers"
+    },
+    {
+      "id": "0x5ac0291112b0-Statement<EndProgramStmt>",
+      "statement": "0x5ac0291112c0-EndProgramStmt",
+      "source": "end program FUNCTION"
+    },
+    {
+      "id": "0x5ac0291112c0-EndProgramStmt",
+      "Name": "0x5ac0291112c0-Name"
+    },
+    {
+      "id": "0x5ac0291112c0-Name",
+      "source": "FUNCTION"
+    }
+  ],
+  "comments": [],
+  "enums": {
+    "Fortran::common::CUDADataAttr": [
+      "Constant",
+      "Device",
+      "Managed",
+      "Pinned",
+      "Shared",
+      "Texture",
+      "Unified"
+    ],
+    "Fortran::common::CUDASubprogramAttrs": [
+      "Host",
+      "Device",
+      "HostDevice",
+      "Global",
+      "Grid_Global"
+    ],
+    "Fortran::common::ImportKind": [
+      "Default",
+      "Only",
+      "None",
+      "All"
+    ],
+    "Fortran::common::OmpDependenceKind": [
+      "In",
+      "Out",
+      "Inout",
+      "Inoutset",
+      "Mutexinoutset",
+      "Depobj"
+    ],
+    "Fortran::common::OmpMemoryOrderType": [
+      "Acq_Rel",
+      "Acquire",
+      "Relaxed",
+      "Release",
+      "Seq_Cst"
+    ],
+    "Fortran::common::OpenACCDeviceType": [
+      "Star",
+      "Default",
+      "Nvidia",
+      "Radeon",
+      "Host",
+      "Multicore",
+      "None"
+    ],
+    "Fortran::parser::AccDataModifier::Modifier": [
+      "ReadOnly",
+      "Zero"
+    ],
+    "Fortran::parser::AccessSpec::Kind": [
+      "Public",
+      "Private"
+    ],
+    "Fortran::parser::BindEntity::Kind": [
+      "Object",
+      "Common"
+    ],
+    "Fortran::parser::CompilerDirective::VectorLength::Kind": [
+      "Auto",
+      "Fixed",
+      "Scalable"
+    ],
+    "Fortran::parser::ConnectSpec::CharExpr::Kind": [
+      "Access",
+      "Action",
+      "Asynchronous",
+      "Blank",
+      "Decimal",
+      "Delim",
+      "Encoding",
+      "Form",
+      "Pad",
+      "Position",
+      "Round",
+      "Sign",
+      "Carriagecontrol",
+      "Convert",
+      "Dispose"
+    ],
+    "Fortran::parser::DefinedOperator::IntrinsicOperator": [
+      "Power",
+      "Multiply",
+      "Divide",
+      "Add",
+      "Subtract",
+      "Concat",
+      "LT",
+      "LE",
+      "EQ",
+      "NE",
+      "GE",
+      "GT",
+      "NOT",
+      "AND",
+      "OR",
+      "EQV",
+      "NEQV"
+    ],
+    "Fortran::parser::ImplicitStmt::ImplicitNoneNameSpec": [
+      "External",
+      "Type"
+    ],
+    "Fortran::parser::InquireSpec::CharVar::Kind": [
+      "Access",
+      "Action",
+      "Asynchronous",
+      "Blank",
+      "Decimal",
+      "Delim",
+      "Direct",
+      "Encoding",
+      "Form",
+      "Formatted",
+      "Iomsg",
+      "Name",
+      "Pad",
+      "Position",
+      "Read",
+      "Readwrite",
+      "Round",
+      "Sequential",
+      "Sign",
+      "Stream",
+      "Status",
+      "Unformatted",
+      "Write",
+      "Carriagecontrol",
+      "Convert",
+      "Dispose"
+    ],
+    "Fortran::parser::InquireSpec::IntVar::Kind": [
+      "Iostat",
+      "Nextrec",
+      "Number",
+      "Pos",
+      "Recl",
+      "Size"
+    ],
+    "Fortran::parser::InquireSpec::LogVar::Kind": [
+      "Exist",
+      "Named",
+      "Opened",
+      "Pending"
+    ],
+    "Fortran::parser::IntentSpec::Intent": [
+      "In",
+      "Out",
+      "InOut"
+    ],
+    "Fortran::parser::IoControlSpec::CharExpr::Kind": [
+      "Advance",
+      "Blank",
+      "Decimal",
+      "Delim",
+      "Pad",
+      "Round",
+      "Sign"
+    ],
+    "Fortran::parser::ReductionOperator::Operator": [
+      "Plus",
+      "Multiply",
+      "Max",
+      "Min",
+      "Iand",
+      "Ior",
+      "Ieor",
+      "And",
+      "Or",
+      "Eqv",
+      "Neqv"
+    ],
+    "Fortran::parser::OmpAccessGroup::Value": [
+      "Cgroup"
+    ],
+    "Fortran::parser::OmpAdjustArgsClause::OmpAdjustOp::Value": [
+      "Nothing",
+      "Need_Device_Ptr"
+    ],
+    "Fortran::parser::OmpAlwaysModifier::Value": [
+      "Always"
+    ],
+    "Fortran::parser::OmpAtClause::ActionTime": [
+      "Compilation",
+      "Execution"
+    ],
+    "Fortran::parser::OmpAttachModifier::Value": [
+      "Always",
+      "Never",
+      "Auto"
+    ],
+    "Fortran::parser::OmpAutomapModifier::Value": [
+      "Automap"
+    ],
+    "Fortran::parser::OmpBindClause::Binding": [
+      "Parallel",
+      "Teams",
+      "Thread"
+    ],
+    "Fortran::parser::OmpChunkModifier::Value": [
+      "Simd"
+    ],
+    "Fortran::parser::OmpCloseModifier::Value": [
+      "Close"
+    ],
+    "Fortran::parser::OmpDefaultClause::DataSharingAttribute": [
+      "Private",
+      "Firstprivate",
+      "Shared",
+      "None"
+    ],
+    "Fortran::parser::OmpDefaultmapClause::ImplicitBehavior": [
+      "Alloc",
+      "To",
+      "From",
+      "Tofrom",
+      "Firstprivate",
+      "None",
+      "Default",
+      "Present"
+    ],
+    "Fortran::parser::OmpDeleteModifier::Value": [
+      "Delete"
+    ],
+    "Fortran::parser::OmpDependenceType::Value": [
+      "Sink",
+      "Source"
+    ],
+    "Fortran::parser::OmpDeviceModifier::Value": [
+      "Ancestor",
+      "Device_Num"
+    ],
+    "Fortran::parser::OmpDeviceTypeClause::DeviceTypeDescription": [
+      "Any",
+      "Host",
+      "Nohost"
+    ],
+    "Fortran::parser::OmpDirectiveSpecification::Flag": [
+      "DeprecatedSyntax",
+      "CrossesLabelDo"
+    ],
+    "Fortran::parser::OmpExpectation::Value": [
+      "Present"
+    ],
+    "Fortran::parser::OmpInteropType::Value": [
+      "Target",
+      "Targetsync"
+    ],
+    "Fortran::parser::OmpLastprivateModifier::Value": [
+      "Conditional"
+    ],
+    "Fortran::parser::OmpLinearModifier::Value": [
+      "Ref",
+      "Uval",
+      "Val"
+    ],
+    "Fortran::parser::OmpMapType::Value": [
+      "Alloc",
+      "Delete",
+      "From",
+      "Release",
+      "Storage",
+      "To",
+      "Tofrom"
+    ],
+    "Fortran::parser::OmpMapTypeModifier::Value": [
+      "Always",
+      "Close",
+      "Present",
+      "Ompx_Hold"
+    ],
+    "Fortran::parser::OmpObject::Invalid::Kind": [
+      "BlankCommonBlock"
+    ],
+    "Fortran::parser::OmpOrderClause::Ordering": [
+      "Concurrent"
+    ],
+    "Fortran::parser::OmpOrderingModifier::Value": [
+      "Monotonic",
+      "Nonmonotonic",
+      "Simd"
+    ],
+    "Fortran::parser::OmpOrderModifier::Value": [
+      "Reproducible",
+      "Unconstrained"
+    ],
+    "Fortran::parser::OmpPrescriptiveness::Value": [
+      "Strict"
+    ],
+    "Fortran::parser::OmpPresentModifier::Value": [
+      "Present"
+    ],
+    "Fortran::parser::OmpProcBindClause::AffinityPolicy": [
+      "Close",
+      "Master",
+      "Spread",
+      "Primary"
+    ],
+    "Fortran::parser::OmpReductionModifier::Value": [
+      "Default",
+      "Inscan",
+      "Task"
+    ],
+    "Fortran::parser::OmpRefModifier::Value": [
+      "Ref_Ptee",
+      "Ref_Ptr",
+      "Ref_Ptr_Ptee"
+    ],
+    "Fortran::parser::OmpScheduleClause::Kind": [
+      "Static",
+      "Dynamic",
+      "Guided",
+      "Auto",
+      "Runtime"
+    ],
+    "Fortran::parser::OmpSelfModifier::Value": [
+      "Self"
+    ],
+    "Fortran::parser::OmpSeverityClause::SevLevel": [
+      "Fatal",
+      "Warning"
+    ],
+    "Fortran::parser::OmpThreadsetClause::ThreadsetPolicy": [
+      "Omp_Pool",
+      "Omp_Team"
+    ],
+    "Fortran::parser::OmpTraitSelectorName::Value": [
+      "Arch",
+      "Atomic_Default_Mem_Order",
+      "Condition",
+      "Device_Num",
+      "Extension",
+      "Isa",
+      "Kind",
+      "Requires",
+      "Simd",
+      "Uid",
+      "Vendor"
+    ],
+    "Fortran::parser::OmpTraitSetSelectorName::Value": [
+      "Construct",
+      "Device",
+      "Implementation",
+      "Target_Device",
+      "User"
+    ],
+    "Fortran::parser::OmpVariableCategory::Value": [
+      "Aggregate",
+      "All",
+      "Allocatable",
+      "Pointer",
+      "Scalar"
+    ],
+    "Fortran::parser::OmpxHoldModifier::Value": [
+      "Ompx_Hold"
+    ],
+    "Fortran::parser::ProcedureStmt::Kind": [
+      "ModuleProcedure",
+      "Procedure"
+    ],
+    "Fortran::parser::SavedEntity::Kind": [
+      "Entity",
+      "Common"
+    ],
+    "Fortran::parser::StopStmt::Kind": [
+      "Stop",
+      "ErrorStop"
+    ],
+    "Fortran::parser::UseStmt::ModuleNature": [
+      "Intrinsic",
+      "Non_Intrinsic"
+    ]
+  }
+}

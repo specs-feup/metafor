@@ -1,6 +1,6 @@
 import Pass from "@specs-feup/lara/api/lara/pass/Pass.js"
 import PassResult from "@specs-feup/lara/api/lara/pass/results/PassResult.js";
-import { DoStatement, Joinpoint } from "../Joinpoints.js";
+import { DoConstruct, Joinpoint } from "../Joinpoints.js";
 import loopFission, { canFission } from "../code/LoopFission.js";
 
 /**
@@ -29,17 +29,17 @@ export default class LoopFissionPass extends Pass {
   }
 
   /** Yields every eligible do-loop in the subtree: range loops with more than one body statement. */
-  protected *_findLoops($jp: Joinpoint): Generator<DoStatement> {
+  protected *_findLoops($jp: Joinpoint): Generator<DoConstruct> {
     for (const child of $jp.children) {
       yield* this._findLoops(child);
     }
-    if ($jp instanceof DoStatement && canFission($jp)) {
+    if ($jp instanceof DoConstruct && canFission($jp)) {
       yield $jp;
     }
   }
 
   /** Applies loop fission to a single loop, replacing it in the AST with one loop per body statement. */
-  protected _loopFission(loop: DoStatement) {
+  protected _loopFission(loop: DoConstruct) {
     loopFission(loop)
   }
 }

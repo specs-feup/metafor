@@ -30,7 +30,6 @@ public interface NodeProcessor {
         return node;
     }
 
-
     default FortranNode getChild(FortranNode node, FlangName name) {
         return getChild(node, name.getString());
     }
@@ -146,6 +145,12 @@ public interface NodeProcessor {
     }
 
 */
+    default FlangName getNodeKind(FortranNode node) {
+        var id = attributes(node).getString("id");
+        var kindStr = attributes().getKind(id);
+        return FlangName.convertTry(kindStr).orElseThrow(() ->
+                new RuntimeException("Kind '" + kindStr + "' is not a valid Flang name."));
+    }
 
 
     default FlangData attributes() {

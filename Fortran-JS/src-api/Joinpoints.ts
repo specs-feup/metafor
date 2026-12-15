@@ -11,17 +11,19 @@ import {
 
 type PrivateMapper = {
   "Joinpoint": typeof Joinpoint,
-  "AttributeSpecifier": typeof AttributeSpecifier,
+  "AttrSpec": typeof AttrSpec,
   "ElseBlock": typeof ElseBlock,
   "ElseIfBlock": typeof ElseIfBlock,
   "ElseIfStatement": typeof ElseIfStatement,
+  "ExecBlock": typeof ExecBlock,
+  "ExecPartConstruct": typeof ExecPartConstruct,
+  "Execution": typeof Execution,
   "Expr": typeof Expr,
   "FileJp": typeof FileJp,
   "FortranDecl": typeof FortranDecl,
   "IfThenBlock": typeof IfThenBlock,
   "IfThenStatement": typeof IfThenStatement,
   "Initialization": typeof Initialization,
-  "KeywordAttributeSpecifier": typeof KeywordAttributeSpecifier,
   "Literal": typeof Literal,
   "LoopControl": typeof LoopControl,
   "NameValue": typeof NameValue,
@@ -29,41 +31,45 @@ type PrivateMapper = {
   "OmpDataSharingClause": typeof OmpDataSharingClause,
   "OmpOrderedClause": typeof OmpOrderedClause,
   "OmpReductionClause": typeof OmpReductionClause,
-  "ParameterKeyword": typeof ParameterKeyword,
+  "OtherAttrSpec": typeof OtherAttrSpec,
   "Program": typeof Program,
   "ProgramUnit": typeof ProgramUnit,
   "RangeLoopControl": typeof RangeLoopControl,
-  "RealLiteral": typeof RealLiteral,
   "SectionSubscript": typeof SectionSubscript,
+  "Specification": typeof Specification,
   "Statement": typeof Statement,
-  "StatementBlock": typeof StatementBlock,
-  "StringLiteral": typeof StringLiteral,
-  "Subroutine": typeof Subroutine,
+  "Subprogram": typeof Subprogram,
   "Subscript": typeof Subscript,
   "UseStatement": typeof UseStatement,
+  "ActionStatement": typeof ActionStatement,
+  "AssignmentStatement": typeof AssignmentStatement,
   "BinaryOperator": typeof BinaryOperator,
   "Call": typeof Call,
+  "CompilerDirective": typeof CompilerDirective,
   "Designator": typeof Designator,
   "EntityDecl": typeof EntityDecl,
-  "ExecutableStatement": typeof ExecutableStatement,
-  "Execution": typeof Execution,
+  "ExecConstruct": typeof ExecConstruct,
   "ExprInitialization": typeof ExprInitialization,
   "IfConstruct": typeof IfConstruct,
-  "IntLiteral": typeof IntLiteral,
+  "IfStatement": typeof IfStatement,
+  "InternalSubprogram": typeof InternalSubprogram,
+  "KindedLiteral": typeof KindedLiteral,
   "MainProgram": typeof MainProgram,
   "OmpConstruct": typeof OmpConstruct,
   "OmpLoopConstruct": typeof OmpLoopConstruct,
-  "Specification": typeof Specification,
+  "RealLiteral": typeof RealLiteral,
   "SpecificationStatement": typeof SpecificationStatement,
+  "StringLiteral": typeof StringLiteral,
+  "Subroutine": typeof Subroutine,
   "TypeDeclarationStatement": typeof TypeDeclarationStatement,
-  "ActionStatement": typeof ActionStatement,
-  "AssignmentStatement": typeof AssignmentStatement,
-  "CompilerDirective": typeof CompilerDirective,
+  "UseOnlyStatement": typeof UseOnlyStatement,
+  "UseRenameStatement": typeof UseRenameStatement,
   "DataRef": typeof DataRef,
-  "DoStatement": typeof DoStatement,
-  "IfStatement": typeof IfStatement,
+  "DoConstruct": typeof DoConstruct,
+  "IntLiteral": typeof IntLiteral,
+  "NameDataRef": typeof NameDataRef,
   "OmpBlockConstruct": typeof OmpBlockConstruct,
-  "ArraySubscriptExpr": typeof ArraySubscriptExpr,
+  "ArrayElement": typeof ArrayElement,
 };
 
 type DefaultAttributeMap = {
@@ -171,7 +177,7 @@ export class Joinpoint extends LaraJoinPoint {
   replaceWith(p1: Joinpoint | Joinpoint[]): Joinpoint { return wrapJoinPoint(this._javaObject.replaceWith(unwrapJoinPoint(p1))); }
 }
 
-export class AttributeSpecifier extends Joinpoint {
+export class AttrSpec extends Joinpoint {
   /**
    * @internal
    */
@@ -190,7 +196,7 @@ export class ElseBlock extends Joinpoint {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get body(): StatementBlock { return wrapJoinPoint(this._javaObject.getBody()) }
+  get body(): ExecBlock { return wrapJoinPoint(this._javaObject.getBody()) }
 }
 
   /**
@@ -203,7 +209,7 @@ export class ElseIfBlock extends Joinpoint {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get body(): StatementBlock { return wrapJoinPoint(this._javaObject.getBody()) }
+  get body(): ExecBlock { return wrapJoinPoint(this._javaObject.getBody()) }
   get header(): ElseIfStatement { return wrapJoinPoint(this._javaObject.getHeader()) }
 }
 
@@ -218,6 +224,36 @@ export class ElseIfStatement extends Joinpoint {
     name: null,
   };
   get condition(): Expr { return wrapJoinPoint(this._javaObject.getCondition()) }
+}
+
+export class ExecBlock extends Joinpoint {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+  get constructs(): ExecPartConstruct[] { return wrapJoinPoint(this._javaObject.getConstructs()) }
+  insertBegin(stmt: ExecPartConstruct): void { return wrapJoinPoint(this._javaObject.insertBegin(unwrapJoinPoint(stmt))); }
+  insertEnd(stmt: ExecPartConstruct): void { return wrapJoinPoint(this._javaObject.insertEnd(unwrapJoinPoint(stmt))); }
+}
+
+export class ExecPartConstruct extends Joinpoint {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+}
+
+export class Execution extends ExecBlock {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
 }
 
   /**
@@ -271,7 +307,7 @@ export class IfThenBlock extends Joinpoint {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get body(): StatementBlock { return wrapJoinPoint(this._javaObject.getBody()) }
+  get body(): ExecBlock { return wrapJoinPoint(this._javaObject.getBody()) }
   get header(): IfThenStatement { return wrapJoinPoint(this._javaObject.getHeader()) }
 }
 
@@ -297,15 +333,6 @@ export class Initialization extends Joinpoint {
   };
 }
 
-export class KeywordAttributeSpecifier extends AttributeSpecifier {
-  /**
-   * @internal
-   */
-  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
-    name: null,
-  };
-}
-
   /**
    * Represents a literal
    */
@@ -316,7 +343,6 @@ export class Literal extends Expr {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get literal(): string { return wrapJoinPoint(this._javaObject.getLiteral()) }
 }
 
   /**
@@ -386,7 +412,7 @@ export class OmpReductionClause extends OmpClause {
   };
 }
 
-export class ParameterKeyword extends KeywordAttributeSpecifier {
+export class OtherAttrSpec extends AttrSpec {
   /**
    * @internal
    */
@@ -414,10 +440,6 @@ export class ProgramUnit extends Joinpoint {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  /**
-   * Returns the unit's specification part
-   */
-  get specification(): Specification { return wrapJoinPoint(this._javaObject.getSpecification()) }
 }
 
 export class RangeLoopControl extends LoopControl {
@@ -432,18 +454,9 @@ export class RangeLoopControl extends LoopControl {
   set step(value: Expr) { this._javaObject.setStep(unwrapJoinPoint(value)); }
   get upper(): Expr { return wrapJoinPoint(this._javaObject.getUpper()) }
   set upper(value: Expr) { this._javaObject.setUpper(unwrapJoinPoint(value)); }
-  get var(): DataRef { return wrapJoinPoint(this._javaObject.getVar()) }
+  get var(): string { return wrapJoinPoint(this._javaObject.getVar()) }
   setStep(step: Expr): void { return wrapJoinPoint(this._javaObject.setStep(unwrapJoinPoint(step))); }
   setUpper(upper: Expr): void { return wrapJoinPoint(this._javaObject.setUpper(unwrapJoinPoint(upper))); }
-}
-
-export class RealLiteral extends Literal {
-  /**
-   * @internal
-   */
-  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
-    name: null,
-  };
 }
 
   /**
@@ -458,6 +471,19 @@ export class SectionSubscript extends Joinpoint {
   };
 }
 
+export class Specification extends Joinpoint {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+  /**
+   * Adds a UseStmt to a specification part. The statement is inserted at the beginning.
+   */
+  addUseStmt(stmt: UseStatement): void { return wrapJoinPoint(this._javaObject.addUseStmt(unwrapJoinPoint(stmt))); }
+}
+
   /**
    * Represents a Fortran statement
    */
@@ -470,35 +496,20 @@ export class Statement extends Joinpoint {
   };
   get isFirst(): boolean { return wrapJoinPoint(this._javaObject.getIsFirst()) }
   get isLast(): boolean { return wrapJoinPoint(this._javaObject.getIsLast()) }
+  insertLeadingComment(comment: string): void { return wrapJoinPoint(this._javaObject.insertLeadingComment(unwrapJoinPoint(comment))); }
 }
 
-export class StatementBlock extends Joinpoint {
+export class Subprogram extends Joinpoint {
   /**
    * @internal
    */
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get stmts(): Statement[] { return wrapJoinPoint(this._javaObject.getStmts()) }
-}
-
-export class StringLiteral extends Literal {
   /**
-   * @internal
+   * Returns the subprogram's specification part
    */
-  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
-    name: null,
-  };
-}
-
-export class Subroutine extends ProgramUnit {
-  /**
-   * @internal
-   */
-  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
-    name: null,
-  };
-  get moduleName(): string { return wrapJoinPoint(this._javaObject.getModuleName()) }
+  get specification(): Specification { return wrapJoinPoint(this._javaObject.getSpecification()) }
 }
 
   /**
@@ -522,6 +533,32 @@ export class UseStatement extends Statement {
     name: null,
   };
   get moduleName(): string { return wrapJoinPoint(this._javaObject.getModuleName()) }
+}
+
+  /**
+   * Represents an executable statement
+   */
+export class ActionStatement extends Statement {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+}
+
+  /**
+   * Represents an assignment statement
+   */
+export class AssignmentStatement extends ActionStatement {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+  get expr(): Expr { return wrapJoinPoint(this._javaObject.getExpr()) }
+  get variable(): DataRef { return wrapJoinPoint(this._javaObject.getVariable()) }
 }
 
   /**
@@ -562,6 +599,20 @@ export class Call extends Expr {
   get callee(): DataRef { return wrapJoinPoint(this._javaObject.getCallee()) }
 }
 
+export class CompilerDirective extends Statement {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+  /**
+   * Returns the directive's contents as a string
+   */
+  get directiveString(): string { return wrapJoinPoint(this._javaObject.getDirectiveString()) }
+  get pairs(): NameValue[] { return wrapJoinPoint(this._javaObject.getPairs()) }
+}
+
   /**
    * Represents a designator
    */
@@ -584,28 +635,13 @@ export class EntityDecl extends FortranDecl {
   get name(): string { return wrapJoinPoint(this._javaObject.getName()) }
 }
 
-  /**
-   * Represents an executable statement
-   */
-export class ExecutableStatement extends Statement {
+export class ExecConstruct extends ExecPartConstruct {
   /**
    * @internal
    */
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-}
-
-export class Execution extends StatementBlock {
-  /**
-   * @internal
-   */
-  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
-    name: null,
-  };
-  get executableStmts(): ExecutableStatement[] { return wrapJoinPoint(this._javaObject.getExecutableStmts()) }
-  insertBegin(stmt: ExecutableStatement): void { return wrapJoinPoint(this._javaObject.insertBegin(unwrapJoinPoint(stmt))); }
-  insertEnd(stmt: ExecutableStatement): void { return wrapJoinPoint(this._javaObject.insertEnd(unwrapJoinPoint(stmt))); }
 }
 
 export class ExprInitialization extends Initialization {
@@ -621,7 +657,7 @@ export class ExprInitialization extends Initialization {
   /**
    * Represents the root of an if construct
    */
-export class IfConstruct extends ExecutableStatement {
+export class IfConstruct extends ExecConstruct {
   /**
    * @internal
    */
@@ -633,7 +669,30 @@ export class IfConstruct extends ExecutableStatement {
   get ifThenBlock(): IfThenBlock { return wrapJoinPoint(this._javaObject.getIfThenBlock()) }
 }
 
-export class IntLiteral extends Literal {
+export class IfStatement extends ActionStatement {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+  get condition(): Expr { return wrapJoinPoint(this._javaObject.getCondition()) }
+  get statement(): ActionStatement { return wrapJoinPoint(this._javaObject.getStatement()) }
+}
+
+export class InternalSubprogram extends Subprogram {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+}
+
+  /**
+   * Represents a literal with a kind specifier
+   */
+export class KindedLiteral extends Literal {
   /**
    * @internal
    */
@@ -649,12 +708,16 @@ export class MainProgram extends ProgramUnit {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
+  /**
+   * Returns the main program's specification part
+   */
+  get specification(): Specification { return wrapJoinPoint(this._javaObject.getSpecification()) }
 }
 
   /**
    * Represents a generic OpenMP construct
    */
-export class OmpConstruct extends ExecutableStatement {
+export class OmpConstruct extends ExecConstruct {
   /**
    * @internal
    */
@@ -680,21 +743,16 @@ export class OmpLoopConstruct extends OmpConstruct {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  setLoop(loop: DoStatement): void { return wrapJoinPoint(this._javaObject.setLoop(unwrapJoinPoint(loop))); }
+  setLoop(loop: DoConstruct): void { return wrapJoinPoint(this._javaObject.setLoop(unwrapJoinPoint(loop))); }
 }
 
-export class Specification extends StatementBlock {
+export class RealLiteral extends KindedLiteral {
   /**
    * @internal
    */
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get specificationStmts(): SpecificationStatement[] { return wrapJoinPoint(this._javaObject.getSpecificationStmts()) }
-  /**
-   * Adds a UseStmt to a specification part. The statement is inserted at the beginning.
-   */
-  addUseStmt(stmt: UseStatement): void { return wrapJoinPoint(this._javaObject.addUseStmt(unwrapJoinPoint(stmt))); }
 }
 
 export class SpecificationStatement extends Statement {
@@ -706,6 +764,25 @@ export class SpecificationStatement extends Statement {
   };
 }
 
+export class StringLiteral extends KindedLiteral {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+}
+
+export class Subroutine extends InternalSubprogram {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+  get name(): string { return wrapJoinPoint(this._javaObject.getName()) }
+}
+
 export class TypeDeclarationStatement extends SpecificationStatement {
   /**
    * @internal
@@ -713,14 +790,11 @@ export class TypeDeclarationStatement extends SpecificationStatement {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get attrs(): AttributeSpecifier[] { return wrapJoinPoint(this._javaObject.getAttrs()) }
+  get attrs(): AttrSpec[] { return wrapJoinPoint(this._javaObject.getAttrs()) }
   get decls(): EntityDecl[] { return wrapJoinPoint(this._javaObject.getDecls()) }
 }
 
-  /**
-   * Represents an action statement
-   */
-export class ActionStatement extends ExecutableStatement {
+export class UseOnlyStatement extends UseStatement {
   /**
    * @internal
    */
@@ -729,32 +803,13 @@ export class ActionStatement extends ExecutableStatement {
   };
 }
 
-  /**
-   * Represents an assignment statement
-   */
-export class AssignmentStatement extends ActionStatement {
+export class UseRenameStatement extends UseStatement {
   /**
    * @internal
    */
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get expr(): Expr { return wrapJoinPoint(this._javaObject.getExpr()) }
-  get variable(): DataRef { return wrapJoinPoint(this._javaObject.getVariable()) }
-}
-
-export class CompilerDirective extends ExecutableStatement {
-  /**
-   * @internal
-   */
-  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
-    name: null,
-  };
-  /**
-   * Returns the directive's contents as a string
-   */
-  get directiveString(): string { return wrapJoinPoint(this._javaObject.getDirectiveString()) }
-  get pairs(): NameValue[] { return wrapJoinPoint(this._javaObject.getPairs()) }
 }
 
   /**
@@ -767,41 +822,51 @@ export class DataRef extends Designator {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get name(): string { return wrapJoinPoint(this._javaObject.getName()) }
 }
 
   /**
    * Represents a do loop
    */
-export class DoStatement extends ExecutableStatement {
+export class DoConstruct extends ExecConstruct {
   /**
    * @internal
    */
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get body(): Execution { return wrapJoinPoint(this._javaObject.getBody()) }
+  get body(): ExecBlock { return wrapJoinPoint(this._javaObject.getBody()) }
   get control(): LoopControl { return wrapJoinPoint(this._javaObject.getControl()) }
   get kind(): "while" | "range" | "concurrent" { return wrapJoinPoint(this._javaObject.getKind()) }
   /**
    * Performs a copy of the do statement, including its controls, but not the body
    */
-  copyScope(): DoStatement { return wrapJoinPoint(this._javaObject.copyScope()); }
+  copyScope(): DoConstruct { return wrapJoinPoint(this._javaObject.copyScope()); }
   /**
    * Returns true if the given do statement has the same loop control as this do statement
    */
-  sameScope(loop: DoStatement): boolean { return wrapJoinPoint(this._javaObject.sameScope(unwrapJoinPoint(loop))); }
+  sameScope(loop: DoConstruct): boolean { return wrapJoinPoint(this._javaObject.sameScope(unwrapJoinPoint(loop))); }
 }
 
-export class IfStatement extends ActionStatement {
+export class IntLiteral extends KindedLiteral {
   /**
    * @internal
    */
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get condition(): Expr { return wrapJoinPoint(this._javaObject.getCondition()) }
-  get statement(): ActionStatement { return wrapJoinPoint(this._javaObject.getStatement()) }
+}
+
+  /**
+   * Represents a data reference that is a name
+   */
+export class NameDataRef extends DataRef {
+  /**
+   * @internal
+   */
+  static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
+    name: null,
+  };
+  get name(): string { return wrapJoinPoint(this._javaObject.getName()) }
 }
 
   /**
@@ -814,36 +879,38 @@ export class OmpBlockConstruct extends OmpConstruct {
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  setBody(body: Execution): void { return wrapJoinPoint(this._javaObject.setBody(unwrapJoinPoint(body))); }
+  setBody(body: ExecBlock): void { return wrapJoinPoint(this._javaObject.setBody(unwrapJoinPoint(body))); }
 }
 
   /**
    * Represents an access to one (or several) elements of an array
    */
-export class ArraySubscriptExpr extends DataRef {
+export class ArrayElement extends DataRef {
   /**
    * @internal
    */
   static readonly _defaultAttributeInfo: {readonly map?: DefaultAttributeMap, readonly name: string | null, readonly type?: PrivateMapper, readonly jpMapper?: typeof JoinpointMapper} = {
     name: null,
   };
-  get subscripts(): SectionSubscript[] { return wrapJoinPoint(this._javaObject.getSubscripts()) }
-  get var(): DataRef { return wrapJoinPoint(this._javaObject.getVar()) }
+  get array(): DataRef { return wrapJoinPoint(this._javaObject.getArray()) }
+  get subscripts(): Expr[] { return wrapJoinPoint(this._javaObject.getSubscripts()) }
 }
 
 const JoinpointMapper = {
   joinpoint: Joinpoint,
-  attributeSpecifier: AttributeSpecifier,
+  attrSpec: AttrSpec,
   elseBlock: ElseBlock,
   elseIfBlock: ElseIfBlock,
   elseIfStatement: ElseIfStatement,
+  execBlock: ExecBlock,
+  execPartConstruct: ExecPartConstruct,
+  execution: Execution,
   expr: Expr,
   file: FileJp,
   fortranDecl: FortranDecl,
   ifThenBlock: IfThenBlock,
   ifThenStatement: IfThenStatement,
   initialization: Initialization,
-  keywordAttributeSpecifier: KeywordAttributeSpecifier,
   literal: Literal,
   loopControl: LoopControl,
   nameValue: NameValue,
@@ -851,41 +918,45 @@ const JoinpointMapper = {
   ompDataSharingClause: OmpDataSharingClause,
   ompOrderedClause: OmpOrderedClause,
   ompReductionClause: OmpReductionClause,
-  parameterKeyword: ParameterKeyword,
+  otherAttrSpec: OtherAttrSpec,
   program: Program,
   programUnit: ProgramUnit,
   rangeLoopControl: RangeLoopControl,
-  realLiteral: RealLiteral,
   sectionSubscript: SectionSubscript,
+  specification: Specification,
   statement: Statement,
-  statementBlock: StatementBlock,
-  stringLiteral: StringLiteral,
-  subroutine: Subroutine,
+  subprogram: Subprogram,
   subscript: Subscript,
   useStatement: UseStatement,
+  actionStatement: ActionStatement,
+  assignmentStatement: AssignmentStatement,
   binaryOperator: BinaryOperator,
   call: Call,
+  compilerDirective: CompilerDirective,
   designator: Designator,
   entityDecl: EntityDecl,
-  executableStatement: ExecutableStatement,
-  execution: Execution,
+  execConstruct: ExecConstruct,
   exprInitialization: ExprInitialization,
   ifConstruct: IfConstruct,
-  intLiteral: IntLiteral,
+  ifStatement: IfStatement,
+  internalSubprogram: InternalSubprogram,
+  kindedLiteral: KindedLiteral,
   mainProgram: MainProgram,
   ompConstruct: OmpConstruct,
   ompLoopConstruct: OmpLoopConstruct,
-  specification: Specification,
+  realLiteral: RealLiteral,
   specificationStatement: SpecificationStatement,
+  stringLiteral: StringLiteral,
+  subroutine: Subroutine,
   typeDeclarationStatement: TypeDeclarationStatement,
-  actionStatement: ActionStatement,
-  assignmentStatement: AssignmentStatement,
-  compilerDirective: CompilerDirective,
+  useOnlyStatement: UseOnlyStatement,
+  useRenameStatement: UseRenameStatement,
   dataRef: DataRef,
-  doStatement: DoStatement,
-  ifStatement: IfStatement,
+  doConstruct: DoConstruct,
+  intLiteral: IntLiteral,
+  nameDataRef: NameDataRef,
   ompBlockConstruct: OmpBlockConstruct,
-  arraySubscriptExpr: ArraySubscriptExpr,
+  arrayElement: ArrayElement,
 };
 
 let registered = false;

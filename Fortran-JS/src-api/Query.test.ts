@@ -1,6 +1,6 @@
 import { registerSourceCodes } from "@specs-feup/lara/jest/jestHelpers.js";
 import Query from "@specs-feup/lara/api/weaver/Query.js";
-import { Joinpoint, Statement } from "./Joinpoints.js";
+import { Joinpoint, ExecPartConstruct, Statement, ActionStatement } from "./Joinpoints.js";
 
 const code = `{
   "nodes": [
@@ -591,8 +591,6 @@ describe("Query", () => {
       lst.push(stmt.code);
     }
 
-    console.log(lst);
-
     expect(lst.length).toBe(4);
     expect(lst[0]).toEqual('PROGRAM HELLO');
     expect(lst[1]).toEqual('PRINT *, "Hello, World!"');
@@ -601,11 +599,12 @@ describe("Query", () => {
   });
 
   it("should be able to insert code", () => {
-    for (const stmt of Query.search(Statement)) {
-      stmt.insert("before", "! A comment");
+    for (const stmt of Query.search(ActionStatement)) {
+      stmt.insertLeadingComment(" A comment");
     }
 
     const lines = (Query.root() as Joinpoint).code.split("\n");
+
     expect(lines.length).toBe(9);
     expect(lines[0].trim()).toEqual("! File 'test.json'");
     expect(lines[1].trim()).toEqual("");

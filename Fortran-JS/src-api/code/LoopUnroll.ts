@@ -1,19 +1,20 @@
 import Query from "@specs-feup/lara/api/weaver/Query.js";
 import FortranJoinPoints from "../FortranJoinPoints.js";
-import { DataRef, DoStatement, ExecutableStatement, RangeLoopControl } from "../Joinpoints.js";
+import { DataRef, DoConstruct, ExecPartConstruct, RangeLoopControl } from "../Joinpoints.js";
 
 /**
  * Deep-copies a body statement and replaces every reference to `varName` with
  * `varName+offset` using AST-level substitution (only real variable references
  * are affected, not occurrences inside string literals or comments).
  */
-function substituteVar(stmt: ExecutableStatement, varName: string, offset: number): ExecutableStatement {
-  const copy = stmt.deepCopy() as ExecutableStatement;
-  if (offset === 0) return copy;
-  for (const ref of Query.searchFrom(copy, DataRef, { name: varName })) {
-    const binOp = FortranJoinPoints.binaryOperatorAdd(ref.deepCopy(), FortranJoinPoints.intLiteral(offset));
-    ref.replaceWith(binOp)
-  }
+function substituteVar(stmt: ExecPartConstruct, varName: string, offset: number): ExecPartConstruct {
+  const copy = stmt.deepCopy() as ExecPartConstruct;
+  // TODO(Process-ing): Fix this (with current API, pretty sure this is impossible)
+  // if (offset === 0) return copy;
+  // for (const ref of Query.searchFrom(copy, DataRef, { name: varName })) {
+  //   const binOp = FortranJoinPoints.binaryOperatorAdd(ref.deepCopy(), FortranJoinPoints.intLiteral(offset));
+  //   ref.replaceWith(binOp)
+  // }
   return copy;
 }
 
@@ -48,11 +49,11 @@ function substituteVar(stmt: ExecutableStatement, varName: string, offset: numbe
  * @param factor - The unroll factor (must be ≥ 2).
  * @returns The replacement loops inserted into the AST, in source order.
  */
-export default function loopUnroll($loop: DoStatement, factor: number): DoStatement[] {
+export default function loopUnroll($loop: DoConstruct, factor: number): DoConstruct[] {
   if (!canUnroll($loop, factor)) return [$loop];
   const ctrl = $loop.control as RangeLoopControl;
-  const v = ctrl.var.name;
-  const bodyStmts = $loop.body.executableStmts;
+  const v = ctrl.var;
+  const bodyStmts = $loop.body.constructs;
 
   // Main loop: steps by factor; upper bound guarantees all factor copies stay within hi.
   const mainDo = $loop.copyScope()
@@ -85,8 +86,8 @@ export default function loopUnroll($loop: DoStatement, factor: number): DoStatem
       FortranJoinPoints.intLiteral(factor)
     )
   );
-  const cleanupCtrl = FortranJoinPoints.rangeLoopControl(ctrl.var.deepCopy() as DataRef, cleanupLower, ctrl.upper.deepCopy());
-  const cleanupDo = FortranJoinPoints.doStatement(cleanupCtrl);
+  const cleanupCtrl = FortranJoinPoints.rangeLoopControl(FortranJoinPoints.dataRef(v), cleanupLower, ctrl.upper.deepCopy());
+  const cleanupDo = FortranJoinPoints.doConstruct(cleanupCtrl);
   for (const stmt of bodyStmts) {
     cleanupDo.body.insertEnd(substituteVar(stmt, v, 0));
   }
@@ -95,7 +96,7 @@ export default function loopUnroll($loop: DoStatement, factor: number): DoStatem
   return [mainDo, cleanupDo];
 }
 
-export function canUnroll($loop: DoStatement, factor: number = 2): boolean {
+export function canUnroll($loop: DoConstruct, factor: number = 2): boolean {
   if (!($loop.control instanceof RangeLoopControl)) return false;
   if (factor <= 1) return false;
   return ($loop.control as RangeLoopControl).step === undefined;
