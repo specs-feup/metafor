@@ -46,6 +46,7 @@ public enum FortranKeyword {
     NULLIFY,
     WHERE,
     ELSEWHERE,
+    FORALL,
 
     // Conditional statements
     IF,
