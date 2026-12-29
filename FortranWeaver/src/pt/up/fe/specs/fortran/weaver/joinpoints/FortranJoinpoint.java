@@ -53,7 +53,7 @@ public class FortranJoinpoint<Self extends FortranJoinpoint<Self>> extends AJoin
     }
 
     @Override
-    public boolean getEqualsImpl(Self jp) {
+    public boolean getEqualsImpl(AJoinpoint<?> jp) {
         if (!(jp instanceof AJoinpoint)) {
             return false;
         }
